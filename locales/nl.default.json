@@ -233,6 +233,7 @@
     "trade_in_cta": "Start inruilwaarde voor je oude toestel →",
     "feature_original": "Originele premium pre-owned {{ type }}: niet refurbished en geen onderdelen vervangen",
     "feature_battery": "{{ percentage }}% batterijcapaciteit",
+    "feature_cycles": "{{ count }} keer opgeladen",
     "feature_condition": "{{ condition }} — zie de fotoreportage voor de exacte staat",
     "feature_warranty": "Incl. {{ months }} maanden garantie",
     "accordion_description": "Productbeschrijving",
