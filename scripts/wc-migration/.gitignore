@@ -1,0 +1,5 @@
+migration_state.json
+product_sync_state.json
+*_dump.json
+redirects_plan.json
+__pycache__/
