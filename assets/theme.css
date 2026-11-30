@@ -309,7 +309,7 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
 .galleryMain .imgFallback{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;text-align:center;padding:24px}
 .galleryMain:has(img.imgBroken) .imgFallback{display:flex}
 .galleryMain .imgFallback svg{width:40px;height:40px;opacity:.5}
-.ribbon{position:absolute;top:18px;left:18px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(249,133,139,.6)}
+.ribbon{position:absolute;top:18px;left:18px;z-index:2;background:var(--coral);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(249,133,139,.6)}
 .galleryZoom{position:absolute;bottom:18px;right:18px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(31,48,73,.4);transition:transform .2s,background .2s}
 .galleryZoom:hover{transform:scale(1.08);background:#fff}
 .galleryZoom svg{width:19px;height:19px}
@@ -329,7 +329,10 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
 .pdpInfo b.brand{color:var(--coral-ink);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:10px}
 .pdpInfo h1{font-size:clamp(28px,3.4vw,38px);margin:0 0 10px}
 .pdpRating{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:22px}
-.pdpPrice{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.galleryTrack{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.galleryTrack::-webkit-scrollbar{display:none}
+.gallerySlide{flex:0 0 100%;scroll-snap-align:center;width:100%;height:100%}
+.pdpPrice{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
 .pdpPrice b{font-size:36px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
 .pdpPrice .old{font-size:16px}
 .pdpSaving{display:inline-block;background:#fdeceb;color:var(--coral-ink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:26px}

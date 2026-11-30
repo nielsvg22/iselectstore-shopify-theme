@@ -300,13 +300,27 @@ function trackVideoEngagement(video, videoName) {
   });
 })();
 
-// Product gallery thumbnails
-document.querySelectorAll('.thumb').forEach(function (t) {
-  t.addEventListener('click', function () {
-    document.querySelectorAll('.thumb').forEach(function (x) { x.classList.remove('active'); });
-    t.classList.add('active');
-    var main = document.getElementById('mainImg');
-    var video = document.getElementById('mainVideo');
+// Product gallery: a native CSS scroll-snap track (see .galleryTrack in
+// theme.css) handles the actual swipe motion/momentum — real touch
+// scrolling feels smoother than any JS-driven slide animation can. This
+// just keeps the thumbnail row's "active" state and the track's scroll
+// position in sync with each other, in whichever direction the change
+// came from (a thumbnail tap, or swiping the photo itself).
+(function () {
+  var track = document.getElementById('galleryTrack');
+  var allThumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  var slides = track ? Array.prototype.slice.call(track.querySelectorAll('.gallerySlide')) : [];
+  var video = document.getElementById('mainVideo');
+
+  function imageThumbs() { return allThumbs.filter(function (t) { return !t.classList.contains('thumbVideo'); }); }
+
+  function setActiveThumb(t) {
+    allThumbs.forEach(function (x) { x.classList.remove('active'); });
+    if (t) t.classList.add('active');
+  }
+
+  function selectGalleryThumb(t) {
+    setActiveThumb(t);
 
     if (t.classList.contains('thumbVideo')) {
       // Lazy: the <source> is only created now, on click — the video file
@@ -319,7 +333,7 @@ document.querySelectorAll('.thumb').forEach(function (t) {
         video.classList.remove('mainVideoHidden');
         video.play().catch(function () {});
       }
-      if (main) main.classList.add('mainImgHidden');
+      if (track) track.classList.add('mainImgHidden');
       return;
     }
 
@@ -327,19 +341,37 @@ document.querySelectorAll('.thumb').forEach(function (t) {
       video.pause();
       video.classList.add('mainVideoHidden');
     }
-    if (main) {
-      main.classList.remove('mainImgHidden');
-      main.src = t.dataset.img;
-      main.dataset.full = t.dataset.full;
-    }
+    if (track) track.classList.remove('mainImgHidden');
+
+    var idx = imageThumbs().indexOf(t);
+    var slide = slides[idx];
+    if (track && slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+  }
+
+  allThumbs.forEach(function (t) {
+    t.addEventListener('click', function () { selectGalleryThumb(t); });
   });
-});
+
+  if (track && slides.length > 1) {
+    var scrollRaf = 0;
+    track.addEventListener('scroll', function () {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () {
+        scrollRaf = 0;
+        var width = track.clientWidth || 1;
+        var idx = Math.max(0, Math.min(Math.round(track.scrollLeft / width), slides.length - 1));
+        var imgThumbs = imageThumbs();
+        if (imgThumbs[idx] && !imgThumbs[idx].classList.contains('active')) setActiveThumb(imgThumbs[idx]);
+      });
+    }, { passive: true });
+  }
+})();
 
 // Product photo lightbox (zoom)
 (function () {
   var lightbox = document.getElementById('lightbox');
-  var mainImg = document.getElementById('mainImg');
-  if (!lightbox || !mainImg) return;
+  var track = document.getElementById('galleryTrack');
+  if (!lightbox || !track) return;
 
   var lbImg = document.getElementById('lightboxImg');
   var counter = document.getElementById('lightboxCounter');
@@ -348,7 +380,8 @@ document.querySelectorAll('.thumb').forEach(function (t) {
   var nextBtn = document.getElementById('lightboxNext');
   var zoomBtn = document.getElementById('galleryZoom');
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb:not(.thumbVideo)'));
-  var images = thumbs.length ? thumbs.map(function (t) { return t.dataset.full; }) : [mainImg.dataset.full];
+  var fallbackImg = track.querySelector('.gallerySlideImg');
+  var images = thumbs.length ? thumbs.map(function (t) { return t.dataset.full; }) : (fallbackImg ? [fallbackImg.dataset.full] : []);
   var index = 0;
 
   function activeIndex() {
@@ -382,7 +415,9 @@ document.querySelectorAll('.thumb').forEach(function (t) {
   }
 
   if (zoomBtn) zoomBtn.addEventListener('click', openLightbox);
-  mainImg.addEventListener('click', openLightbox);
+  track.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.gallerySlideImg')) openLightbox();
+  });
   closeBtn.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
   prevBtn.addEventListener('click', function () { go(-1); });
