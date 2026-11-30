@@ -38,7 +38,6 @@ h1,h2,h3,h4,h5,h6,.catcopy b,.cardTitle,.pdpTitle,.stProofTitle,.sp-top h1{font-
 .link{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:5px}
 .filterChip{background:var(--lightpink)}
 .filterChip button{color:var(--navy)}
-.badge{color:var(--navy)}
 .siteFooter{background:var(--navy);color:#fff}
 .siteFooter .footerLogo{display:inline-flex;margin-bottom:10px}
 .siteFooter .brandLogo{width:245px;max-width:100%}
