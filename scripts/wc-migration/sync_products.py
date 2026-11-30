@@ -302,7 +302,7 @@ def build_metafields(specs):
     return metafields
 
 
-def build_product_payload(wc_product):
+def build_product_payload(wc_product, include_images=True):
     description = wc_product.get("description") or wc_product.get("short_description") or ""
     price = wc_product.get("price") or wc_product.get("regular_price") or "0"
     regular_price = wc_product.get("regular_price")
@@ -315,8 +315,6 @@ def build_product_payload(wc_product):
 
     is_active = wc_product.get("status") == "publish" and stock_status != "outofstock"
 
-    images = [{"src": img["src"]} for img in wc_product.get("images", []) if img.get("src")]
-
     tags = ["woocommerce-sync"] + [t["name"] for t in wc_product.get("tags", [])]
 
     payload = {
@@ -328,7 +326,6 @@ def build_product_payload(wc_product):
             "handle": wc_product.get("slug"),
             "status": "active" if is_active else "draft",
             "tags": ", ".join(tags),
-            "images": images,
             "variants": [{
                 "price": price,
                 "compare_at_price": compare_at,
@@ -339,6 +336,18 @@ def build_product_payload(wc_product):
             }],
         }
     }
+    if include_images:
+        # Every WooCommerce product gallery ends with the same reusable
+        # "Interesse of vragen? Neem persoonlijk contact op" business-card
+        # promo image (filename "nieuw adres") -- never carry that over.
+        # Only ever sent on first create: Shopify's product update endpoint
+        # ADDS any "images" entries without an "id" rather than replacing
+        # them, so resending this on every later update would duplicate the
+        # whole gallery each run.
+        payload["product"]["images"] = [
+            {"src": img["src"]} for img in wc_product.get("images", [])
+            if img.get("src") and normalize(img.get("name", "")) != "nieuw adres"
+        ]
     return payload
 
 
@@ -370,16 +379,15 @@ def main():
     seen_wc_ids = set()
 
     print("WooCommerce-producten ophalen (alleen GET, niets wordt aangepast)...")
-    for wc_product in wc_get_all("products", extra_params={"status": "any"}):
-        if wc_product.get("status") == "private":
-            continue  # internal WooCommerce/plugin artifacts, never real products
+    for wc_product in wc_get_all("products", extra_params={"status": "publish"}):
         wc_id = str(wc_product["id"])
         seen_wc_ids.add(wc_id)
         try:
             specs = parse_specs(wc_product)
-            payload = build_product_payload(wc_product)
+            is_update = wc_id in synced
+            payload = build_product_payload(wc_product, include_images=not is_update)
 
-            if wc_id in synced:
+            if is_update:
                 shopify_id = synced[wc_id]
                 payload["product"]["id"] = shopify_id
                 result = shopify_rest("PUT", f"products/{shopify_id}.json", payload)
