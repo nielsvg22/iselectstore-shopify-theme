@@ -321,7 +321,9 @@ def build_product_payload(wc_product, include_images=True):
         "product": {
             "title": wc_product["name"],
             "body_html": description,
-            "vendor": "Apple",
+            # Must be "iSelectStore", not "Apple" -- the "Alle voorraad" smart
+            # collection filters on vendor == "iSelectStore" specifically.
+            "vendor": "iSelectStore",
             "product_type": infer_product_type(wc_product),
             "handle": wc_product.get("slug"),
             "status": "active" if is_active else "draft",
