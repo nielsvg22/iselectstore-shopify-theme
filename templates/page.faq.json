@@ -145,13 +145,6 @@
             "answer": "<p>Dan is inruilen vaak niet meer de moeite waard. De opbrengst ligt meestal rond een paar tientjes, terwijl het toestel technisch vaak nog prima werkt. Zonde eigenlijk. Je kunt er nog gewoon mee bellen, filmen, gamen en muziek luisteren, maar de tweedehandsmarkt betaalt er simpelweg te weinig voor. Wij raden daarom aan het toestel als reserve te houden. Heb je al een reservetoestel liggen? Overweeg dan om het te doneren! Wij zorgen ervoor dat het toestel volledig wordt gewist en klaargemaakt, zodat een kind in Ethiopië er nog echt iets aan heeft. Zo krijgt je oude telefoon alsnog een tweede leven waar het verschil maakt.<br/><br/>Ook volledig afgeschreven Apple producten die kapot zijn of niet meer aan gaan zijn nog van waarde, vaak zitten er nog zo'n 10 to 15 euro aan waardevolle metalen in zoals goud en zilver. Deze toestellen kunt u ook bij ons kwijt en donderen wij aan stichting opkikker.&nbsp;</p>"
           }
         },
-        "faq-20": {
-          "type": "faq",
-          "settings": {
-            "question": "Heeft de geadverteerde iPhone e-SIM, een fysieke simkaart gleuf of dual sim?",
-            "answer": "<p>Als er in de titel van de productpagina geen 'e-sim' staat, kun je ervan uitgaan dat het een model betreft met fysieke simkaartmogelijkheid en e-sim mogelijkheid. Als er wel 'e-sim' in de titel staat, gaat het om een model met 2x e-sim mogelijkheid, met uitzondering van modellen als de 'iPhone Air' — gezien deze alleen in e-sim-uitvoering bestaat.</p>"
-          }
-        },
         "faq-21": {
           "type": "faq",
           "settings": {
@@ -180,7 +173,6 @@
         "faq-17",
         "faq-18",
         "faq-19",
-        "faq-20",
         "faq-21"
       ],
       "settings": {}
