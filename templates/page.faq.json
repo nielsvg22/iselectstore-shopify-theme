@@ -22,7 +22,7 @@
         "faq_nyx7CQ": {
           "type": "faq",
           "settings": {
-            "question": "Kan ik de iPhone ook afhalen?",
+            "question": "Kan ik het product ook afhalen?",
             "answer": "<p>Zeker kan dat, afhalen is mogelijk op afspraak. Neem met ons contact op via whatsapp voor het inplannen van een afhaalafspraak.&nbsp;</p>"
           }
         },
@@ -38,6 +38,13 @@
           "settings": {
             "question": "",
             "answer": ""
+          }
+        },
+        "faq_dxPrCL": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan je het product voor mij achter houden?",
+            "answer": "<p>Wil je heel graag een product kopen maar ben je niet in de gelegenheid op korte termijn langs te komen? Voor het reserveren van een product wordt altijd een aanbetaling van 20 euro gevraagd om te verzekeren dat het prodcut niet voor niks wordt achter gehouden. Bent u hier, en bevalt het product niet? dan krijgt u de 20 euro retour.</p>"
           }
         },
         "faq-4": {
@@ -165,6 +172,7 @@
         "faq_nyx7CQ",
         "faq-2",
         "faq-3",
+        "faq_dxPrCL",
         "faq-4",
         "faq-5",
         "faq-6",
