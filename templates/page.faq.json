@@ -22,8 +22,8 @@
         "faq-2": {
           "type": "faq",
           "settings": {
-            "question": "",
-            "answer": ""
+            "question": "Wat houdt batterijconditie is?",
+            "answer": "<p>verwijzing</p>"
           }
         },
         "faq-3": {
