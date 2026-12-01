@@ -11,23 +11,34 @@
   "sections": {
     "main": {
       "type": "faq",
-      "settings": {},
       "blocks": {
         "faq-1": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "",
+            "answer": "<p>Al onze toestellen zijn originele premium pre-owned Apple producten. We gebruiken liever niet de term \"refurbished\" omdat er onder de naam \"refursibhed\" ook een heleboel toestellen worden verkocht van Lagere kwaliteit. Onze premium pre-owned Apple producten zijn namelijk van hogere kwaliteit omdat áls er een onderdeel vervangen is wij kunnen garanderen dat is altijd vervangen is door een origineel Apple onderdeel wat resulteert in een premium tweedehands ervaring.&nbsp;</p>"
+          }
         },
         "faq-2": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
         },
         "faq-3": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
         },
         "faq-4": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
         },
         "faq-5": {
           "type": "faq",
@@ -171,7 +182,8 @@
         "faq-19",
         "faq-20",
         "faq-21"
-      ]
+      ],
+      "settings": {}
     }
   },
   "order": [
