@@ -111,7 +111,7 @@
             "label": "",
             "description": "",
             "good_text": "Origineel oled scherm, juiste Apple kwaliteit",
-            "bad_text": "lagere kwaliteit: lagere helderheid, mindere touch respons, geen TrueTone"
+            "bad_text": "lagere kwaliteit: lagere helderheid, mindere touch respons, geen TrueTone, trekt batterij sneller leeg"
           }
         },
         "row-3": {
@@ -121,7 +121,7 @@
             "label": "",
             "description": "",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Sneller capaciteitverlies/slijtage"
           }
         },
         "row-4": {
@@ -131,7 +131,7 @@
             "label": "",
             "description": "Geen foutmeldingen in iOS (onbekend onderdeel)",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Vaak systeemmeldingen: (onbekend onderdeel) mogelijk van lagere kwaliteit"
           }
         },
         "row-5": {
@@ -141,7 +141,7 @@
             "label": "",
             "description": "",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Groter risico op storingen, ongemak"
           }
         },
         "row-6": {
@@ -151,7 +151,7 @@
             "label": "",
             "description": "",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Lagere restwaarde, minder makkelijk verkoopbaar"
           }
         }
       },
