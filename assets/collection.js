@@ -72,6 +72,18 @@
     if (!sidebar || !toggle || sidebar.dataset.enhanced) return;
     sidebar.dataset.enhanced = 'true';
     const mobile = matchMedia('(max-width:900px)');
+    const filtersForm = sidebar.querySelector('[data-collection-filters]');
+    if (filtersForm && !filtersForm.dataset.filtersEnhanced) {
+      filtersForm.dataset.filtersEnhanced = 'true';
+      // Desktop: a checkbox applies instantly, same feel as the sort dropdown.
+      // Mobile keeps the explicit "Toepassen" button — the sidebar is a
+      // full-screen overlay there, so submitting on every tap while someone
+      // is still picking several options would bounce them in and out of it.
+      filtersForm.addEventListener('change', event => {
+        if (event.target.type !== 'checkbox' || mobile.matches) return;
+        filtersForm.requestSubmit();
+      });
+    }
     function sync() {
       const open = sidebar.classList.contains('open');
       sidebar.inert = mobile.matches && !open;
