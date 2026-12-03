@@ -3,11 +3,15 @@
   Kopieer de inhoud van dit snippet naar:
   Shopify Admin → Instellingen → Customer Events → Custom pixel toevoegen
 
-  Stuurt BEWUST alleen het 'video_engaged'-event door — niet PageView,
-  ViewContent, AddToCart, InitiateCheckout of Purchase. Die standaard-events
-  worden al gedekt door Shopify's eigen "Facebook & Instagram"-kanaal-app
-  (Server + Web toegang, al actief in Customer Events). Nog een keer
-  hetzelfde via fbq() zou die events dubbel tellen in Meta Ads/Events Manager.
+  Gebruikt de ECHTE Web Pixels API (analytics.subscribe) — niet het eerder
+  gebruikte 'window.Shopify.customerEvents.push(...)', wat geen bestaande
+  Shopify-API bleek te zijn (nooit iets verzonden, stil gefaald).
+
+  Stuurt BEWUST alleen het 'iselect:video_engaged'-event door — niet
+  PageView, ViewContent, AddToCart, InitiateCheckout of Purchase. Die
+  standaard-events worden al gedekt door Shopify's eigen "Facebook &
+  Instagram"-kanaal-app (Server + Web toegang, al actief in Customer
+  Events). Nog een keer hetzelfde via fbq() zou die events dubbel tellen.
 {% endcomment %}
 
 {% if settings.meta_pixel_id != blank %}
@@ -25,18 +29,9 @@
       fbq('init', PIXEL_ID);
     }
 
-    function consentAccepted() {
-      return window.Shopify && window.Shopify.customerPrivacy && window.Shopify.customerPrivacy.userCanBeTracked();
-    }
-
-    window.Shopify = window.Shopify || {};
-    window.Shopify.customerEvents = window.Shopify.customerEvents || [];
-    window.Shopify.customerEvents.push(function (event) {
-      if (!consentAccepted()) return;
-      if (event.name !== 'video_engaged') return;
+    analytics.subscribe('iselect:video_engaged', function (event) {
       if (!window.fbq) loadFbPixel();
-
-      var data = event.data || {};
+      var data = event.customData || {};
       fbq('trackCustom', 'VideoView', { content_name: data.video, percent_watched: data.percent });
     });
   })();

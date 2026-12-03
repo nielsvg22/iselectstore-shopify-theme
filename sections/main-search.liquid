@@ -16,7 +16,7 @@
   {% else %}
     <div class="products shopProductsGrid">
       {% for item in search.results %}
-        {% if item.object_type == 'product' %}{% render 'product-card', product: item %}{% endif %}
+        {% if item.object_type == 'product' and item.type != 'Accessoire' %}{% render 'product-card', product: item %}{% endif %}
       {% endfor %}
     </div>
   {% endif %}
