@@ -158,6 +158,20 @@
             "question": "Is de aangeboden iPhone simlock vrij?",
             "answer": "<p>Alle aangeboden iPhone's zijn simlock vrij.</p>"
           }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "Wat houdt de garantie in?",
+            "answer": "<p>Elk toestel wordt geleverd met 6 tot 12 maanden garantie, afhankelijk van het product. Bekijk onze <a href=\"/pages/garantie\">garantiepagina</a> voor de volledige voorwaarden.</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan ik mijn oude toestel inruilen?",
+            "answer": "<p>Zeker! Gebruik onze <a href=\"#inruil-waardeschatter\">inruil-waardeschatter</a> voor een indicatie van de waarde.</p>"
+          }
         }
       },
       "block_order": [
@@ -165,6 +179,8 @@
         "faq_nyx7CQ",
         "faq_wWV7if",
         "faq-2",
+        "faq-3",
+        "faq-4",
         "faq_dxPrCL",
         "faq-5",
         "faq-6",
