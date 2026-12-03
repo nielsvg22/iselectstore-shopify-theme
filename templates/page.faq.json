@@ -26,6 +26,13 @@
             "answer": "<p>Zeker kan dat, afhalen is mogelijk op afspraak. Neem met ons contact op via whatsapp voor het inplannen van een afhaalafspraak.&nbsp;Vaak is afhalen buiten kantoortijden ook mogelijk.</p>"
           }
         },
+        "faq_wWV7if": {
+          "type": "faq",
+          "settings": {
+            "question": "Was eerder jullie naam niet BestBuyPhone?",
+            "answer": "<p>Inderdaad! Sinds december 2026 heten wij iSelectStore en niet meer BestBuyPhone. De service en kwaliteit die u an ons gewend bent maar dan onder een nieuwe naam. Alles blijft dus het zelfde, alleen de naam is veranderd.</p>"
+          }
+        },
         "faq-2": {
           "type": "faq",
           "settings": {
@@ -170,6 +177,7 @@
       "block_order": [
         "faq-1",
         "faq_nyx7CQ",
+        "faq_wWV7if",
         "faq-2",
         "faq-3",
         "faq_dxPrCL",
