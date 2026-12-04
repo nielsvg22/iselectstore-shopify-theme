@@ -37,10 +37,12 @@
               {% case filter.type %}
                 {% when 'list', 'boolean' %}
                   {% for value in filter.values %}
+                    {% unless value.param_name == 'filter.v.availability' and value.value == '0' %}
                     <label class="checkRow">
                       <input type="checkbox" name="{{ value.param_name | escape }}" value="{{ value.value | escape }}" {% if value.active %}checked{% elsif value.count == 0 %}disabled{% endif %}>
                       <span>{% if value.param_name == 'filter.v.availability' %}{% if value.value == '1' %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'collection.filter_unavailable' | t }}{% endif %}{% else %}{% render 'product-spec-text', value: value.label %}{% endif %}</span><span class="cnt">{{ value.count }}</span>
                     </label>
+                    {% endunless %}
                   {% endfor %}
                 {% when 'price_range' %}
                   <div class="collectionPriceRange">
