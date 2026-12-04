@@ -987,7 +987,7 @@ a.stProofTitle:hover{color:var(--coral)}
 
 /* Homepage: bewijsfoto's (echte foto + batterij-screenshot) */
 .proof{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:center}
-.proofMedia{position:relative;aspect-ratio:4/5;max-width:440px}
+.proofMedia{position:relative;aspect-ratio:4/5;max-width:440px;width:100%}
 .proofImg--device{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px;box-shadow:0 34px 64px -34px rgba(31,48,73,.5);background:var(--soft)}
 .proofImg--battery{position:absolute;right:-22px;bottom:-22px;width:44%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:0 24px 48px -24px rgba(31,48,73,.5);background:var(--soft)}
 .proofImg--placeholder{background:linear-gradient(150deg,var(--navy),#2c4262 70%)}
