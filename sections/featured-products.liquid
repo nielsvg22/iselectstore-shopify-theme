@@ -1,5 +1,6 @@
 {% assign limit = section.settings.count | default: 4 %}
 {% assign featured_pool = section.settings.collection.products | where: 'available', true | reject: 'type', 'Accessoire' %}
+{% assign all_type_pool = section.settings.collection.products | reject: 'type', 'Accessoire' %}
 {% assign cat_names = 'iPhone,iPad,MacBook,Apple Watch' | split: ',' %}
 {% assign featured_sorted = '' | split: '' %}
 {% for round in (0..7) %}
@@ -25,7 +26,7 @@
   <div class="tabs" id="catTabs">
     <span class="tab active" data-cat="Alle">{{ 'featured_products.tab_all' | t }}</span>
     {% for cat in cat_names %}
-      {% assign visible_category_products = featured_sorted | where: 'type', cat %}
+      {% assign visible_category_products = all_type_pool | where: 'type', cat %}
       {% if visible_category_products.size > 0 %}<span class="tab" data-cat="{{ cat | escape }}">{{ cat | escape }}</span>{% endif %}
     {% endfor %}
   </div>
@@ -37,7 +38,7 @@
       {% endif %}
     {% endfor %}
     {% for cat in cat_names %}
-      {% assign cat_products = featured_pool | where: 'type', cat %}
+      {% assign cat_products = all_type_pool | where: 'type', cat %}
       {% for product in cat_products %}
         <div class="catPanel" data-cat="{{ cat | escape }}" style="display:none">{% render 'product-card', product: product, index: forloop.index0 %}</div>
       {% endfor %}
