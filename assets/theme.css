@@ -549,6 +549,8 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
 .shopLayout{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:start}
 .shopMain{min-width:0}
 .products.shopProductsGrid{grid-template-columns:repeat(2,1fr)}
+.products.shopProductsGrid.isSwipe{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;gap:14px}
+.products.shopProductsGrid.isSwipe .card{min-width:240px;max-width:240px;scroll-snap-align:center}
 .filterSidebar{border:1px solid var(--line);border-radius:20px;padding:24px;position:sticky;top:calc(var(--header-h) + 24px);background:#fff}
 .filterSidebar h4{font-size:12px;color:var(--navy);margin:0 0 14px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
 .filterGroup{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
@@ -653,6 +655,7 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
  .cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px}.cat{min-width:78vw;min-height:260px;scroll-snap-align:center}
  .products:not(.shopProductsGrid){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;gap:14px}
  .products:not(.shopProductsGrid) .card{min-width:60vw;max-width:60vw;scroll-snap-align:center}
+ .products.shopProductsGrid.isSwipe .card{min-width:60vw;max-width:60vw}
  .snapdots{display:flex}
  .trade{border-radius:24px}.trade img{height:230px}
  .footer{grid-template-columns:1fr 1fr;text-align:left}

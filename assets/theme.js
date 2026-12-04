@@ -177,7 +177,7 @@ if (batteryInfoOverlay) {
   input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 
-// Category tab filter (client-side, among rendered cards)
+// Category tab filter (client-side, among rendered panels per tab)
 var tabs = document.querySelectorAll('#catTabs .tab');
 if (tabs.length) {
   tabs.forEach(function (t) {
@@ -187,10 +187,11 @@ if (tabs.length) {
       var cat = t.dataset.cat;
       var grid = t.closest('section').querySelector('.products');
       if (!grid) return;
-      grid.querySelectorAll('.card').forEach(function (card) {
-        var show = cat === 'Alle' || card.dataset.category === cat;
-        card.style.display = show ? '' : 'none';
+      grid.querySelectorAll('.catPanel').forEach(function (panel) {
+        var show = panel.dataset.cat === cat;
+        panel.style.display = show ? 'contents' : 'none';
       });
+      grid.classList.toggle('isSwipe', cat !== 'Alle');
     });
   });
 }
