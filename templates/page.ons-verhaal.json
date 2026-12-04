@@ -208,7 +208,8 @@
         "badge": "t",
         "placeholder_text": "",
         "hide_heading": true,
-        "hide_placeholder_text": true
+        "hide_placeholder_text": true,
+        "hide_play_button": true
       }
     },
     "cta": {

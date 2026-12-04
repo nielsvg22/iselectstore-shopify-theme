@@ -79,9 +79,11 @@
         {% endif %}
         <div class="stVideoPlaceholderInner">
           <span class="stVideoBadge">{{ section.settings.badge | default: badge_default }}</span>
+          {% unless section.settings.hide_play_button %}
           <span class="stPlay" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
           </span>
+          {% endunless %}
           {% unless section.settings.hide_placeholder_text %}
             <p class="stVideoPlaceholderText">{{ section.settings.placeholder_text | default: placeholder_default }}</p>
           {% endunless %}
@@ -110,7 +112,8 @@
     { "type": "text", "id": "badge", "label": "Badge placeholder" },
     { "type": "textarea", "id": "placeholder_text", "label": "Placeholder-tekst (geen video ingesteld)" },
     { "type": "checkbox", "id": "hide_heading", "label": "Verberg kicker + titel boven de video", "default": false },
-    { "type": "checkbox", "id": "hide_placeholder_text", "label": "Verberg placeholder-tekst onder de afspeelknop", "default": false }
+    { "type": "checkbox", "id": "hide_placeholder_text", "label": "Verberg placeholder-tekst onder de afspeelknop", "default": false },
+    { "type": "checkbox", "id": "hide_play_button", "label": "Verberg de afspeelknop (driehoek)", "default": false }
   ]
 }
 {% endschema %}
