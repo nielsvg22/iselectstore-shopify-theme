@@ -9,6 +9,9 @@
  */
 {
   "current": {
+    "meta_pixel_id": "1586304451978021",
+    "google_analytics_id": "G-9JTNXBV47L",
+    "google_ads_id": "",
     "sections": {
       "header": {
         "type": "header",
@@ -46,9 +49,6 @@
         "disabled": false,
         "settings": {}
       }
-    },
-    "meta_pixel_id": "1586304451978021",
-    "google_analytics_id": "G-9JTNXBV47L",
-    "google_ads_id": ""
+    }
   }
 }
