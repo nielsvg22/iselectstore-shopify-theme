@@ -206,7 +206,9 @@
         "video_url": "",
         "poster": "shopify://shop_images/IMG_4575.jpg",
         "badge": "t",
-        "placeholder_text": ""
+        "placeholder_text": "",
+        "hide_heading": true,
+        "hide_placeholder_text": true
       }
     },
     "cta": {
