@@ -16,7 +16,7 @@
       "header": {
         "type": "header",
         "settings": {
-          "shop_collection": "",
+          "shop_collection": "alle-voorraad",
           "account_portal_url": "",
           "show_bestbuyphone_logo": true
         }

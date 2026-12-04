@@ -99,7 +99,9 @@
       {% else %}
         <div class="products shopProductsGrid collectionGrid" data-collection-grid>
           {% for product in collection.products %}
-            {% render 'product-card', product: product, index: forloop.index0, collection_card: true %}
+            {% unless product.type == 'Accessoire' %}
+              {% render 'product-card', product: product, index: forloop.index0, collection_card: true %}
+            {% endunless %}
             {% if forloop.index == 3 and section.settings.trade_enabled != false %}{% render 'collection-trade-in', settings: section.settings, section_id: section.id %}{% endif %}
           {% endfor %}
           {% if collection.products.size == 2 and section.settings.trade_enabled != false %}{% render 'collection-trade-in', settings: section.settings, section_id: section.id %}{% endif %}
