@@ -30,6 +30,8 @@
         <input type="hidden" name="sort_by" value="{{ current_sort | escape }}">
         {% if collection.current_type %}<input type="hidden" name="q" value="{{ collection.current_type | escape }}">{% elsif collection.current_vendor %}<input type="hidden" name="q" value="{{ collection.current_vendor | escape }}">{% endif %}
         {% for filter in collection.filters %}
+          {% assign filter_param = filter.param_name | default: filter.values.first.param_name %}
+          {% unless filter_param == 'filter.v.availability' %}
           {% capture localized_filter_label %}{% render 'collection-filter-label', filter: filter %}{% endcapture %}{% assign localized_filter_label = localized_filter_label | strip %}
           <details class="filterGroup collectionFilterGroup" open>
             <summary>{{ localized_filter_label }}<span aria-hidden="true">+</span></summary>
@@ -37,12 +39,10 @@
               {% case filter.type %}
                 {% when 'list', 'boolean' %}
                   {% for value in filter.values %}
-                    {% unless value.param_name == 'filter.v.availability' and value.value == '0' %}
                     <label class="checkRow">
                       <input type="checkbox" name="{{ value.param_name | escape }}" value="{{ value.value | escape }}" {% if value.active %}checked{% elsif value.count == 0 %}disabled{% endif %}>
-                      <span>{% if value.param_name == 'filter.v.availability' %}{% if value.value == '1' %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'collection.filter_unavailable' | t }}{% endif %}{% else %}{% render 'product-spec-text', value: value.label %}{% endif %}</span><span class="cnt">{{ value.count }}</span>
+                      <span>{% render 'product-spec-text', value: value.label %}</span><span class="cnt">{{ value.count }}</span>
                     </label>
-                    {% endunless %}
                   {% endfor %}
                 {% when 'price_range' %}
                   <div class="collectionPriceRange">
@@ -52,6 +52,7 @@
               {% endcase %}
             </div>
           </details>
+          {% endunless %}
         {% else %}
           <p class="collectionFilterEmpty">{{ 'collection.filters_empty' | t }}</p>
         {% endfor %}
@@ -84,12 +85,15 @@
       {% if active_count > 0 %}
         <nav class="activeFilters" aria-label="{{ 'collection.active_filters' | t }}">
           {% for filter in collection.filters %}
+          {% assign filter_param = filter.param_name | default: filter.values.first.param_name %}
+          {% unless filter_param == 'filter.v.availability' %}
           {% capture localized_filter_label %}{% render 'collection-filter-label', filter: filter %}{% endcapture %}{% assign localized_filter_label = localized_filter_label | strip %}
             {% for value in filter.active_values %}
-              {% capture localized_filter_value %}{% if value.param_name == 'filter.v.availability' %}{% if value.value == '1' %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'collection.filter_unavailable' | t }}{% endif %}{% else %}{% render 'product-spec-text', value: value.label %}{% endif %}{% endcapture %}{% assign localized_filter_value = localized_filter_value | strip %}
+              {% capture localized_filter_value %}{% render 'product-spec-text', value: value.label %}{% endcapture %}{% assign localized_filter_value = localized_filter_value | strip %}
               <a class="filterChip" href="{{ value.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: label: localized_filter_label, value: localized_filter_value | escape }}">{{ localized_filter_label }}: {{ localized_filter_value }} <span aria-hidden="true">×</span></a>
             {% endfor %}
             {% if filter.type == 'price_range' %}{% if filter.min_value.value != blank or filter.max_value.value != blank %}<a class="filterChip" href="{{ filter.url_to_remove }}">{{ localized_filter_label }}: {{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} <span aria-hidden="true">×</span></a>{% endif %}{% endif %}
+          {% endunless %}
           {% endfor %}
           <a class="clearFiltersLink" href="{{ collection.url }}?sort_by={{ current_sort | url_encode }}{% if collection.current_type %}&amp;q={{ collection.current_type | url_encode }}{% elsif collection.current_vendor %}&amp;q={{ collection.current_vendor | url_encode }}{% endif %}">{{ 'collection.filters_clear_all' | t }}</a>
         </nav>
