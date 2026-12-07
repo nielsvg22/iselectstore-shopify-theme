@@ -131,6 +131,20 @@ if (batteryInfoOverlay) {
   batteryInfoOverlay.addEventListener('click', function (e) { if (e.target === batteryInfoOverlay) batteryInfoOverlay.classList.remove('open'); });
 }
 
+// Margeregeling-uitleg (productpagina): klein (i)-knopje naast de badge
+// klapt een los tekstpaneel open/dicht — event delegation, zelfde patroon
+// als de batterij-uitlegtrigger hierboven, zodat het ook werkt als deze
+// knop later via een andere sectie/instantie gerenderd wordt.
+document.addEventListener('click', function (e) {
+  var toggle = e.target.closest('.margeInfoToggle');
+  if (!toggle) return;
+  var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+  if (!panel) return;
+  var open = panel.hidden === false;
+  panel.hidden = open;
+  toggle.setAttribute('aria-expanded', String(!open));
+});
+
 // Live zoeksuggesties (Shopify predictive search) onder het zoekveld
 (function () {
   var input = document.querySelector('.shopSearchInput');
