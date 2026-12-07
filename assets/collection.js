@@ -66,6 +66,37 @@
         grid._collectionObserver = observer;
       } else window.addEventListener('resize', positionBanner);
     });
+    // Los "Model"-filter (zie main-collection.liquid): werkt client-side op
+    // data-model van elke .collectionCard, onafhankelijk van Shopify's eigen
+    // filter.p.*-mechanisme (dat custom.model niet aanbiedt). Bewaart de
+    // keuze in de URL (?model=...) zodat terug/verversen 'm onthoudt, maar
+    // filtert alleen binnen de huidige paginaweergave (24 producten) — bij
+    // een model dat over twee pagina's verspreid zou staan, moet je zelf
+    // doorklikken naar de volgende pagina.
+    root.querySelectorAll('[data-model-filter-group]:not([data-enhanced])').forEach(group => {
+      group.dataset.enhanced = 'true';
+      const grid = root.querySelector('[data-collection-grid]');
+      if (!grid) return;
+      const inputs = [...group.querySelectorAll('[data-model-filter-input]')];
+      function apply() {
+        const selected = inputs.filter(input => input.checked).map(input => input.value);
+        grid.querySelectorAll('.collectionCard').forEach(card => {
+          card.hidden = selected.length > 0 && !selected.includes(card.dataset.model);
+        });
+      }
+      function syncUrl() {
+        const url = new URL(location.href);
+        url.searchParams.delete('model');
+        inputs.filter(input => input.checked).forEach(input => url.searchParams.append('model', input.value));
+        history.replaceState(history.state, '', url);
+      }
+      const preset = new URLSearchParams(location.search).getAll('model');
+      inputs.forEach(input => {
+        if (preset.includes(input.value)) input.checked = true;
+        input.addEventListener('change', () => { apply(); syncUrl(); });
+      });
+      apply();
+    });
     const sidebar = root.querySelector('#filterSidebar');
     const toggle = document.getElementById('filterToggle');
     const close = root.querySelector('#filterClose');
