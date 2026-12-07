@@ -1,0 +1,188 @@
+<section class="shopHero sellHero"><div class="wrap">
+  <div class="breadcrumb"><a href="{{ routes.root_url }}">{{ 'general.breadcrumb_home' | t }}</a><span>/</span><span style="color:#fff">Bestelling herroepen</span></div>
+  <p class="eyebrow">Herroepingsrecht</p>
+  <h1>{{ section.settings.heading | default: 'Bestelling herroepen' }}</h1>
+  <p>{{ section.settings.subtext | default: 'Wil je je bestelling herroepen? Vul onderstaand formulier in — je hoeft niet in te loggen.' }}</p>
+</div></section>
+
+{% assign bc_home = 'general.breadcrumb_home' | t %}
+{% render 'breadcrumb-jsonld',
+  name_1: bc_home, url_1: routes.root_url,
+  name_2: 'Bestelling herroepen', url_2: request.path
+%}
+
+{% assign withdrawal_backend = settings.stock_notify_backend_url | default: 'https://ucwekluofewm5m92pdptoxbh.85.190.105.138.sslip.io' %}
+
+<style>
+  .sellHero { padding: 22px 0 !important; }
+  .sellHero .breadcrumb { margin-bottom: 8px; }
+  .sellHero h1 { font-size: clamp(22px, 3.2vw, 30px); margin: 0 0 4px; }
+  .sellHero p { font-size: 14px; }
+
+  #withdrawalSection .wrap { max-width: 560px; }
+  #withdrawalSection .checkoutBlock { margin-bottom: 18px; }
+  #withdrawalSection .formRow { margin-top: 12px; }
+  #withdrawalSection .formRow:first-child { margin-top: 0; }
+  #withdrawalSection textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+    font-family: inherit; font-size: 14.5px; min-height: 90px; resize: vertical;
+  }
+  #withdrawalSection .reviewRow {
+    display: flex; justify-content: space-between; gap: 16px; padding: 10px 0;
+    border-top: 1px solid var(--line); font-size: 14px;
+  }
+  #withdrawalSection .reviewRow:first-child { border-top: none; }
+  #withdrawalSection .reviewRow span:first-child { color: var(--muted); }
+  #withdrawalSection .reviewRow span:last-child { color: var(--navy); font-weight: 600; text-align: right; }
+  #withdrawalStep2 { display: none; }
+</style>
+
+<section id="withdrawalSection" style="padding:12px 0 56px"><div class="wrap reveal">
+
+  <form class="sellForm" id="withdrawalForm" data-withdrawal-form data-backend="{{ withdrawal_backend | escape }}" novalidate>
+
+    <div id="withdrawalStep1">
+      <div class="checkoutBlock">
+        <h3>Jouw gegevens</h3>
+        <div class="formRow">
+          <input name="naam" placeholder="Volledige naam" autocomplete="name" required>
+        </div>
+        <div class="formRow">
+          <input type="email" name="email" placeholder="E-mailadres" autocomplete="email" required>
+        </div>
+        <div class="formRow">
+          <input name="bestelnummer" placeholder="Bestelnummer (bijv. #1234)" required>
+        </div>
+      </div>
+
+      <div class="checkoutBlock">
+        <h3>Toelichting (optioneel)</h3>
+        <div class="formRow">
+          <textarea name="reden" placeholder="Reden van herroeping (niet verplicht)"></textarea>
+        </div>
+      </div>
+
+      <button type="button" class="add" id="withdrawalNext" style="width:100%;height:52px;font-size:15px">Volgende →</button>
+    </div>
+
+    <div id="withdrawalStep2">
+      <div class="checkoutBlock">
+        <h3>Controleer je gegevens</h3>
+        <div class="reviewRow"><span>Naam</span><span id="reviewNaam"></span></div>
+        <div class="reviewRow"><span>E-mail</span><span id="reviewEmail"></span></div>
+        <div class="reviewRow"><span>Bestelnummer</span><span id="reviewBestelnummer"></span></div>
+        <div class="reviewRow" id="reviewRedenRow" style="display:none"><span>Toelichting</span><span id="reviewReden"></span></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px">
+        Door te bevestigen herroep je bovenstaande bestelling. We bevestigen de ontvangst direct per e-mail en nemen daarna contact met je op over de verdere afhandeling.
+      </p>
+      <p class="newsletterMsg" data-withdrawal-msg role="status" hidden></p>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn" id="withdrawalBack" style="flex:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:980px;padding:0 22px;height:52px">← Terug</button>
+        <button type="submit" class="add" data-withdrawal-submit style="flex:1;height:52px;font-size:15px">Bevestig herroeping</button>
+      </div>
+    </div>
+
+  </form>
+
+</div></section>
+
+<script>
+(function () {
+  var root = document.querySelector('[data-withdrawal-form]');
+  if (!root) return;
+  var backend = (root.dataset.backend || '').replace(/\/$/, '');
+
+  var step1 = document.getElementById('withdrawalStep1');
+  var step2 = document.getElementById('withdrawalStep2');
+  var form = document.getElementById('withdrawalForm');
+  var msg = form.querySelector('[data-withdrawal-msg]');
+  var submitBtn = form.querySelector('[data-withdrawal-submit]');
+
+  // Vooraf invullen vanuit het klantportaal (?bestelnummer=...&email=...).
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('bestelnummer')) form.elements['bestelnummer'].value = params.get('bestelnummer');
+  if (params.get('email')) form.elements['email'].value = params.get('email');
+  if (params.get('naam')) form.elements['naam'].value = params.get('naam');
+
+  document.getElementById('withdrawalNext').addEventListener('click', function () {
+    if (!form.elements['naam'].value || !form.elements['email'].value || !form.elements['bestelnummer'].value) {
+      step1.querySelector('input:invalid, input:placeholder-shown[required]');
+      form.reportValidity();
+      return;
+    }
+    document.getElementById('reviewNaam').textContent = form.elements['naam'].value;
+    document.getElementById('reviewEmail').textContent = form.elements['email'].value;
+    document.getElementById('reviewBestelnummer').textContent = form.elements['bestelnummer'].value;
+    var reden = form.elements['reden'].value.trim();
+    if (reden) {
+      document.getElementById('reviewReden').textContent = reden;
+      document.getElementById('reviewRedenRow').style.display = '';
+    } else {
+      document.getElementById('reviewRedenRow').style.display = 'none';
+    }
+    step1.style.display = 'none';
+    step2.style.display = 'block';
+    step2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('withdrawalBack').addEventListener('click', function () {
+    step2.style.display = 'none';
+    step1.style.display = 'block';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var fd = new FormData(form);
+    var payload = {
+      naam: fd.get('naam'),
+      email: fd.get('email'),
+      bestelnummer: fd.get('bestelnummer'),
+      reden: fd.get('reden'),
+    };
+
+    submitBtn.disabled = true;
+    msg.hidden = true;
+
+    fetch(backend + '/api/herroeping/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (res) {
+        if (!res.ok) {
+          msg.hidden = false;
+          msg.textContent = (res.data && res.data.error) || 'Er ging iets mis. Probeer het later opnieuw.';
+          msg.style.color = 'var(--coral-ink)';
+          submitBtn.disabled = false;
+          return;
+        }
+        form.innerHTML =
+          '<div class="orderDone" style="padding:30px 0">' +
+          '<div class="checkIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+          '<h2 style="font-size:22px">Herroeping ontvangen</h2>' +
+          '<p>We hebben je herroeping ontvangen en sturen je direct een bevestiging per e-mail. We nemen daarna contact met je op.</p>' +
+          '</div>';
+      })
+      .catch(function () {
+        msg.hidden = false;
+        msg.textContent = 'Er ging iets mis. Controleer je internetverbinding en probeer het opnieuw.';
+        msg.style.color = 'var(--coral-ink)';
+        submitBtn.disabled = false;
+      });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Herroeping",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Titel" },
+    { "type": "textarea", "id": "subtext", "label": "Subtekst" }
+  ],
+  "presets": [{ "name": "Herroeping" }]
+}
+{% endschema %}

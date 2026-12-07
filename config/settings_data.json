@@ -9,11 +9,14 @@
  */
 {
   "current": {
+    "meta_pixel_id": "1586304451978021",
+    "google_analytics_id": "G-9JTNXBV47L",
+    "google_ads_id": "",
     "sections": {
       "header": {
         "type": "header",
         "settings": {
-          "shop_collection": "",
+          "shop_collection": "alle-voorraad",
           "account_portal_url": "",
           "show_bestbuyphone_logo": true
         }
@@ -46,9 +49,6 @@
         "disabled": false,
         "settings": {}
       }
-    },
-    "meta_pixel_id": "1586304451978021",
-    "google_analytics_id": "G-9JTNXBV47L",
-    "google_ads_id": ""
+    }
   }
 }

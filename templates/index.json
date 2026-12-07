@@ -140,7 +140,7 @@
           "settings": {
             "collection": "apple-watch",
             "label": "Apple Watch",
-            "image": "shopify://shop_images/IMG_9333-scaled_643571a1-3322-4764-8d90-38f2c9d6ba9c.jpg"
+            "image": "shopify://shop_images/IMG_3450_2.jpg"
           }
         }
       },
@@ -169,9 +169,9 @@
       "settings": {
         "eyebrow": "",
         "heading": "",
-        "text": "",
-        "device_image": "shopify://shop_images/IMG_9280-scaled_7c51bc62-2dd2-4623-a81a-98f3b0ccbe7b.jpg",
-        "battery_image": "shopify://shop_images/IMG_9282-scaled_bf4f345f-e143-4860-96d3-b05a91fa552f.jpg"
+        "text": "<p>Is er een onderdeel vervangen? dan garanderen we dat dit altijd vervangen is door een origineel Apple onderdeel. We fotograferen we in dat geval&nbsp;<br/>eventuele onderdelen en servicehistorie zodat je precies weet welke onderdelen er origineel vervangen zijn.&nbsp;</p>",
+        "device_image": "shopify://shop_images/IMG_3425_3.jpg",
+        "battery_image": "shopify://shop_images/IMG_3512_3.jpg"
       }
     },
     "storycta": {

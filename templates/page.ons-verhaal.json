@@ -77,6 +77,7 @@
         "intro": "",
         "body": "",
         "image": "shopify://shop_images/iselectstore-unboxing-navy.jpg",
+        "image_fit": "cover",
         "alignment": "image_right"
       }
     },
@@ -134,18 +135,6 @@
         "review_count": ""
       }
     },
-    "video": {
-      "type": "story-video",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Het verhaal achter iSelectStore",
-        "video_file_url": "https://cdn.shopify.com/videos/c/vp/707c8056ba4749e0ac9fa6d832e3b139/707c8056ba4749e0ac9fa6d832e3b139.SD-480p-1.5Mbps-98518046.mp4",
-        "video_url": "",
-        "poster": "shopify://shop_images/iselectstore-story-video-poster.jpg",
-        "badge": "",
-        "placeholder_text": ""
-      }
-    },
     "timeline": {
       "type": "story-timeline",
       "blocks": {
@@ -198,6 +187,31 @@
         "subtext": ""
       }
     },
+    "rich_text_PQRqDV": {
+      "type": "rich-text",
+      "name": "Tekstblok",
+      "settings": {
+        "eyebrow": "Selected by who?",
+        "heading": "Het verhaal achter iSelectStore",
+        "text": "<p>Mijn naam is Twan de Haas, eigenaar van BestBuyPhone. Al op jonge leeftijd raakte ik enthousiast over de combinatie van design en technologie bij Apple. In 2017, toen ik in de brugklas zat, begon ik met het repareren en verkopen van iPhones. Dat deed ik tot mijn zeventiende. Toen merkte ik dat een gerepareerde iPhone soms minder betrouwbaar kan zijn dan een toestel dat nog in originele staat verkeert. Waarom dat zo is, lees je op de pagina&nbsp;<strong>‘Een originele iPhone?’</strong></p><p>Met de ervaring die ik had opgedaan als iPhone-reparateur en de uren die ik in een Apple-winkel had gewerkt, richtte ik in 2021 BestBuyPhone op. Ik was toen 19 jaar. Jarenlang verkochten we onder die naam iPhones. Inmiddels bieden we ook iPads, MacBooks, Apple Watches, iMacs en Mac mini’s aan. De naam BestBuyPhone paste daardoor niet meer goed bij ons assortiment. Ook onze huisstijl en webshop waren toe aan vernieuwing.</p><p>Vijf jaar en meer dan 6.000 tevreden klanten later is iSelectStore geboren. Elke dag helpen we meer mensen aan originele Apple-producten in premium pre-owned staat.&nbsp;</p>",
+        "show_tagline": true
+      }
+    },
+    "video": {
+      "type": "story-video",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Het verhaal achter iSelectStore",
+        "video_file_url": "",
+        "video_url": "",
+        "poster": "shopify://shop_images/IMG_4575.jpg",
+        "badge": "t",
+        "placeholder_text": "",
+        "hide_heading": true,
+        "hide_placeholder_text": true,
+        "hide_play_button": true
+      }
+    },
     "cta": {
       "type": "story-cta",
       "settings": {
@@ -217,6 +231,7 @@
     "intro",
     "trust",
     "timeline",
+    "rich_text_PQRqDV",
     "video",
     "cta"
   ]

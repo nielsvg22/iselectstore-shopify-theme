@@ -177,7 +177,7 @@ if (batteryInfoOverlay) {
   input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 })();
 
-// Category tab filter (client-side, among rendered cards)
+// Category tab filter (client-side, among rendered panels per tab)
 var tabs = document.querySelectorAll('#catTabs .tab');
 if (tabs.length) {
   tabs.forEach(function (t) {
@@ -187,10 +187,11 @@ if (tabs.length) {
       var cat = t.dataset.cat;
       var grid = t.closest('section').querySelector('.products');
       if (!grid) return;
-      grid.querySelectorAll('.card').forEach(function (card) {
-        var show = cat === 'Alle' || card.dataset.category === cat;
-        card.style.display = show ? '' : 'none';
+      grid.querySelectorAll('.catPanel').forEach(function (panel) {
+        var show = panel.dataset.cat === cat;
+        panel.style.display = show ? 'contents' : 'none';
       });
+      grid.classList.toggle('isSwipe', cat !== 'Alle');
     });
   });
 }
@@ -262,7 +263,7 @@ document.querySelectorAll('.accHead').forEach(function (h) {
 // Video-retargeting: publiceert milestone-events (25/50/75/95%) voor de
 // custom pixels (Meta/Google), zodat er later remarketing-doelgroepen op
 // gebouwd kunnen worden ("mensen die 50%+ van de video keken"). Doet niets
-// zolang er geen custom pixel naar 'video_engaged' luistert — puur voorbereiding.
+// zolang er geen custom pixel naar 'iselect:video_engaged' luistert.
 function trackVideoEngagement(video, videoName) {
   if (!video) return;
   var seen = {};
@@ -274,7 +275,7 @@ function trackVideoEngagement(video, videoName) {
       if (percent >= m && !seen[m]) {
         seen[m] = true;
         if (window.Shopify && window.Shopify.analytics && typeof window.Shopify.analytics.publish === 'function') {
-          window.Shopify.analytics.publish('video_engaged', { video: videoName, percent: m });
+          window.Shopify.analytics.publish('iselect:video_engaged', { video: videoName, percent: m });
         }
       }
     });
@@ -524,10 +525,26 @@ if (filterClose && filterSidebar) {
   }
 
   var MODELS = [
-    { name: 'iPhone 13', category: 'phone' },
     { name: 'iPhone 14', category: 'phone' },
+    { name: 'iPhone 14 Plus', category: 'phone' },
+    { name: 'iPhone 14 Pro', category: 'phone' },
+    { name: 'iPhone 14 Pro Max', category: 'phone' },
     { name: 'iPhone 15', category: 'phone' },
+    { name: 'iPhone 15 Plus', category: 'phone' },
+    { name: 'iPhone 15 Pro', category: 'phone' },
+    { name: 'iPhone 15 Pro Max', category: 'phone' },
     { name: 'iPhone 16', category: 'phone' },
+    { name: 'iPhone 16 Plus', category: 'phone' },
+    { name: 'iPhone 16 Pro', category: 'phone' },
+    { name: 'iPhone 16 Pro Max', category: 'phone' },
+    { name: 'iPhone 16e', category: 'phone' },
+    { name: 'iPhone Air', category: 'phone' },
+    { name: 'iPhone 17', category: 'phone' },
+    { name: 'iPhone 17 Pro', category: 'phone' },
+    { name: 'iPhone 17 Pro Max', category: 'phone' },
+    { name: 'iPhone 18', category: 'phone' },
+    { name: 'iPhone 18 Pro', category: 'phone' },
+    { name: 'iPhone 18 Pro Max', category: 'phone' },
     { name: pick(modelStrings, 'ipad', 'iPad (2020 of nieuwer)'), category: 'tablet' },
     { name: pick(modelStrings, 'macbook', 'MacBook Air/Pro (M1 of nieuwer)'), category: 'laptop' },
     { name: pick(modelStrings, 'watch', 'Apple Watch (Series 6 of nieuwer)'), category: 'watch' }
@@ -820,7 +837,7 @@ if (filterClose && filterSidebar) {
     }
   }
   document.addEventListener('click', function (e) {
-    var trigger = e.target.closest('.js-tradein-trigger');
+    var trigger = e.target.closest('.js-tradein-trigger') || e.target.closest('a[href="#inruil-waardeschatter"]');
     if (trigger) { e.preventDefault(); open(); }
   });
 })();

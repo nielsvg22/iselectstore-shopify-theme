@@ -29,7 +29,8 @@
         "heading": "Wat is een Apple product in originele staat?",
         "intro": "<p>Een origineel Apple product is een toestel dat voldoet aan de kwaliteitsstandaard van Apple. Dat betekent dat de iPhone uitsluitend is opgebouwd uit&nbsp;<strong>originele Apple-gecertificeerde onderdelen</strong>.</p><p>Indien er onderdelen zijn vervangen, gebeurt dit uitsluitend met&nbsp;<strong>gecertificeerde componenten</strong>&nbsp;die volledig compatibel zijn met het toestel. Hierdoor blijven prestaties, betrouwbaarheid en functionaliteit gewaarborgd.</p>",
         "body": "",
-        "image": "shopify://shop_images/IMG_0754_5.jpg",
+        "image": "shopify://shop_images/Schermafbeelding_2026-10-18_om_03.27.43_2.jpg",
+        "image_fit": "cover",
         "alignment": "image_left"
       }
     },
@@ -39,7 +40,7 @@
         "eyebrow": "",
         "heading": "",
         "intro": "Op de tweedehandsmarkt worden veel Apple producten verkocht als refurbished, zonder dat duidelijk wordt vermeld wat voor soort onderdelen er worden gebruikt en wat er precies aan vervangen of gerepareerd is Deze toestellen kunnen er netjes uitzien, maar zorgen in de praktijk vaak voor lagere prestaties, verminderde betrouwbaarheid en een kortere levensduur.",
-        "outro": "Bijvoorbeeld een smartphone is tegenwoordig essentieel. Betrouwbaarheid is dus geen luxe, maar een vereiste — daarom bouwen wij nooit met aftermarket-onderdelen."
+        "outro": "Bijvoorbeeld een smartphone is tegenwoordig essentieel. Betrouwbaarheid is dus geen luxe, maar een vereist,  daarom verkopen wij nooit met aftermarket-onderdelen."
       }
     },
     "benefits": {
@@ -110,7 +111,7 @@
             "label": "",
             "description": "",
             "good_text": "Origineel oled scherm, juiste Apple kwaliteit",
-            "bad_text": "lagere kwaliteit: lagere helderheid, mindere touch respons, geen TrueTone"
+            "bad_text": "lagere kwaliteit: lagere helderheid, mindere touch respons, geen TrueTone, trekt batterij sneller leeg"
           }
         },
         "row-3": {
@@ -120,7 +121,7 @@
             "label": "",
             "description": "",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Sneller capaciteitverlies/slijtage"
           }
         },
         "row-4": {
@@ -130,7 +131,7 @@
             "label": "",
             "description": "Geen foutmeldingen in iOS (onbekend onderdeel)",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Vaak systeemmeldingen: (onbekend onderdeel) mogelijk van lagere kwaliteit"
           }
         },
         "row-5": {
@@ -140,7 +141,7 @@
             "label": "",
             "description": "",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Groter risico op storingen, ongemak"
           }
         },
         "row-6": {
@@ -150,7 +151,7 @@
             "label": "",
             "description": "",
             "good_text": "",
-            "bad_text": ""
+            "bad_text": "Lagere restwaarde, minder makkelijk verkoopbaar"
           }
         }
       },
@@ -176,7 +177,7 @@
         "heading": "Hogere restwaarde",
         "intro": "<p>Een iPhone met originele onderdelen behoudt zijn waarde beter.</p>",
         "body": "<p>Bij inruil of verkoop krijg je meer terug, omdat je de zekerheid hebt van originele staat en een betrouwbare werking.</p>",
-        "image": "shopify://shop_images/iselectstore-batterij-restwaarde-bijgesneden-v2.jpg",
+        "image": "shopify://shop_images/IMG_3467_3.jpg",
         "image_fit": "contain",
         "alignment": "image_left"
       }

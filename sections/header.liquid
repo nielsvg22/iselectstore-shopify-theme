@@ -7,6 +7,12 @@
   <a class="logo" href="{{ routes.root_url }}">
     {% render 'brand-logo', loading: 'eager' %}
   </a>
+  {% if section.settings.show_bestbuyphone_logo %}
+    <div class="headerFormerly">
+      <span>{{ 'footer.formerly' | t }}</span>
+      <img src="{{ 'bestbuyphone-logo-temp.png' | asset_url }}" width="121" height="44" alt="{{ 'header.formerly' | t }}" loading="lazy" decoding="async">
+    </div>
+  {% endif %}
   <nav class="links">
     <a href="{{ routes.root_url }}">{{ 'header.nav.home' | t }}</a>
     <a href="{{ section.settings.shop_collection.url | default: routes.all_products_collection_url }}">{{ 'header.nav.stock' | t }}</a>
@@ -29,7 +35,16 @@
       </a>
     {% endif %}
   </div>
-</div></header>
+</div>
+{% if section.settings.show_bestbuyphone_logo %}
+  <div class="headerFormerlyMobileRow">
+    <div class="headerFormerly headerFormerlyMobile">
+      <span>{{ 'footer.formerly' | t }}</span>
+      <img src="{{ 'bestbuyphone-logo-temp.png' | asset_url }}" width="121" height="44" alt="{{ 'header.formerly' | t }}" loading="lazy" decoding="async">
+    </div>
+  </div>
+{% endif %}
+</header>
 
 <div class="top" id="uspBar"><div class="topin">
   <div class="topPair is-active"><span>{{ 'header.top.original_products' | t }}</span></div>
@@ -78,7 +93,8 @@
   "name": "Header",
   "settings": [
     { "type": "collection", "id": "shop_collection", "label": "Voorraad-collectie (koppeling 'Voorraad' in menu)" },
-    { "type": "url", "id": "account_portal_url", "label": "Klantenportaal URL", "info": "Leeg = pagina mijn-account indien aanwezig, anders het klantenportaal in het thema." }
+    { "type": "url", "id": "account_portal_url", "label": "Klantenportaal URL", "info": "Leeg = pagina mijn-account indien aanwezig, anders het klantenportaal in het thema." },
+    { "type": "checkbox", "id": "show_bestbuyphone_logo", "label": "Toon 'voorheen BestBuyPhone'-logo naast het logo in de header", "default": false }
   ]
 }
 {% endschema %}

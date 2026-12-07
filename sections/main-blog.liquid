@@ -1,51 +1,186 @@
-<section class="shopHero collectionHero"><div class="wrap">
-  <div class="breadcrumb"><a href="{{ routes.root_url }}">{{ 'collection.breadcrumb_home' | t }}</a><span aria-hidden="true">/</span><span>{{ blog.title | escape }}</span></div>
-  <p class="eyebrow">{{ 'blog.eyebrow' | t }}</p>
-  <h1>{{ blog.title | escape }}</h1>
-</div></section>
+<div class="wrap kbPage">
+  <nav class="kbCrumb"><a href="{{ routes.root_url }}">{{ 'collection.breadcrumb_home' | t }}</a> › <span>{{ blog.title | escape }}</span></nav>
+  <h1 class="kbH1">{{ blog.title | escape }}</h1>
+  <p class="kbSubtitle">{{ section.settings.subtitle | default: 'Koopgidsen, uitleg en antwoorden op je vragen over premium pre-owned Apple-producten.' }}</p>
 
-{% paginate blog.articles by 12 %}
-<section class="collectionListing"><div class="wrap">
+  <div class="kbSearch">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="kbSearchForm" autocomplete="off">
+      <input type="hidden" name="type" value="article">
+      <svg class="kbSearchIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" name="q" id="kbSearchInput" class="kbSearchInput" placeholder="Zoek in de kennisbank…" aria-label="Zoek in de kennisbank">
+    </form>
+    <div id="kbSearchResults" class="kbSearchResults" hidden></div>
+  </div>
+
+  {% paginate blog.articles by 15 %}
   {% if blog.articles.size == 0 %}
     <div class="noResults"><h2>{{ 'blog.empty_title' | t }}</h2><p>{{ 'blog.empty_text' | t }}</p></div>
   {% else %}
-    <div class="blogGrid">
-      {% for article in blog.articles %}
-        <a class="blogCard" href="{{ article.url }}">
-          <div class="blogCardImg">
+    {% for article in blog.articles %}
+      {% if forloop.first %}
+        {% assign kb_fcategory = '' %}
+        {% for tag in article.tags %}{% if tag != 'kennisbank' and kb_fcategory == '' %}{% assign kb_fcategory = tag %}{% endif %}{% endfor %}
+        {% assign kb_fwords = article.content | strip_html | split: ' ' | size %}
+        {% assign kb_fread = kb_fwords | divided_by: 200 | at_least: 1 %}
+        <a class="kbFeature" href="{{ article.url }}">
+          <div class="kbFeatureMedia">
             {% if article.image %}
-              <img src="{{ article.image | image_url: width: 640 }}" alt="{{ article.image.alt | default: article.title | escape }}" loading="lazy" width="640" height="{{ 640 | divided_by: article.image.aspect_ratio }}">
-            {% else %}
-              {% render 'brand-logo' %}
+              <img src="{{ article.image | image_url: width: 1000 }}" alt="{{ article.image.alt | default: article.title | escape }}" width="1000" height="525" loading="lazy">
             {% endif %}
           </div>
-          <div class="blogCardBody">
-            <p class="blogCardDate">{{ article.published_at | date: '%-d %B %Y' }}</p>
-            <h3>{{ article.title | escape }}</h3>
-            {% if article.excerpt != blank %}
-              <p class="blogCardExcerpt">{{ article.excerpt | strip_html | truncate: 120 }}</p>
-            {% else %}
-              <p class="blogCardExcerpt">{{ article.content | strip_html | truncate: 120 }}</p>
-            {% endif %}
-            <span class="blogCardLink">{{ 'blog.read_more' | t }} →</span>
+          <div class="kbFeatureBody">
+            {% if kb_fcategory != '' %}<span class="kbCat">{{ kb_fcategory }}</span>{% endif %}
+            <h2 class="kbFeatureTitle">{{ article.title | escape }}</h2>
+            <p class="kbFeatureExcerpt">{{ article.content | strip_html | truncate: 140 }}</p>
+            <span class="kbMeta">{{ article.published_at | date: '%-d %b %Y' }} · {{ kb_fread }} min lezen</span>
           </div>
         </a>
+      {% endif %}
+    {% endfor %}
+
+    <div class="kbGrid">
+      {% for article in blog.articles %}
+        {% unless forloop.first %}
+          {% assign kb_category = '' %}
+          {% for tag in article.tags %}{% if tag != 'kennisbank' and kb_category == '' %}{% assign kb_category = tag %}{% endif %}{% endfor %}
+          {% assign kb_words = article.content | strip_html | split: ' ' | size %}
+          {% assign kb_read = kb_words | divided_by: 200 | at_least: 1 %}
+          <a href="{{ article.url }}" class="kbCard">
+            <div class="kbCardMedia">
+              {% if article.image %}
+                <img src="{{ article.image | image_url: width: 500 }}" alt="{{ article.image.alt | default: article.title | escape }}" width="500" height="263" loading="lazy">
+              {% endif %}
+            </div>
+            <div class="kbCardBody">
+              {% if kb_category != '' %}<span class="kbCat">{{ kb_category }}</span>{% endif %}
+              <div class="kbCardTitle">{{ article.title | escape }}</div>
+              <span class="kbMetaSmall">{{ kb_read }} min lezen</span>
+            </div>
+          </a>
+        {% endunless %}
       {% endfor %}
     </div>
   {% endif %}
   {% if paginate.pages > 1 %}
-    <nav class="collectionPagination" aria-label="{{ 'collection.stock_order.pagination' | t }}">
+    <nav class="collectionPagination kbPagination" aria-label="{{ 'collection.stock_order.pagination' | t }}">
       {% if paginate.previous %}<a href="{{ paginate.previous.url }}" aria-label="{{ 'collection.previous_page' | t }}">←</a>{% endif %}
       {% for part in paginate.parts %}{% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% else %}<span aria-current="page">{{ part.title }}</span>{% endif %}{% endfor %}
       {% if paginate.next %}<a href="{{ paginate.next.url }}" aria-label="{{ 'collection.next_page' | t }}">→</a>{% endif %}
     </nav>
   {% endif %}
-</div></section>
-{% endpaginate %}
+  {% endpaginate %}
+</div>
+
+<style>
+  .kbPage{padding:56px 0 72px}
+  .kbCrumb{font-size:13px;color:var(--muted);margin-bottom:20px}
+  .kbCrumb a{color:var(--muted);text-decoration:none}
+  .kbCrumb a:hover{color:var(--navy)}
+  .kbH1{font-size:clamp(28px,3.4vw,38px);font-weight:800;color:var(--navy);letter-spacing:-.02em;margin:0 0 8px;font-family:var(--font-body)}
+  .kbSubtitle{font-size:15.5px;color:var(--muted);max-width:620px;margin:0 0 24px;line-height:1.5}
+  .kbCat{display:inline-block;font-size:11px;font-weight:600;color:var(--coral-ink);letter-spacing:.03em;margin-bottom:6px}
+  .kbMeta{font-size:13px;color:var(--muted)}
+  .kbMetaSmall{font-size:13px;color:var(--muted);margin-top:2px}
+
+  .kbSearch{position:relative;max-width:420px;margin:0 0 36px}
+  .kbSearchForm{position:relative;display:flex;align-items:center}
+  .kbSearchIcon{position:absolute;left:16px;color:var(--muted);pointer-events:none}
+  .kbSearchInput{width:100%;height:48px;border:1px solid var(--line);border-radius:100px;background:#fff;padding:0 18px 0 46px;font-size:15px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .kbSearchInput:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px var(--lightpink)}
+  .kbSearchInput::-webkit-search-cancel-button{display:none}
+  .kbSearchResults{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(31,48,73,.25);overflow:hidden;z-index:20;max-height:360px;overflow-y:auto}
+  .kbSearchResult{display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line)}
+  .kbSearchResult:last-child{border-bottom:none}
+  .kbSearchResult:hover,.kbSearchResult.kbActive{background:var(--soft)}
+  .kbSearchResultMedia{width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--soft);flex:0 0 auto}
+  .kbSearchResultMedia img{width:100%;height:100%;object-fit:cover;display:block}
+  .kbSearchResultTitle{font-size:14px;font-weight:600;color:var(--navy);line-height:1.3}
+  .kbSearchEmpty,.kbSearchMore{padding:12px 14px;font-size:13.5px;color:var(--muted)}
+  .kbSearchMore{border-top:1px solid var(--line);font-weight:600;color:var(--coral-ink)}
+  .kbSearchMore:hover{background:var(--soft)}
+
+  .kbFeature{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-bottom:40px;text-decoration:none;color:inherit}
+  .kbFeatureMedia{border-radius:18px;overflow:hidden;background:var(--soft);aspect-ratio:1000/525}
+  .kbFeatureMedia img{width:100%;height:100%;object-fit:cover;display:block}
+  .kbFeatureTitle{font-size:clamp(22px,2.4vw,28px);font-weight:700;color:var(--navy);letter-spacing:-.01em;line-height:1.2;margin:4px 0 10px;font-family:var(--font-body)}
+  .kbFeatureExcerpt{font-size:15.5px;color:var(--ink);line-height:1.6;margin:0 0 10px}
+  @media(max-width:860px){.kbFeature{grid-template-columns:1fr}}
+
+  .kbGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.kbGrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.kbGrid{grid-template-columns:1fr}}
+  @media(max-width:600px){.kbPage{padding-left:20px;padding-right:20px}}
+  .kbCard{display:block;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;text-decoration:none;color:inherit;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+  .kbCard:hover{transform:translateY(-4px);box-shadow:0 20px 34px -22px rgba(31,48,73,.18);border-color:transparent}
+  .kbCardMedia{aspect-ratio:500/263;background:var(--soft)}
+  .kbCardMedia img{width:100%;height:100%;object-fit:cover;display:block}
+  .kbCardBody{padding:14px 16px 16px}
+  .kbCardTitle{font-size:16px;font-weight:700;color:var(--navy);line-height:1.3;margin:2px 0 4px}
+  .kbPagination{margin-top:40px}
+</style>
+
+<script>
+(function () {
+  var input = document.getElementById('kbSearchInput');
+  var results = document.getElementById('kbSearchResults');
+  if (!input || !results) return;
+  var timer = null;
+  var currentQuery = '';
+
+  function close() {
+    results.hidden = true;
+    results.innerHTML = '';
+  }
+
+  function render(query, articles) {
+    if (!articles.length) {
+      results.innerHTML = '<div class="kbSearchEmpty">Geen artikelen gevonden voor "' + query.replace(/</g, '&lt;') + '"</div>';
+      results.hidden = false;
+      return;
+    }
+    var html = articles.slice(0, 6).map(function (a) {
+      var img = a.image ? '<div class="kbSearchResultMedia"><img src="' + a.image + '&width=88" alt="" loading="lazy"></div>' : '';
+      return '<a class="kbSearchResult" href="' + a.url + '">' + img + '<span class="kbSearchResultTitle">' + a.title + '</span></a>';
+    }).join('');
+    html += '<a class="kbSearchMore" href="/search?q=' + encodeURIComponent(query) + '&type=article">Alle resultaten voor "' + query.replace(/</g, '&lt;') + '" →</a>';
+    results.innerHTML = html;
+    results.hidden = false;
+  }
+
+  input.addEventListener('input', function () {
+    var query = input.value.trim();
+    currentQuery = query;
+    clearTimeout(timer);
+    if (query.length < 2) {
+      close();
+      return;
+    }
+    timer = setTimeout(function () {
+      fetch('/search/suggest.json?q=' + encodeURIComponent(query) + '&resources[type]=article&resources[limit]=8&resources[options][unavailable_products]=last')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (query !== currentQuery) return;
+          var articles = (data && data.resources && data.resources.results && data.resources.results.articles) || [];
+          render(query, articles);
+        })
+        .catch(function () { close(); });
+    }, 250);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.kbSearch')) close();
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();
+</script>
 
 {% schema %}
 {
   "name": "Blog",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "subtitle", "label": "Ondertitel onder 'Kennisbank'" }
+  ]
 }
 {% endschema %}

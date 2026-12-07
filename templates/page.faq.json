@@ -11,29 +11,47 @@
   "sections": {
     "main": {
       "type": "faq",
-      "settings": {},
       "blocks": {
         "faq-1": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "Zijn jullie producten refurbished?",
+            "answer": "<p>Al onze producten zijn originele premium pre-owned Apple producten. We gebruiken liever niet de term <em>\"refurbished\"</em> omdat er onder de naam \"refursibhed\" ook een heleboel toestellen worden verkocht van Lagere kwaliteit. Onze premium pre-owned Apple producten zijn namelijk van hogere kwaliteit omdat áls er een onderdeel vervangen is, wij kunnen garanderen dat is altijd vervangen is door een origineel Apple onderdeel. Wat resulteert in een premium tweedehands ervaring.&nbsp;</p>"
+          }
+        },
+        "faq_nyx7CQ": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan ik het product ook afhalen?",
+            "answer": "<p>Zeker kan dat, afhalen is mogelijk op afspraak. Neem met ons contact op via whatsapp voor het inplannen van een afhaalafspraak.&nbsp;Vaak is afhalen buiten kantoortijden ook mogelijk.</p>"
+          }
+        },
+        "faq_wWV7if": {
+          "type": "faq",
+          "settings": {
+            "question": "Was eerder jullie naam niet BestBuyPhone?",
+            "answer": "<p>Inderdaad! Sinds december 2026 heten wij iSelectStore en niet meer BestBuyPhone. De service en kwaliteit die u an ons gewend bent maar dan onder een nieuwe naam. Alles blijft dus het zelfde, alleen de naam is veranderd.</p>"
+          }
         },
         "faq-2": {
           "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "Wat houdt batterijconditie is?",
+            "answer": "<p>verwijzing</p>"
+          }
         },
-        "faq-3": {
+        "faq_dxPrCL": {
           "type": "faq",
-          "settings": {}
-        },
-        "faq-4": {
-          "type": "faq",
-          "settings": {}
+          "settings": {
+            "question": "Kan je het product voor mij achter houden?",
+            "answer": "<p>Wil je graag een product kopen maar ben je niet in de gelegenheid op korte termijn langs te komen? Voor het reserveren van een product wordt altijd een aanbetaling van 20 euro gevraagd om te verzekeren dat het product niet voor niks wordt achter gehouden. Bent u hier, en bevalt het product niet? dan krijgt u de 20 euro retour.</p>"
+          }
         },
         "faq-5": {
           "type": "faq",
           "settings": {
             "question": "Waarom is kopen bij iSelectStore?",
-            "answer": "<p>Transparantie over de staat: bij iSelectStore zie je de exacte staat van elke iPhone die we aanbieden. Je bekijkt dus het daadwerkelijke toestel dat je gaat kopen. Bij veel refurbished iPhone-aanbieders wordt de staat vaak omschreven met vage kwaliteitsniveaus, wat vaak tot teleurstelling leidt bij de levering door meer gebruikerssporen dan verwacht. Bij iSelectStore weet je precies wat je koopt. Betere prijzen: de prijzen bij iSelectStore zijn aanzienlijk scherper dan bij andere refurbished partijen zoals Swappie en verkeren bovendien in een veel betere staat, mét een exacte hoge batterijconditie! Originele onderdelen: iSelectStore verkoopt uitsluitend iPhones met originele onderdelen, wat betekent dat áls er iets aan de iPhone gerepareerd is dit is gedaan door een Apple-gecertificeerde reparateur. Dit kun je ook terugzien in de instellingen van de iPhone onder 'gecontroleerd onderdeel'. Het gebruik van replica-onderdelen leidt vaak tot een lagere betrouwbaarheid en kwaliteit van het toestel. Persoonlijk advies en ondersteuning: iSelectStore wordt gerund door een jonge ondernemer die je persoonlijk en direct te woord staat bij vragen. Bij ons krijg je niet alleen een kwalitatief product, maar ook persoonlijke service.</p>"
+            "answer": "<p><strong>Transparantie over de staat: </strong>bij iSelectStore zie je de exacte staat van elke iPhone die we aanbieden. Je bekijkt dus het daadwerkelijke toestel dat je gaat kopen. Bij veel refurbished iPhone-aanbieders wordt de staat vaak omschreven met vage kwaliteitsniveaus, wat vaak tot teleurstelling leidt bij de levering door meer gebruikerssporen dan verwacht. Bij iSelectStore weet je precies wat je koopt. <strong>Betere prijzen: </strong>de prijzen bij iSelectStore zijn aanzienlijk scherper dan bij andere refurbished partijen zoals Swappie en verkeren bovendien in een veel betere staat, mét &nbsp;exacte en veelal hoge batterijconditie! <strong>Originele onderdelen:</strong> iSelectStore verkoopt uitsluitend iPhones met originele onderdelen, wat betekent dat áls er iets aan de iPhone gerepareerd is dit is gedaan door een Apple-gecertificeerde reparateur. Dit kun je ook terugzien in de instellingen van de iPhone onder 'gecontroleerd onderdeel'. Het gebruik van replica-onderdelen leidt vaak tot een lagere betrouwbaarheid en kwaliteit van het toestel. Persoonlijk advies en ondersteuning: iSelectStore wordt gerund door een jonge ondernemer die je persoonlijk en direct te woord staat bij vragen. Bij ons krijg je niet alleen een kwalitatief product, maar ook <strong>persoonlijke service.</strong></p>"
           }
         },
         "faq-6": {
@@ -68,7 +86,7 @@
           "type": "faq",
           "settings": {
             "question": "Waar kan ik de verschillen tussen de iPhone-modellen vinden?",
-            "answer": "<p>Op de Apple-website kun je onder iPhone's 'vergelijk' heel makkelijk de iPhone-modellen vergelijken op specificaties.</p>"
+            "answer": "<p>Op de Apple-website kun je onder iPhone's 'vergelijk' heel makkelijk de iPhone-modellen vergelijken op specificaties. Dit geld ook voor iPad, Apple watch en Mac</p>"
           }
         },
         "faq-11": {
@@ -89,7 +107,7 @@
           "type": "faq",
           "settings": {
             "question": "Ruilen jullie ook in?",
-            "answer": "<p>Ruil je Apple-product eenvoudig bij ons in! Vanaf iPhone 11, iPad 7, iPad Pro 4e generatie en iPad Air 3e generatie profiteer je van marktconforme inruilprijzen. Zelf verkopen levert soms iets meer op, maar kost vaak veel tijd en frustratie door no-shows en moeizame onderhandelingen. Bij ons kies je voor gemak, zekerheid en direct een eerlijke prijs.</p>"
+            "answer": "<p>Ruil je Apple-product eenvoudig bij ons in! Vanaf iPhone 11, iPad 7e generatie, iPad Pro 12,9 4e generatie iPad Pro 11 2e generatie, Mac mini M1, iMac M1, iPad Air 3e generatie, MacBook Pro&Air M1, Watch ultra 1 en Watch 9 profiteer je van marktconforme inruilprijzen. Zelf verkopen levert soms iets meer op, maar kost vaak veel tijd en frustratie door no-shows en moeizame onderhandelingen. Bij ons kies je voor gemak, zekerheid en direct een eerlijke prijs.</p>"
           }
         },
         "faq-14": {
@@ -131,14 +149,7 @@
           "type": "faq",
           "settings": {
             "question": "Heb je een iPhone ouder dan een iPhone 11 en wil je deze inruilen?",
-            "answer": "<p>Dan is inruilen vaak niet meer de moeite waard. De opbrengst ligt meestal rond een paar tientjes, terwijl het toestel technisch vaak nog prima werkt. Zonde eigenlijk. Je kunt er nog gewoon mee bellen, filmen, gamen en muziek luisteren, maar de tweedehandsmarkt betaalt er simpelweg te weinig voor. Wij raden daarom aan het toestel als reserve te houden. Heb je al een reservetoestel liggen? Overweeg dan om het te doneren! Wij zorgen ervoor dat het toestel volledig wordt gewist en klaargemaakt, zodat een kind in Ethiopië er nog echt iets aan heeft. Zo krijgt je oude telefoon alsnog een tweede leven waar het verschil maakt.</p>"
-          }
-        },
-        "faq-20": {
-          "type": "faq",
-          "settings": {
-            "question": "Heeft de geadverteerde iPhone e-SIM, een fysieke simkaart gleuf of dual sim?",
-            "answer": "<p>Als er in de titel van de productpagina geen 'e-sim' staat, kun je ervan uitgaan dat het een model betreft met fysieke simkaartmogelijkheid en e-sim mogelijkheid. Als er wel 'e-sim' in de titel staat, gaat het om een model met 2x e-sim mogelijkheid, met uitzondering van modellen als de 'iPhone Air' — gezien deze alleen in e-sim-uitvoering bestaat.</p>"
+            "answer": "<p>Dan is inruilen vaak niet meer de moeite waard. De opbrengst ligt meestal rond een paar tientjes, terwijl het toestel technisch vaak nog prima werkt. Zonde eigenlijk. Je kunt er nog gewoon mee bellen, filmen, gamen en muziek luisteren, maar de tweedehandsmarkt betaalt er simpelweg te weinig voor. Wij raden daarom aan het toestel als reserve te houden. Heb je al een reservetoestel liggen? Overweeg dan om het te doneren! Wij zorgen ervoor dat het toestel volledig wordt gewist en klaargemaakt, zodat een kind in Ethiopië er nog echt iets aan heeft. Zo krijgt je oude telefoon alsnog een tweede leven waar het verschil maakt.<br/><br/>Ook volledig afgeschreven Apple producten die kapot zijn of niet meer aan gaan zijn nog van waarde, vaak zitten er nog zo'n 10 to 15 euro aan waardevolle metalen in zoals goud en zilver. Deze toestellen kunt u ook bij ons kwijt en donderen wij aan stichting opkikker.&nbsp;</p>"
           }
         },
         "faq-21": {
@@ -147,13 +158,30 @@
             "question": "Is de aangeboden iPhone simlock vrij?",
             "answer": "<p>Alle aangeboden iPhone's zijn simlock vrij.</p>"
           }
+        },
+        "faq-3": {
+          "type": "faq",
+          "settings": {
+            "question": "Wat houdt de garantie in?",
+            "answer": "<p>Elk toestel wordt geleverd met 6 tot 12 maanden garantie, afhankelijk van het product. Bekijk onze <a href=\"/pages/garantie\">garantiepagina</a> voor de volledige voorwaarden.</p>"
+          }
+        },
+        "faq-4": {
+          "type": "faq",
+          "settings": {
+            "question": "Kan ik mijn oude toestel inruilen?",
+            "answer": "<p>Zeker! Gebruik onze <a href=\"#inruil-waardeschatter\">inruil-waardeschatter</a> voor een indicatie van de waarde.</p>"
+          }
         }
       },
       "block_order": [
         "faq-1",
+        "faq_nyx7CQ",
+        "faq_wWV7if",
         "faq-2",
         "faq-3",
         "faq-4",
+        "faq_dxPrCL",
         "faq-5",
         "faq-6",
         "faq-7",
@@ -169,9 +197,9 @@
         "faq-17",
         "faq-18",
         "faq-19",
-        "faq-20",
         "faq-21"
-      ]
+      ],
+      "settings": {}
     }
   },
   "order": [
