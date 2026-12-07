@@ -48,49 +48,35 @@
 %}
 
 {% comment %}
-  "Dit toestel" = kenmerken van dit exacte exemplaar (opslag, batterij,
-  kleur, SIM/eSIM, conditie, garantie, laadcycli …).
-  "Algemene specificaties" = vaste eigenschappen van het model.
-  Beide lezen via snippets/spec-row → spec-value (custom → app…-mkt fallback).
+  "Dit toestel" toont sinds de dec-2026-redesign geen losse spec-tabel meer,
+  maar de 4 USP-pictogram-regels (zie pdpFeatures hieronder) — opslag/kleur/
+  SIM/wifi/laadcycli/doos verhuisden naar "Algemene specificaties" of het
+  nieuwe Simkaart/Inclusief-blok. Beide lezen via snippets/spec-row →
+  spec-value (custom → app…-mkt fallback).
 {% endcomment %}
-{% capture device_rows %}
-  {% render 'spec-row', product: product, key: 'storage_gb', label: 'product_page.spec_storage', format: 'storage', types: 'iPhone|iPad|MacBook|iMac|Mac mini' %}
-  {% render 'spec-row', product: product, key: 'battery_percentage', label: 'product_page.spec_battery', format: 'percent', types: 'iPhone|iPad|MacBook|Apple Watch', help_label: 'product_page.battery_help_link', help_class: 'js-battery-info-trigger' %}
-  {% render 'spec-row', product: product, key: 'color', label: 'product_page.field_color' %}
-  {% render 'spec-row', product: product, key: 'sim_type', label: 'product_page.field_sim', types: 'iPhone|iPad' %}
-  {% render 'spec-row', product: product, key: 'wifi_cellular', label: 'product_page.field_wifi_cellular', types: 'iPad' %}
-  {% render 'spec-row', product: product, key: 'condition', label: 'product_page.spec_condition' %}
-  {% render 'spec-row', product: product, key: 'warranty_months', label: 'product_page.spec_warranty', format: 'warranty' %}
-  {% render 'spec-row', product: product, key: 'cycle_count', label: 'product_page.field_cycles', types: 'iPhone|iPad|MacBook|Apple Watch' %}
-  {% render 'spec-row', product: product, key: 'keyboard_layout', label: 'product_page.field_keyboard_layout', types: 'MacBook' %}
-  {% render 'spec-row', product: product, key: 'box_included', label: 'product_page.field_box', format: 'boolean', types: 'iPhone|iPad|MacBook' %}
-  {% render 'spec-row', product: product, key: 'accessories', label: 'product_page.field_accessories', format: 'wide', types: 'iPhone|iPad|MacBook|Mac mini|Apple Watch' %}
-  {% render 'spec-row', product: product, key: 'cosmetic_notes', label: 'product_page.field_cosmetic_notes', format: 'wide' %}
-  {% render 'spec-row', product: product, key: 'watch_band', label: 'product_page.field_band', types: 'Apple Watch' %}
-{% endcapture %}
-{% assign device_rows = device_rows | strip %}
-
 {% capture general_rows %}
   {% render 'spec-row', product: product, key: 'model', label: 'product_page.field_model' %}
   {% render 'spec-row', product: product, key: 'generation', label: 'product_page.field_generation', types: 'iPhone|iPad' %}
+  {% render 'spec-row', product: product, key: 'color', label: 'product_page.field_color' %}
   {% render 'spec-row', product: product, key: 'screen_size', label: 'product_page.field_screen', types: 'iPad|MacBook|iMac' %}
   {% render 'spec-row', product: product, key: 'model_year', label: 'product_page.field_year', types: 'MacBook|iMac|Mac mini' %}
   {% render 'spec-row', product: product, key: 'chip', label: 'product_page.field_chip', types: 'iPhone|iPad|MacBook|iMac|Mac mini' %}
   {% render 'spec-row', product: product, key: 'cpu_variant', label: 'product_page.field_cpu', types: 'MacBook|Mac mini' %}
   {% render 'spec-row', product: product, key: 'gpu_variant', label: 'product_page.field_gpu', types: 'MacBook|iMac|Mac mini' %}
   {% render 'spec-row', product: product, key: 'ram_gb', label: 'product_page.field_ram', format: 'storage', types: 'MacBook|iMac|Mac mini' %}
+  {% render 'spec-row', product: product, key: 'wifi_cellular', label: 'product_page.field_wifi_cellular', types: 'iPad' %}
   {% render 'spec-row', product: product, key: 'apple_pencil_support', label: 'product_page.field_pencil', format: 'boolean', types: 'iPad' %}
   {% render 'spec-row', product: product, key: 'watch_series', label: 'product_page.field_series', types: 'Apple Watch' %}
   {% render 'spec-row', product: product, key: 'watch_case_size', label: 'product_page.field_case_size', types: 'Apple Watch' %}
   {% render 'spec-row', product: product, key: 'watch_material', label: 'product_page.field_material', types: 'Apple Watch' %}
+  {% render 'spec-row', product: product, key: 'watch_band', label: 'product_page.field_band', types: 'Apple Watch' %}
   {% render 'spec-row', product: product, key: 'watch_connectivity', label: 'product_page.field_connectivity', types: 'Apple Watch' %}
+  {% render 'spec-row', product: product, key: 'keyboard_layout', label: 'product_page.field_keyboard_layout', types: 'MacBook' %}
   {% render 'spec-row', product: product, key: 'keyboard_included', label: 'product_page.field_keyboard_included', format: 'boolean', types: 'iMac' %}
   {% render 'spec-row', product: product, key: 'mouse_included', label: 'product_page.field_mouse_included', format: 'boolean', types: 'iMac' %}
+  {% render 'spec-row', product: product, key: 'box_included', label: 'product_page.field_box', format: 'boolean', types: 'iPhone|iPad|MacBook' %}
 {% endcapture %}
 {% assign general_rows = general_rows | strip %}
-
-{% capture condition_display %}{% render 'spec-value', product: product, key: 'condition' %}{% endcapture %}
-{% assign condition_display = condition_display | strip %}
 
 <section style="padding-top:0"><div class="wrap">
   <div class="pdp">
@@ -182,19 +168,18 @@
           <span class="margeBadge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             {{ 'product_page.margin_scheme' | t }}
+            <button type="button" class="margeInfoToggle" aria-expanded="false" aria-controls="margeInfoPanel-{{ product.id }}">i<span class="visuallyHidden">{{ 'product_page.margin_scheme_info_aria' | t }}</span></button>
           </span>
         {% endif %}
-        {% if current_variant.compare_at_price > current_variant.price %}
-          {% assign saving = current_variant.compare_at_price | minus: current_variant.price %}
-          <span class="pdpSaving">{{ 'product_page.saving_prefix' | t }} {{ saving | money }}</span>
-        {% endif %}
       </div>
+      {% if is_device %}
+        <div class="margeInfoPanel" id="margeInfoPanel-{{ product.id }}" hidden>
+          <p>{{ 'product_page.margin_scheme_info' | t }}</p>
+        </div>
+      {% endif %}
       {% assign original_retail_price = product.metafields.custom.original_retail_price %}
       {% if is_device and original_retail_price != blank %}
         <p class="pdpWasNew">{{ 'product_page.was_new' | t }} <strong>{{ original_retail_price | times: 100 | money }}</strong></p>
-      {% endif %}
-      {% if is_device %}
-        <p class="pdpMarginNote">{{ 'product_page.margin_scheme_note' | t }}</p>
       {% endif %}
       {% if current_variant.available == false %}
         <p class="stockNote stockNote--sold">{{ 'products.product.sold_out' | t }}</p>
@@ -207,13 +192,81 @@
         <span>{{ 'header.top.shipping' | t }}</span>
       </div>
 
-      {% if device_rows != blank %}
-        <div class="specs">
+      {% comment %}
+        "Dit toestel" / "Dit exacte exemplaar": de 4 USP-pictogramregels.
+        usp_highlight_text (USP1) is per product vrij in te vullen door de
+        eigenaar in Shopify Admin — leeg = generieke standaardtekst.
+      {% endcomment %}
+      {% if product.type != blank %}{% assign feature_product_type = product.type %}{% else %}{% assign feature_product_type = 'product_page.apple_product_default' | t %}{% endif %}
+      {% assign usp1_text = product.metafields.custom.usp_highlight_text.value | default: product.metafields.custom.usp_highlight_text %}
+      {% if usp1_text == blank %}{% assign usp1_text = 'product_page.feature_original' | t: type: feature_product_type %}{% endif %}
+
+      {% capture usp2_battery %}{% render 'spec-value', product: product, key: 'battery_percentage' %}{% endcapture %}
+      {% assign usp2_battery = usp2_battery | strip %}
+      {% capture usp2_cycles %}{% render 'spec-value', product: product, key: 'cycle_count' %}{% endcapture %}
+      {% assign usp2_cycles = usp2_cycles | strip %}
+      {% if usp2_battery != blank %}
+        {% assign usp2_text = 'product_page.feature_battery' | t: percentage: usp2_battery %}
+        {% if usp2_cycles != blank %}
+          {% assign usp2_cycles_text = 'product_page.feature_cycles' | t: count: usp2_cycles %}
+          {% assign usp2_text = usp2_text | append: ' — ' | append: usp2_cycles_text %}
+        {% endif %}
+      {% endif %}
+
+      {% capture usp3_condition %}{% render 'spec-value', product: product, key: 'condition' %}{% endcapture %}
+      {% assign usp3_condition = usp3_condition | strip %}
+      {% assign usp3_notes = product.metafields.custom.cosmetic_notes.value | default: product.metafields.custom.cosmetic_notes %}
+
+      {% capture usp4_warranty %}{% render 'spec-value', product: product, key: 'warranty_months', format: 'warranty' %}{% endcapture %}
+      {% assign usp4_warranty = usp4_warranty | strip %}
+      {% assign show_guarantee_link_inline = false %}
+      {% if section.settings.show_guarantee_link and guarantee_page != blank %}{% assign show_guarantee_link_inline = true %}{% endif %}
+
+      {% if usp2_battery != blank or usp3_condition != blank or usp4_warranty != blank %}
+        <div class="pdpDeviceCard">
           <div class="specsHead">
             <b>{{ 'product_page.device_heading' | t }}</b>
             <span>{{ 'product_page.device_sub' | t }}</span>
           </div>
-          {{ device_rows }}
+          <div class="pdpFeatures" style="border-top:0;padding-top:0">
+            <div class="pdpFeature">{% render 'brand-usp', icon: 'original' %}<span>{{ usp1_text }}</span></div>
+            {% if usp2_battery != blank %}
+              <div class="pdpFeature">
+                {% render 'brand-usp', icon: 'battery' %}
+                <div><span>{{ usp2_text }}</span> <button type="button" class="specHelp js-battery-info-trigger">{{ 'product_page.feature_battery_help' | t }}</button></div>
+              </div>
+            {% endif %}
+            {% if usp3_condition != blank %}
+              <div class="pdpFeature">
+                {% render 'brand-usp', icon: 'photos' %}
+                <div>
+                  <span>{{ 'product_page.feature_cosmetic_prefix' | t }} {{ usp3_condition }}</span>
+                  {% if usp3_notes != blank %}
+                    <details class="cosmeticDetails">
+                      <summary class="specHelp">{{ 'product_page.feature_cosmetic_cta' | t }}</summary>
+                      <p>{{ usp3_notes }}</p>
+                    </details>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+            {% if usp4_warranty != blank %}
+              <div class="pdpFeature">
+                {% render 'brand-usp', icon: 'warranty' %}
+                <div><span>{{ 'product_page.spec_warranty' | t }}: {{ usp4_warranty }}</span>{% if show_guarantee_link_inline %} <a class="specHelp" href="{{ guarantee_page.url }}">{{ 'product_page.link_guarantee' | t }}</a>{% endif %}</div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% comment %} Nieuw: Simkaart / Inclusief — accessories-metafield hergebruikt als vrij invulbare "Inclusief"-tekst. {% endcomment %}
+      {% assign sim_value = product.metafields.custom.sim_type.value | default: product.metafields.custom.sim_type %}
+      {% assign included_value = product.metafields.custom.accessories.value | default: product.metafields.custom.accessories %}
+      {% if sim_value != blank or included_value != blank %}
+        <div class="pdpSimIncluded">
+          {% if sim_value != blank %}<div><span>{{ 'product_page.field_simcard' | t }}</span><b>{{ sim_value }}</b></div>{% endif %}
+          {% if included_value != blank %}<div><span>{{ 'product_page.field_included' | t }}</span><b>{{ included_value }}</b></div>{% endif %}
         </div>
       {% endif %}
 
@@ -281,56 +334,21 @@
 
       <a class="btn js-tradein-trigger" style="width:100%;margin-bottom:14px" href="#">{{ 'product_page.trade_in_cta' | t }}</a>
 
-      <div class="pdpFeatures">
-        {% if product.type != blank %}{% assign feature_product_type = product.type %}{% else %}{% assign feature_product_type = 'product_page.apple_product_default' | t %}{% endif %}
-        <div class="pdpFeature">{% render 'brand-usp', icon: 'original' %}{{ 'product_page.feature_original' | t: type: feature_product_type }}</div>
-        {% capture feature_battery %}{% render 'spec-value', product: product, key: 'battery_percentage' %}{% endcapture %}
-        {% assign feature_battery = feature_battery | strip %}
-        {% if feature_battery != blank %}<div class="pdpFeature">{% render 'brand-usp', icon: 'battery' %}{{ 'product_page.feature_battery' | t: percentage: feature_battery }}</div>{% endif %}
-        {% capture feature_cycles %}{% render 'spec-value', product: product, key: 'cycle_count' %}{% endcapture %}
-        {% assign feature_cycles = feature_cycles | strip %}
-        {% if feature_cycles != blank %}<div class="pdpFeature">{% render 'brand-usp', icon: 'battery' %}{{ 'product_page.feature_cycles' | t: count: feature_cycles }}</div>{% endif %}
-        {% capture feature_condition %}{% render 'spec-value', product: product, key: 'condition' %}{% endcapture %}
-        {% assign feature_condition = feature_condition | strip %}
-        {% if feature_condition != blank %}<div class="pdpFeature">{% render 'brand-usp', icon: 'photos' %}{{ 'product_page.feature_condition' | t: condition: feature_condition }}</div>{% endif %}
-        {% capture feature_warranty %}{% render 'spec-value', product: product, key: 'warranty_months' %}{% endcapture %}
-        {% assign feature_warranty = feature_warranty | strip %}
-        {% if feature_warranty != blank %}<div class="pdpFeature">{% render 'brand-usp', icon: 'warranty' %}{{ 'product_page.feature_warranty' | t: months: feature_warranty }}</div>{% endif %}
-      </div>
-
-      {% assign show_guarantee_link = false %}
-      {% if section.settings.show_guarantee_link and guarantee_page != blank %}{% assign show_guarantee_link = true %}{% endif %}
-      {% assign show_condition_link = false %}
-      {% if section.settings.show_condition_link and condition_page != blank %}{% assign show_condition_link = true %}{% endif %}
-      {% if show_guarantee_link or show_condition_link %}
-        <div class="pdpLinks">
-          {% if show_guarantee_link %}
-            <a class="pdpLink" href="{{ guarantee_page.url }}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-4z"/></svg>
-              <span>{{ 'product_page.link_guarantee' | t }}</span>
-            </a>
-          {% endif %}
-          {% if show_condition_link %}
-            <a class="pdpLink" href="{{ condition_page.url }}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 5-5"/></svg>
-              <span>{{ 'product_page.link_condition' | t }}</span>
-            </a>
-          {% endif %}
-        </div>
-      {% endif %}
-
+      {% comment %}
+        pdpFeatures/pdpLinks stonden hier vroeger los onder de koopknop — nu
+        verplaatst/samengevoegd in de "Dit toestel"-USP-kaart hierboven (incl.
+        de garantiepagina-link, inline naast de garantieregel). Het aparte
+        condition_page-linkje verviel: "Bekijk de details" + het Conditie-
+        accordeon hieronder dekken dat al.
+      {% endcomment %}
       {% assign condition_text_default = 'product_page.condition_text_default' | t %}
       {% assign guarantee_text_default = 'product_page.guarantee_text_default' | t %}
       {% capture condition_body %}
-        {% if condition_display != blank %}<p class="accStrong">{{ condition_display }}</p>{% endif %}
         <p>{{ section.settings.condition_text | default: condition_text_default }}</p>
-        {% if section.settings.show_condition_link and condition_page != blank %}
-          <a class="accLink" href="{{ condition_page.url }}">{{ 'product_page.condition_link_cta' | t }}</a>
-        {% endif %}
       {% endcapture %}
       {% capture guarantee_body %}
         <p>{{ section.settings.guarantee_text | default: guarantee_text_default }}</p>
-        {% if section.settings.show_guarantee_link and guarantee_page != blank %}
+        {% if show_guarantee_link_inline %}
           <a class="accLink" href="{{ guarantee_page.url }}">{{ 'product_page.guarantee_link_cta' | t }}</a>
         {% endif %}
       {% endcapture %}
@@ -421,8 +439,8 @@
     { "type": "page", "id": "guarantee_page", "label": "Garantiepagina" },
     { "type": "checkbox", "id": "show_guarantee_link", "label": "Link naar garantiepagina tonen", "default": true },
     { "type": "textarea", "id": "guarantee_text", "label": "Garantie-uitleg (accordeon)" },
-    { "type": "page", "id": "condition_page", "label": "Conditiepagina" },
-    { "type": "checkbox", "id": "show_condition_link", "label": "Link naar conditiepagina tonen", "default": true },
+    { "type": "page", "id": "condition_page", "label": "Conditiepagina (ongebruikt sinds dec. 2026)" },
+    { "type": "checkbox", "id": "show_condition_link", "label": "Link naar conditiepagina (ongebruikt sinds dec. 2026)", "default": true },
     { "type": "textarea", "id": "condition_text", "label": "Conditie-uitleg (accordeon)" },
     { "type": "header", "content": "Video in fotogalerij" },
     { "type": "video", "id": "gallery_video", "label": "Video (laatste miniatuur, op elke productpagina)" },
