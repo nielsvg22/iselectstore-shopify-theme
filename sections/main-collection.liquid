@@ -20,6 +20,44 @@
     endif
   endfor
 %}
+{% comment %}
+  Model-filterdata vóór {% paginate %} berekenen — collection.products raakt
+  daarbinnen beperkt tot de 24 producten van de huidige pagina, dus hier (nog
+  buiten dat blok) geeft het wél alle (tot 250) producten die aan de huidige
+  filters voldoen. Zie de toelichting bij het gerenderde filterblok verderop.
+{% endcomment %}
+{% liquid
+  assign model_active_type_count = 0
+  for filter in collection.filters
+    assign model_filter_param = filter.param_name | default: filter.values.first.param_name
+    if model_filter_param == 'filter.p.product_type'
+      assign model_active_type_count = filter.active_values.size
+    endif
+  endfor
+  assign model_keys = ''
+  if model_active_type_count == 1
+    for product in collection.products limit: 250
+      assign m = product.metafields.custom.model.value
+      if m != blank
+        assign needle = m | append: '||'
+        unless model_keys contains needle
+          assign model_keys = model_keys | append: needle
+        endunless
+      endif
+    endfor
+  endif
+  assign model_list = model_keys | split: '||' | sort
+  assign model_counts_encoded = ''
+  for model_name in model_list
+    assign model_count = 0
+    for product in collection.products limit: 250
+      if product.metafields.custom.model.value == model_name
+        assign model_count = model_count | plus: 1
+      endif
+    endfor
+    assign model_counts_encoded = model_counts_encoded | append: model_name | append: '==' | append: model_count | append: '||'
+  endfor
+%}
 {% paginate collection.products by 24 %}
 <section class="collectionListing"><div class="wrap">
   <div class="shopLayout collectionLayout">
@@ -62,51 +100,24 @@
           werken volledig los, client-side, via collection.js — zie data-model
           op elke product-card. Alleen zinvol zodra precies 1 producttype
           actief is (anders meng je bv. iPhone- en Watch-modellen door elkaar).
+          model_list/model_counts_encoded zijn vóór {% paginate %} berekend
+          (zie boven) zodat de aantallen de hele collectie dekken, niet alleen
+          de 24 producten van de huidige pagina.
         {% endcomment %}
-        {% liquid
-          assign active_type_count = 0
-          for filter in collection.filters
-            assign param = filter.param_name | default: filter.values.first.param_name
-            if param == 'filter.p.product_type'
-              assign active_type_count = filter.active_values.size
-            endif
-          endfor
-        %}
-        {% if active_type_count == 1 %}
-          {% liquid
-            assign model_keys = ''
-            for product in collection.products limit: 250
-              assign m = product.metafields.custom.model.value
-              if m != blank
-                assign needle = m | append: '||'
-                unless model_keys contains needle
-                  assign model_keys = model_keys | append: needle
-                endunless
-              endif
-            endfor
-            assign model_list = model_keys | split: '||' | sort
-          %}
-          {% if model_list.size > 1 %}
-            <details class="filterGroup collectionFilterGroup" open data-model-filter-group>
-              <summary>{{ 'collection.filter_model' | t }}<span aria-hidden="true">+</span></summary>
-              <div class="collectionFilterOptions">
-                {% for model_name in model_list %}
-                  {% liquid
-                    assign model_count = 0
-                    for product in collection.products limit: 250
-                      if product.metafields.custom.model.value == model_name
-                        assign model_count = model_count | plus: 1
-                      endif
-                    endfor
-                  %}
-                  <label class="checkRow">
-                    <input type="checkbox" data-model-filter-input value="{{ model_name | escape }}">
-                    <span>{{ model_name | escape }}</span><span class="cnt">{{ model_count }}</span>
-                  </label>
-                {% endfor %}
-              </div>
-            </details>
-          {% endif %}
+        {% if model_list.size > 1 %}
+          <details class="filterGroup collectionFilterGroup" open data-model-filter-group>
+            <summary>{{ 'collection.filter_model' | t }}<span aria-hidden="true">+</span></summary>
+            <div class="collectionFilterOptions">
+              {% assign model_count_pairs = model_counts_encoded | split: '||' %}
+              {% for pair in model_count_pairs %}
+                {% assign pair_parts = pair | split: '==' %}
+                <label class="checkRow">
+                  <input type="checkbox" data-model-filter-input value="{{ pair_parts[0] | escape }}">
+                  <span>{{ pair_parts[0] | escape }}</span><span class="cnt">{{ pair_parts[1] }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </details>
         {% endif %}
         {% if collection.filters.size > 0 %}<button class="btn primary collectionApply" type="submit">{{ 'collection.filters_apply' | t }}</button>{% endif %}
       </form>
