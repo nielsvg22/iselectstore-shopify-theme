@@ -88,37 +88,40 @@
               {% endcase %}
             </div>
           </details>
+          {% comment %}
+            Los, eigen "Model"-filter direct ná Producttype (niet onderaan,
+            na alle andere filters — stond eerst helemaal onderaan, moest je
+            te ver voor scrollen). Shopify's Search & Discovery biedt de
+            custom.model-metafield (nog) niet aan als instelbaar filter (geen
+            API-weg om dat te forceren, geverifieerd), dus collection.filters
+            bevat 'm nooit. Deze checkboxes hebben bewust geen name-attribuut
+            (worden dus nooit meegestuurd bij de echte filterform-submit) en
+            werken volledig los, client-side, via collection.js — zie data-model
+            op elke product-card. Alleen zinvol zodra precies 1 producttype
+            actief is (anders meng je bv. iPhone- en Watch-modellen door elkaar).
+            model_list/model_counts_encoded zijn vóór {% paginate %} berekend
+            (zie boven) zodat de aantallen de hele collectie dekken, niet alleen
+            de 24 producten van de huidige pagina.
+          {% endcomment %}
+          {% assign loop_filter_param = filter.param_name | default: filter.values.first.param_name %}
+          {% if loop_filter_param == 'filter.p.product_type' and model_list.size > 1 %}
+            <details class="filterGroup collectionFilterGroup" open data-model-filter-group>
+              <summary>{{ 'collection.filter_model' | t }}<span aria-hidden="true">+</span></summary>
+              <div class="collectionFilterOptions">
+                {% assign model_count_pairs = model_counts_encoded | split: '||' %}
+                {% for pair in model_count_pairs %}
+                  {% assign pair_parts = pair | split: '==' %}
+                  <label class="checkRow">
+                    <input type="checkbox" data-model-filter-input value="{{ pair_parts[0] | escape }}">
+                    <span>{{ pair_parts[0] | escape }}</span><span class="cnt">{{ pair_parts[1] }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+            </details>
+          {% endif %}
         {% else %}
           <p class="collectionFilterEmpty">{{ 'collection.filters_empty' | t }}</p>
         {% endfor %}
-        {% comment %}
-          Los, eigen "Model"-filter: Shopify's Search & Discovery biedt de
-          custom.model-metafield (nog) niet aan als instelbaar filter (geen
-          API-weg om dat te forceren, geverifieerd), dus collection.filters
-          bevat 'm nooit. Deze checkboxes hebben bewust geen name-attribuut
-          (worden dus nooit meegestuurd bij de echte filterform-submit) en
-          werken volledig los, client-side, via collection.js — zie data-model
-          op elke product-card. Alleen zinvol zodra precies 1 producttype
-          actief is (anders meng je bv. iPhone- en Watch-modellen door elkaar).
-          model_list/model_counts_encoded zijn vóór {% paginate %} berekend
-          (zie boven) zodat de aantallen de hele collectie dekken, niet alleen
-          de 24 producten van de huidige pagina.
-        {% endcomment %}
-        {% if model_list.size > 1 %}
-          <details class="filterGroup collectionFilterGroup" open data-model-filter-group>
-            <summary>{{ 'collection.filter_model' | t }}<span aria-hidden="true">+</span></summary>
-            <div class="collectionFilterOptions">
-              {% assign model_count_pairs = model_counts_encoded | split: '||' %}
-              {% for pair in model_count_pairs %}
-                {% assign pair_parts = pair | split: '==' %}
-                <label class="checkRow">
-                  <input type="checkbox" data-model-filter-input value="{{ pair_parts[0] | escape }}">
-                  <span>{{ pair_parts[0] | escape }}</span><span class="cnt">{{ pair_parts[1] }}</span>
-                </label>
-              {% endfor %}
-            </div>
-          </details>
-        {% endif %}
         {% if collection.filters.size > 0 %}<button class="btn primary collectionApply" type="submit">{{ 'collection.filters_apply' | t }}</button>{% endif %}
       </form>
     </aside>
