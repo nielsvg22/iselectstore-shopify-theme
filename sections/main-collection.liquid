@@ -21,43 +21,13 @@
   endfor
 %}
 {% comment %}
-  Model-filterdata vóór {% paginate %} berekenen — collection.products raakt
-  daarbinnen beperkt tot de 24 producten van de huidige pagina, dus hier (nog
-  buiten dat blok) geeft het wél alle (tot 250) producten die aan de huidige
-  filters voldoen. Zie de toelichting bij het gerenderde filterblok verderop.
+  Het eigen, client-side Model-filter (model_list/model_counts_encoded +
+  data-model-filter-group, zie git-historie) is niet meer nodig: Shopify's
+  Search & Discovery biedt custom.model inmiddels wél als native filter aan
+  (bevestigd live, param filter.p.m.custom.model) — iets dat eerder niet
+  kon (geen API-weg om dat af te dwingen). Dat native filter wordt hieronder
+  gewoon als normaal filter herkend en op de juiste plek gerenderd.
 {% endcomment %}
-{% liquid
-  assign model_active_type_count = 0
-  for filter in collection.filters
-    assign model_filter_param = filter.param_name | default: filter.values.first.param_name
-    if model_filter_param == 'filter.p.product_type'
-      assign model_active_type_count = filter.active_values.size
-    endif
-  endfor
-  assign model_keys = ''
-  if model_active_type_count == 1
-    for product in collection.products limit: 250
-      assign m = product.metafields.custom.model.value
-      if m != blank
-        assign needle = m | append: '||'
-        unless model_keys contains needle
-          assign model_keys = model_keys | append: needle
-        endunless
-      endif
-    endfor
-  endif
-  assign model_list = model_keys | split: '||' | sort
-  assign model_counts_encoded = ''
-  for model_name in model_list
-    assign model_count = 0
-    for product in collection.products limit: 250
-      if product.metafields.custom.model.value == model_name
-        assign model_count = model_count | plus: 1
-      endif
-    endfor
-    assign model_counts_encoded = model_counts_encoded | append: model_name | append: '==' | append: model_count | append: '||'
-  endfor
-%}
 {% paginate collection.products by 24 %}
 <section class="collectionListing"><div class="wrap">
   <div class="shopLayout collectionLayout">
@@ -71,15 +41,22 @@
           Vaste, door Twan gevraagde volgorde (Producttype, Model, Opslag,
           Batterijconditie, Kleur) i.p.v. de volgorde die collection.filters
           nu eenmaal teruggeeft — die volgt Shopify's eigen Search &
-          Discovery-instelling, niet instelbaar via de Admin API (zelfde
-          beperking als bij het custom.model-filter hieronder). Elk
-          native filter wordt daarom eerst in een eigen variabele
-          gecaptured, en pas daarna in de gewenste volgorde uitgevoerd.
-          Prijs (price_range) wordt bewust niet gecaptured/gerenderd — mag
-          weg. Beschikbaarheid blijft op zijn eigen (eerste) plek staan.
+          Discovery-instelling, niet instelbaar via de Admin API. Elk native
+          filter wordt daarom eerst in een eigen variabele gecaptured, en pas
+          daarna in de gewenste volgorde uitgevoerd. Prijs (price_range)
+          wordt bewust niet gecaptured/gerenderd — mag weg. Beschikbaarheid
+          blijft op zijn eigen (eerste) plek staan.
+
+          Batterijconditie matcht TWEE param-namen: Search & Discovery's
+          eigen filter leest live de app-reserved-namespace metafield
+          (filter.p.m.app--428689915905--mkt.battery_percentage), niet
+          custom.battery_percentage — zelfde namespace-duality die al eerder
+          een bug veroorzaakte in de backend (zie getStructuredFields in de
+          marktplaats-repo). Beide varianten matchen hier voor de zekerheid.
         {% endcomment %}
         {% capture availability_filter_html %}{% endcapture %}
         {% capture product_type_filter_html %}{% endcapture %}
+        {% capture model_filter_html %}{% endcapture %}
         {% capture storage_filter_html %}{% endcapture %}
         {% capture battery_filter_html %}{% endcapture %}
         {% capture color_filter_html %}{% endcapture %}
@@ -102,45 +79,17 @@
                 {% endfor %}
               </div>
             </details>
-            {% comment %}
-              Los, eigen "Model"-filter direct ná Producttype (niet onderaan,
-              na alle andere filters — stond eerst helemaal onderaan, moest je
-              te ver voor scrollen). Shopify's Search & Discovery biedt de
-              custom.model-metafield (nog) niet aan als instelbaar filter (geen
-              API-weg om dat te forceren, geverifieerd), dus collection.filters
-              bevat 'm nooit. Deze checkboxes hebben bewust geen name-attribuut
-              (worden dus nooit meegestuurd bij de echte filterform-submit) en
-              werken volledig los, client-side, via collection.js — zie data-model
-              op elke product-card. Alleen zinvol zodra precies 1 producttype
-              actief is (anders meng je bv. iPhone- en Watch-modellen door elkaar).
-              model_list/model_counts_encoded zijn vóór {% paginate %} berekend
-              (zie boven) zodat de aantallen de hele collectie dekken, niet alleen
-              de 24 producten van de huidige pagina.
-            {% endcomment %}
-            {% if loop_filter_param == 'filter.p.product_type' and model_list.size > 1 %}
-              <details class="filterGroup collectionFilterGroup" open data-model-filter-group>
-                <summary>{{ 'collection.filter_model' | t }}<span aria-hidden="true">+</span></summary>
-                <div class="collectionFilterOptions">
-                  {% assign model_count_pairs = model_counts_encoded | split: '||' %}
-                  {% for pair in model_count_pairs %}
-                    {% assign pair_parts = pair | split: '==' %}
-                    <label class="checkRow">
-                      <input type="checkbox" data-model-filter-input value="{{ pair_parts[0] | escape }}">
-                      <span>{{ pair_parts[0] | escape }}</span><span class="cnt">{{ pair_parts[1] }}</span>
-                    </label>
-                  {% endfor %}
-                </div>
-              </details>
-            {% endif %}
           {% endcapture %}
           {% case loop_filter_param %}
             {% when 'filter.v.availability' %}
               {% assign availability_filter_html = one_filter_html %}
             {% when 'filter.p.product_type' %}
               {% assign product_type_filter_html = one_filter_html %}
+            {% when 'filter.p.m.custom.model' %}
+              {% assign model_filter_html = one_filter_html %}
             {% when 'filter.p.m.custom.storage_gb' %}
               {% assign storage_filter_html = one_filter_html %}
-            {% when 'filter.p.m.custom.battery_percentage' %}
+            {% when 'filter.p.m.custom.battery_percentage', 'filter.p.m.app--428689915905--mkt.battery_percentage' %}
               {% assign battery_filter_html = one_filter_html %}
             {% when 'filter.p.m.custom.color', 'filter.v.option.kleur', 'filter.v.option.color' %}
               {% assign color_filter_html = one_filter_html %}
@@ -151,7 +100,7 @@
         {% if collection.filters.size == 0 %}
           <p class="collectionFilterEmpty">{{ 'collection.filters_empty' | t }}</p>
         {% else %}
-          {{ availability_filter_html }}{{ product_type_filter_html }}{{ storage_filter_html }}{{ battery_filter_html }}{{ color_filter_html }}{{ other_filters_html }}
+          {{ availability_filter_html }}{{ product_type_filter_html }}{{ model_filter_html }}{{ storage_filter_html }}{{ battery_filter_html }}{{ color_filter_html }}{{ other_filters_html }}
         {% endif %}
         {% if collection.filters.size > 0 %}<button class="btn primary collectionApply" type="submit">{{ 'collection.filters_apply' | t }}</button>{% endif %}
       </form>
