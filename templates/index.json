@@ -116,7 +116,7 @@
           "settings": {
             "collection": "apple-iphone",
             "label": "Apple iPhone",
-            "image": "shopify://shop_images/IMG_9279-scaled_2e8f9459-df0a-4675-aa92-2485fb52f9be.jpg"
+            "image": "shopify://shop_images/IMG_3551_2.jpg"
           }
         },
         "cat-ipad": {
@@ -124,7 +124,7 @@
           "settings": {
             "collection": "apple-ipad",
             "label": "Tablets | Apple iPad",
-            "image": "shopify://shop_images/IMG_9437-scaled_6f98b1bb-ff21-4918-90e3-12604ca6c6b0.jpg"
+            "image": "shopify://shop_images/IMG_3358_4.jpg"
           }
         },
         "cat-macbook": {
@@ -132,7 +132,7 @@
           "settings": {
             "collection": "apple-macbooks",
             "label": "Apple MacBooks",
-            "image": "shopify://shop_images/IMG_9475-2-scaled_63d48149-f767-4f71-951d-2f751c47d016.jpg"
+            "image": "shopify://shop_images/IMG_3602_3.jpg"
           }
         },
         "cat-watch": {
