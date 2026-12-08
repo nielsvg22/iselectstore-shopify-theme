@@ -1,15 +1,53 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "battery-info",
-      "settings": { "contact_page": "contact" },
       "blocks": {
-        "item-1": { "type": "item", "settings": {} },
-        "item-2": { "type": "item", "settings": {} },
-        "item-3": { "type": "item", "settings": {} }
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "answer": "<p>Gemiddeld gebruik: ± 5% per jaar. Intensief gebruik: tot ± 10% per jaar. Je hebt dus vaak nog ruim de tijd voordat vervanging nodig is.<br/>Stel via&nbsp;<strong>Instellingen &gt; Batterij</strong>&nbsp;<strong>&gt; opladen </strong>een oplaadlimiet in om de batterij in goede conditie te houden en slijtage in te perken&nbsp;</p>"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "answer": ""
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "answer": ""
+          }
+        }
       },
-      "block_order": ["item-1", "item-2", "item-3"]
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ],
+      "settings": {
+        "heading": "",
+        "contact_page": "contact",
+        "contact_title": "",
+        "contact_text": ""
+      }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
