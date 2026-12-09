@@ -75,11 +75,7 @@
     {% endunless %}
   {% endif %}
   {% if cosmetic_highlight != blank %}
-    {% if mobile_condition != blank %}
-      {% assign mobile_condition = mobile_condition | append: ' · ' | append: cosmetic_highlight %}
-    {% else %}
-      {% assign mobile_condition = cosmetic_highlight %}
-    {% endif %}
+    {% assign mobile_condition = cosmetic_highlight %}
   {% endif %}
   <dl class="cardFacts">
     {% if mobile_storage != blank %}<div><dt>{{ 'product_page.spec_storage' | t }}</dt><dd>{{ mobile_storage }}</dd></div>{% endif %}
