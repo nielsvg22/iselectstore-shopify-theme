@@ -1,8 +1,5 @@
 {{ 'collection.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'collection.js' | asset_url }}" defer></script>
-{% unless collection.handle == 'alle-voorraad' %}
-  <script src="{{ 'collection-stock-order.js' | asset_url }}" defer></script>
-{% endunless %}
 <section class="shopHero collectionHero"><div class="wrap">
   <div class="breadcrumb"><a href="{{ routes.root_url }}">{{ 'collection.breadcrumb_home' | t }}</a><span aria-hidden="true">/</span><span>{{ collection.title | escape }}</span></div>
   <p class="eyebrow">{{ 'collection.eyebrow' | t }}</p>
@@ -31,6 +28,16 @@
   gewoon als normaal filter herkend en op de juiste plek gerenderd.
 {% endcomment %}
 {% paginate collection.products by 24 %}
+{% assign available_products = collection.products | where: 'available', true %}
+{% assign show_collection_count = true %}
+{% assign unfiltered_stock_collections = 'all,frontpage,apple-desktops' | split: ',' %}
+{% if unfiltered_stock_collections contains collection.handle and paginate.pages > 1 %}
+  {% assign show_collection_count = false %}
+{% endif %}
+{% assign collection_count = collection.products_count %}
+{% if paginate.pages <= 1 %}
+  {% assign collection_count = available_products.size %}
+{% endif %}
 <section class="collectionListing"><div class="wrap">
   <div class="shopLayout collectionLayout">
     <aside class="filterSidebar collectionFilters" id="filterSidebar" aria-label="{{ 'collection.filters_aria' | t }}">
@@ -68,7 +75,7 @@
             {% continue %}
           {% endif %}
           {% assign loop_filter_param = filter.param_name | default: filter.values.first.param_name %}
-          {% if collection.handle == 'alle-voorraad' and loop_filter_param == 'filter.v.availability' %}
+          {% if loop_filter_param == 'filter.v.availability' %}
             {% continue %}
           {% endif %}
           {% capture localized_filter_label %}{% render 'collection-filter-label', filter: filter %}{% endcapture %}{% assign localized_filter_label = localized_filter_label | strip %}
@@ -119,9 +126,9 @@
           <input id="CollectionSearch" type="search" name="q" class="shopSearchInput" placeholder="{{ 'collection.search_placeholder' | t }}">
           <button type="submit" class="searchSubmit" aria-label="{{ 'collection.search_aria' | t }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"/></svg></button>
         </form>
-        <p class="collectionMobileCount">{{ 'collection.results_count' | t: count: collection.products_count }}</p>
+        {% if show_collection_count %}<p class="collectionMobileCount">{{ 'collection.results_count' | t: count: collection_count }}</p>{% endif %}
         <div class="toolbarRow" data-mobile-collection-controls>
-          <p class="resultCount">{{ 'collection.results_count' | t: count: collection.products_count }}</p>
+          {% if show_collection_count %}<p class="resultCount">{{ 'collection.results_count' | t: count: collection_count }}</p>{% endif %}
           <form action="{{ collection.url }}" method="get" class="collectionSort" data-collection-sort>
             {% render 'collection-filter-values', collection: collection %}
             <label for="CollectionSort" class="collectionSrOnly collectionSortLabel">{{ 'collection.sort_label' | t }}</label>
@@ -147,18 +154,17 @@
         </nav>
       {% endif %}
       <div data-stock-results data-section-id="{{ section.id }}" data-total="{{ collection.products_count }}" data-page="{{ paginate.current_page }}" data-page-size="24" data-sort="{{ current_sort }}">
-      <p class="stockOrderStatus" role="status" hidden data-stock-status data-loading="{{ 'collection.stock_order.loading' | t | escape }}" data-error="{{ 'collection.stock_order.error' | t | escape }}"></p>
-      {% if collection.products.size == 0 %}
+      {% if available_products.size == 0 %}
         <div class="noResults"><h2>{{ 'collection.no_results_title' | t }}</h2><p>{{ 'collection.no_results' | t }}</p>{% if active_count > 0 %}<a class="btn" href="{{ collection.url }}">{{ 'collection.filters_clear_all' | t }}</a>{% endif %}</div>
       {% else %}
         <div class="products shopProductsGrid collectionGrid" data-collection-grid>
-          {% for product in collection.products %}
+          {% for product in available_products %}
             {% render 'product-card', product: product, index: forloop.index0, collection_card: true %}
             {% if forloop.index == 3 and section.settings.trade_enabled != false %}{% render 'collection-trade-in', settings: section.settings, section_id: section.id %}{% endif %}
           {% endfor %}
-          {% if collection.products.size == 2 and section.settings.trade_enabled != false %}{% render 'collection-trade-in', settings: section.settings, section_id: section.id %}{% endif %}
+          {% if available_products.size == 2 and section.settings.trade_enabled != false %}{% render 'collection-trade-in', settings: section.settings, section_id: section.id %}{% endif %}
         </div>
-        <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{% for product in collection.products %}{% unless forloop.first %},{% endunless %}{"@type":"ListItem","position":{{ paginate.current_offset | plus: forloop.index }},"url":{{ shop.url | append: product.url | json }}}{% endfor %}]}</script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{% for product in available_products %}{% unless forloop.first %},{% endunless %}{"@type":"ListItem","position":{{ paginate.current_offset | plus: forloop.index }},"url":{{ shop.url | append: product.url | json }}}{% endfor %}]}</script>
       {% endif %}
       {% if paginate.pages > 1 %}
         <nav class="collectionPagination" aria-label="{{ 'collection.stock_order.pagination' | t }}">
