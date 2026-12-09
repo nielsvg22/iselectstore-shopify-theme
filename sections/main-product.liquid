@@ -1,3 +1,4 @@
+{% assign storefront_product_title = product.title | split: "/" | first | strip | default: product.title %}
 {% assign current_variant = product.selected_or_first_available_variant %}
 {% assign guarantee_page = section.settings.guarantee_page %}
 {% assign condition_page = section.settings.condition_page %}
@@ -13,7 +14,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": {{ product.title | json }},
+  "name": {{ storefront_product_title | json }},
   "description": {{ product.description | strip_html | json }},
   "image": {{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }},
   "brand": { "@type": "Brand", "name": "Apple" },
@@ -36,7 +37,7 @@
     <a href="{{ routes.root_url }}">{{ 'product_page.breadcrumb_home' | t }}</a><span>/</span>
     <a href="{{ stock_collection_url }}">{{ 'product_page.breadcrumb_stock' | t }}</a><span>/</span>
     {% if product.type %}<a href="{{ stock_collection_url }}?filter.p.product_type={{ product.type | url_encode }}">{{ product.type }}</a><span>/</span>{% endif %}
-    <span style="color:var(--navy)">{{ product.title }}</span>
+    <span style="color:var(--navy)">{{ storefront_product_title | escape }}</span>
   </div>
 </div></section>
 
@@ -45,7 +46,7 @@
 {% render 'breadcrumb-jsonld',
   name_1: bc_home, url_1: routes.root_url,
   name_2: bc_stock, url_2: stock_collection_url,
-  name_3: product.title, url_3: product.url
+  name_3: storefront_product_title, url_3: product.url
 %}
 
 {% comment %}
@@ -100,7 +101,7 @@
         <div class="galleryTrack" id="galleryTrack">
           {% for media in product.media %}
             <div class="gallerySlide" data-index="{{ forloop.index0 }}">
-              <img class="gallerySlideImg" src="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}" width="900" height="900" alt="{{ product.title | escape }} ({{ forloop.index }})" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" onerror="this.classList.add('imgBroken')">
+              <img class="gallerySlideImg" src="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}" width="900" height="900" alt="{{ storefront_product_title | escape }} ({{ forloop.index }})" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" onerror="this.classList.add('imgBroken')">
             </div>
           {% endfor %}
         </div>
@@ -117,7 +118,7 @@
         <div class="thumbs">
           {% for media in product.media %}
             <div class="thumb{% if forloop.first %} active{% endif %}" data-img="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}">
-              <img src="{{ media | image_url: width: 200 }}" width="200" height="200" alt="{{ product.title | escape }} ({{ forloop.index }})">
+              <img src="{{ media | image_url: width: 200 }}" width="200" height="200" alt="{{ storefront_product_title | escape }} ({{ forloop.index }})">
             </div>
           {% endfor %}
           {% if section.settings.gallery_video %}
@@ -149,7 +150,7 @@
 
     <div class="pdpInfo">
       <b class="brand">{{ shop.name | default: 'Apple' }}{% if product.type %} · {{ product.type }}{% endif %}</b>
-      <h1>{{ product.title }}</h1>
+      <h1>{{ storefront_product_title | escape }}</h1>
       {% assign reviews_word = 'footer.badges.reviews_count_suffix' | t %}
       {% assign dyn_rating_full = shop.metafields.custom.rating_average | append: '/10 · ' | append: shop.metafields.custom.review_count | append: ' ' | append: reviews_word %}
       <div class="pdpRating"><span class="stars">★★★★★</span><span>{% if section.settings.rating != blank %}{{ section.settings.rating }}{% elsif shop.metafields.custom.rating_average != blank %}{{ dyn_rating_full }}{% else %}{{ 'product_page.rating_default' | t }}{% endif %}</span></div>
@@ -438,7 +439,7 @@
   <button type="button" class="lightboxArrow prev" id="lightboxPrev" aria-label="{{ 'reviews_slider.prev_aria' | t }}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
-  <img id="lightboxImg" alt="{{ product.title | escape }}">
+  <img id="lightboxImg" alt="{{ storefront_product_title | escape }}">
   <button type="button" class="lightboxArrow next" id="lightboxNext" aria-label="{{ 'reviews_slider.next_aria' | t }}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
   </button>
