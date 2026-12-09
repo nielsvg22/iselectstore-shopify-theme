@@ -21,7 +21,7 @@
 
     <div>
       <h4>{{ 'footer.headings.iphones' | t }}</h4>
-      <a href="{{ section.settings.shop_collection.url | default: routes.all_products_collection_url }}">{{ 'footer.links.stock' | t }}</a>
+      <a href="{{ section.settings.shop_collection.url | default: collections['alle-voorraad'].url | default: routes.all_products_collection_url }}">{{ 'footer.links.stock' | t }}</a>
       {% if pages['originele-iphone'] %}<a href="{{ pages['originele-iphone'].url }}">{{ 'footer.links.original_iphone' | t }}</a>{% endif %}
       <a class="js-tradein-trigger" href="#">{{ 'footer.links.trade_in' | t }}</a>
       <a class="js-tradein-trigger" href="#">{{ 'footer.links.value_estimate' | t }}</a>

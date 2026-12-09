@@ -15,7 +15,7 @@
   {% endif %}
   <nav class="links">
     <a href="{{ routes.root_url }}">{{ 'header.nav.home' | t }}</a>
-    <a href="{{ section.settings.shop_collection.url | default: routes.all_products_collection_url }}">{{ 'header.nav.stock' | t }}</a>
+    <a href="{{ section.settings.shop_collection.url | default: collections['alle-voorraad'].url | default: routes.all_products_collection_url }}">{{ 'header.nav.stock' | t }}</a>
     {% if pages['originele-iphone'] %}<a href="{{ pages['originele-iphone'].url }}">{{ 'header.nav.original_iphone' | t }}</a>{% endif %}
     {% if pages['over-ons'] %}<a href="{{ pages['over-ons'].url }}">{{ 'header.nav.our_story' | t }}</a>{% endif %}
     {% if pages.faq %}<a href="{{ pages.faq.url }}">{{ 'header.nav.faq' | t }}</a>{% endif %}
@@ -63,7 +63,7 @@
     </button>
     <nav class="mnavLinks">
       <a href="{{ routes.root_url }}">{{ 'header.nav.home' | t }}</a>
-      <a href="{{ section.settings.shop_collection.url | default: routes.all_products_collection_url }}">{{ 'header.nav.stock' | t }}</a>
+      <a href="{{ section.settings.shop_collection.url | default: collections['alle-voorraad'].url | default: routes.all_products_collection_url }}">{{ 'header.nav.stock' | t }}</a>
       {% if pages['originele-iphone'] %}<a href="{{ pages['originele-iphone'].url }}">{{ 'header.nav.original_iphone' | t }}</a>{% endif %}
       {% if pages['over-ons'] %}<a href="{{ pages['over-ons'].url }}">{{ 'header.nav.our_story' | t }}</a>{% endif %}
       {% if pages.faq %}<a href="{{ pages.faq.url }}">{{ 'header.nav.faq' | t }}</a>{% endif %}
@@ -71,7 +71,7 @@
       {% if pages.contact %}<a href="{{ pages.contact.url }}">{{ 'header.nav.contact' | t }}</a>{% endif %}
       <a href="{{ portal_url | escape }}">{{ 'header.nav.account' | t }}</a>
       {% if shop.enabled_locales.size > 1 %}<a href="#language-selector">{{ 'language_selector.label' | t }}</a>{% endif %}
-      <a class="primary" href="{{ section.settings.shop_collection.url | default: routes.all_products_collection_url }}">{{ 'header.mobile_cta' | t }}</a>
+      <a class="primary" href="{{ section.settings.shop_collection.url | default: collections['alle-voorraad'].url | default: routes.all_products_collection_url }}">{{ 'header.mobile_cta' | t }}</a>
     </nav>
   </div>
 </div>

@@ -30,11 +30,12 @@
 }
 </script>
 
+{% assign stock_collection_url = collections['alle-voorraad'].url | default: routes.all_products_collection_url %}
 <section style="padding-top:32px;padding-bottom:0"><div class="wrap">
   <div class="breadcrumb">
     <a href="{{ routes.root_url }}">{{ 'product_page.breadcrumb_home' | t }}</a><span>/</span>
-    <a href="{{ routes.all_products_collection_url }}">{{ 'product_page.breadcrumb_stock' | t }}</a><span>/</span>
-    {% if product.type %}<a href="{{ routes.all_products_collection_url }}?filter.p.product_type={{ product.type | url_encode }}">{{ product.type }}</a><span>/</span>{% endif %}
+    <a href="{{ stock_collection_url }}">{{ 'product_page.breadcrumb_stock' | t }}</a><span>/</span>
+    {% if product.type %}<a href="{{ stock_collection_url }}?filter.p.product_type={{ product.type | url_encode }}">{{ product.type }}</a><span>/</span>{% endif %}
     <span style="color:var(--navy)">{{ product.title }}</span>
   </div>
 </div></section>
@@ -43,7 +44,7 @@
 {% assign bc_stock = 'product_page.breadcrumb_stock' | t %}
 {% render 'breadcrumb-jsonld',
   name_1: bc_home, url_1: routes.root_url,
-  name_2: bc_stock, url_2: routes.all_products_collection_url,
+  name_2: bc_stock, url_2: stock_collection_url,
   name_3: product.title, url_3: product.url
 %}
 
