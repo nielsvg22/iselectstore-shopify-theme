@@ -213,8 +213,8 @@
         {% endif %}
       {% endif %}
 
-      {% capture usp3_condition %}{% render 'spec-value', product: product, key: 'condition' %}{% endcapture %}
-      {% assign usp3_condition = usp3_condition | strip %}
+      {% capture usp3_cosmetic %}{% render 'spec-value', product: product, key: 'cosmetic_highlight' %}{% endcapture %}
+      {% assign usp3_cosmetic = usp3_cosmetic | strip %}
       {% assign usp3_notes = product.metafields.custom.cosmetic_notes.value | default: product.metafields.custom.cosmetic_notes %}
 
       {% capture usp4_warranty %}{% render 'spec-value', product: product, key: 'warranty_months', format: 'warranty' %}{% endcapture %}
@@ -222,7 +222,7 @@
       {% assign show_guarantee_link_inline = false %}
       {% if section.settings.show_guarantee_link and guarantee_page != blank %}{% assign show_guarantee_link_inline = true %}{% endif %}
 
-      {% if usp2_battery != blank or usp3_condition != blank or usp4_warranty != blank %}
+      {% if usp2_battery != blank or usp3_cosmetic != blank or usp4_warranty != blank %}
         <div class="pdpDeviceCard">
           <div class="specsHead">
             <b>{{ 'product_page.device_heading' | t }}</b>
@@ -236,11 +236,11 @@
                 <div><span>{{ usp2_text }}</span> <button type="button" class="specHelp js-battery-info-trigger">{{ 'product_page.feature_battery_help' | t }}</button></div>
               </div>
             {% endif %}
-            {% if usp3_condition != blank %}
+            {% if usp3_cosmetic != blank %}
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'photos' %}
                 <div>
-                  <span>{{ 'product_page.feature_cosmetic_prefix' | t }} {{ usp3_condition }}</span>
+                  <span>{{ 'product_page.feature_cosmetic_prefix' | t }} {{ usp3_cosmetic | escape }}</span>
                   {% if usp3_notes != blank %}
                     <details class="cosmeticDetails">
                       <summary class="specHelp">{{ 'product_page.feature_cosmetic_cta' | t }}</summary>
