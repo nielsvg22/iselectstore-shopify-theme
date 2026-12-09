@@ -396,6 +396,8 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
 .pdpFeature{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink)}
 .pdpFeature svg{width:18px;height:18px;color:var(--coral);flex:none;margin-top:1px}
 
+.pdpProductDescription{margin:0 0 22px;line-height:1.55;overflow-wrap:anywhere}
+.pdpProductDescription img,.pdpProductDescription video{max-width:100%;height:auto}
 .pdpDeviceCard{border:1px solid var(--line);border-radius:18px;padding:20px 20px 4px;margin:0 0 22px}
 .pdpDeviceCard .specsHead{border-bottom:0;margin-bottom:0;padding-bottom:0}
 

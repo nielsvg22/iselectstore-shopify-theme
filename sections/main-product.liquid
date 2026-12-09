@@ -273,6 +273,10 @@
         </div>
       {% endif %}
 
+      {% if product.description != blank %}
+        <div class="pdpProductDescription">{{ product.description }}</div>
+      {% endif %}
+
       {% comment %} Nieuw: Simkaart / Inclusief — accessories-metafield hergebruikt als vrij invulbare "Inclusief"-tekst. {% endcomment %}
       {% assign sim_value = product.metafields.custom.sim_type.value | default: product.metafields.custom.sim_type %}
       {% assign included_value = product.metafields.custom.accessories.value | default: product.metafields.custom.accessories %}
