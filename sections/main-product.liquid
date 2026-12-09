@@ -347,8 +347,8 @@
         assign usp1_text = authored_intro | default: usp1_text
         assign usp2_text = authored_battery | default: usp2_text
         if authored_cosmetic != blank
-          assign usp3_notes = authored_cosmetic
-          assign usp3_cosmetic = ''
+          assign usp3_cosmetic = authored_cosmetic
+          assign usp3_notes = ''
         endif
         assign usp4_warranty = authored_warranty | default: usp4_warranty
       %}
