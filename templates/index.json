@@ -87,6 +87,7 @@
       "type": "home-how-we-work",
       "settings": {
         "video": "shopify://files/videos/Iselectstore High.mp4",
+        "retargeting_video": "shopify://files/videos/Short 1.mp4",
         "eyebrow": "",
         "heading": "",
         "text": "",
