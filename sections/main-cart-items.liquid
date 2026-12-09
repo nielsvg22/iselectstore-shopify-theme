@@ -124,7 +124,17 @@
   @media (max-width: 900px) { .cartUpsell__grid { grid-template-columns: repeat(2, 1fr); } }
   .cartItemWarranty { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
   .cartShippingNote { font-size: 12.5px; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.5; }
-  .cartTrustWidget { display: flex; justify-content: center; margin-top: 14px; }
+  .cartTrustWidget {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 14px auto 0;
+    padding: 8px 12px;
+    background: var(--navy);
+    border-radius: 8px;
+  }
 </style>
 
 {% schema %}
