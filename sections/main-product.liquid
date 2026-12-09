@@ -373,7 +373,10 @@
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'photos' %}
                 <div>
-                  {% if usp3_cosmetic != blank %}<span>{{ usp3_cosmetic | escape }}</span>{% endif %}
+                  {% if usp3_cosmetic != blank %}
+                    <b>{{ 'product_page.feature_cosmetic_prefix' | t }}</b>
+                    <span class="cosmeticChip">{{ usp3_cosmetic | escape }}</span>
+                  {% endif %}
                   {% if usp3_notes != blank %}
                     <div class="cosmeticDetails"><p>{{ usp3_notes | escape_once }}</p></div>
                   {% endif %}

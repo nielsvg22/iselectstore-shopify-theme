@@ -395,6 +395,7 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
 .pdpFeatures{display:flex;flex-direction:column;gap:16px;padding-top:22px;border-top:1px solid var(--line)}
 .pdpFeature{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink)}
 .pdpFeature svg{width:18px;height:18px;color:var(--coral);flex:none;margin-top:1px}
+.cosmeticChip{display:inline-block;margin-left:4px;background:var(--ivory);border:1px solid var(--line);padding:3px 9px;border-radius:7px;font-size:12.5px}
 
 .pdpDeviceCard{border:1px solid var(--line);border-radius:18px;padding:20px 20px 4px;margin:0 0 22px}
 .pdpDeviceCard .specsHead{border-bottom:0;margin-bottom:0;padding-bottom:0}
