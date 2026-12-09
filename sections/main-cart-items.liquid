@@ -38,11 +38,10 @@
           <button class="btn primary" type="submit" name="checkout" style="width:100%;margin-top:18px;justify-content:center">{{ 'cart_page.checkout' | t }}</button>
           <p class="cartShippingNote">{{ 'cart_page.shipping_note' | t }}</p>
           {% assign cart_rating = shop.metafields.custom.rating_average.value %}
-          {% assign cart_review_count = shop.metafields.custom.review_count.value %}
-          {% if cart_rating != blank and cart_review_count != blank %}
+          {% if cart_rating != blank %}
             <div class="cartTrustWidget">
               <span class="cartTrustStars" aria-hidden="true">★★★★★</span>
-              <span><strong>{{ cart_rating | escape }}/10</strong> · {{ cart_review_count | escape }} {{ 'hero.review_suffix' | t }}</span>
+              <span><strong>{{ cart_rating | escape }}/10</strong> · WebwinkelKeur</span>
             </div>
           {% endif %}
           <a class="link" href="{{ routes.all_products_collection_url }}" style="justify-content:center;margin-top:16px;width:100%">{{ 'cart_page.continue_shopping' | t }}</a>
