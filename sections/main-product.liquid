@@ -262,6 +262,17 @@
       {% endif %}
       {% capture usp3_notes %}{% render 'spec-value', product: product, key: 'cosmetic_notes' %}{% endcapture %}
       {% assign usp3_notes = usp3_notes | strip %}
+      {% comment %}
+        Internal QA placeholder ("LET OP — controleer: ...") written into
+        cosmetic_notes by the catalog data-quality backfill — never meant for
+        customers. The Marktplaats description already strips this
+        (removeInternalCorrectionNotices), but this storefront page had no
+        equivalent filter and was showing the raw internal note on the live
+        PDP (confirmed: macbook-air-m4-16gb-256gb-blauw).
+      {% endcomment %}
+      {% if usp3_notes contains 'LET OP' and usp3_notes contains 'controleer' %}
+        {% assign usp3_notes = '' %}
+      {% endif %}
       {% capture usp4_warranty %}{% render 'spec-value', product: product, key: 'warranty_months', format: 'warranty' %}{% endcapture %}
       {% assign usp4_warranty = usp4_warranty | strip %}
       {% liquid
@@ -362,7 +373,7 @@
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'photos' %}
                 <div>
-                  <span>{{ 'product_page.feature_cosmetic_prefix' | t }} {{ usp3_cosmetic | escape }}</span>
+                  {% if usp3_cosmetic != blank %}<span>{{ usp3_cosmetic | escape }}</span>{% endif %}
                   {% if usp3_notes != blank %}
                     <div class="cosmeticDetails"><p>{{ usp3_notes | escape_once }}</p></div>
                   {% endif %}
