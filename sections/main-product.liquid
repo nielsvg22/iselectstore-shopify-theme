@@ -281,15 +281,26 @@
         if authored_warranty != blank and authored_included == blank
           assign warranty_separators = ', inclusief |, incl. | inclusief | en |, ' | split: '|'
           assign warranty_key = authored_warranty | downcase
+          assign split_at = authored_warranty.size
+          assign included_start = authored_warranty.size
           for separator in warranty_separators
             if warranty_key contains separator
               assign warranty_prefix = warranty_key | split: separator | first
-              assign start_at = warranty_prefix.size | plus: separator.size
-              assign authored_included = authored_warranty | slice: start_at, authored_warranty.size | strip
-              assign authored_warranty = authored_warranty | slice: 0, warranty_prefix.size | strip
-              break
+              if warranty_prefix.size < split_at
+                assign split_at = warranty_prefix.size
+                assign included_start = split_at | plus: separator.size
+              endif
             endif
           endfor
+          if split_at < authored_warranty.size
+            assign authored_included = authored_warranty | slice: included_start, authored_warranty.size | strip
+            assign authored_warranty = authored_warranty | slice: 0, split_at | strip
+          endif
+        endif
+        assign warranty_suffix = authored_warranty | downcase | slice: -9, 9
+        if warranty_suffix == ' garantie'
+          assign warranty_length = authored_warranty.size | minus: 9
+          assign authored_warranty = authored_warranty | slice: 0, warranty_length
         endif
         assign usp1_text = authored_intro | default: usp1_text
         assign usp2_text = authored_battery | default: usp2_text
