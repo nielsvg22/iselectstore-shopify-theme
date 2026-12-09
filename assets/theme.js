@@ -301,7 +301,19 @@ function trackVideoEngagement(video, videoName) {
   var video = document.getElementById('howWeWorkVideo');
   var soundBtn = document.getElementById('howWeWorkSound');
   if (!video || !soundBtn) return;
-  trackVideoEngagement(video, 'homepage_how_we_work');
+  // De retargeting-audience moet op de kortere videovariant gebaseerd
+  // worden, niet op de video die hier zichtbaar is — zie het onzichtbare
+  // 'retargetingTrackingVideo'-element in home-how-we-work.liquid. Is dat
+  // er niet (nog geen korte variant geüpload), dan valt dit terug op de
+  // zichtbare video zodat er nooit helemaal niets gemeten wordt.
+  var retargetingVideo = document.getElementById('retargetingTrackingVideo');
+  if (retargetingVideo) {
+    trackVideoEngagement(retargetingVideo, 'homepage_how_we_work');
+    retargetingVideo.muted = true;
+    retargetingVideo.play().catch(function () {});
+  } else {
+    trackVideoEngagement(video, 'homepage_how_we_work');
+  }
   // Autoplay met geluid wordt door browsers altijd geweigerd — expliciet
   // opnieuw proberen af te spelen voor browsers die de autoplay-attribuut
   // soms negeren zolang muted niet ook via JS gezet is.

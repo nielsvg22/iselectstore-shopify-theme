@@ -20,6 +20,17 @@
           <svg class="iconSound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5.5a9 9 0 0 1 0 13"/></svg>
         </button>
       </div>
+      {% if section.settings.retargeting_video %}
+        {% comment %}
+          Onzichtbaar: de retargeting-audience ('mensen die X% van de video
+          keken') moet gebouwd worden op de kortere videovariant, niet op de
+          video die bezoekers hier daadwerkelijk zien. Speelt onzichtbaar op
+          de achtergrond mee, puur voor trackVideoEngagement in theme.js.
+        {% endcomment %}
+        <video id="retargetingTrackingVideo" autoplay muted loop playsinline preload="auto" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+          <source src="{{ section.settings.retargeting_video.sources.last.url }}" type="video/mp4">
+        </video>
+      {% endif %}
       <div class="stHowWeWorkCopy">
         <span class="stHomeCtaMark" aria-hidden="true">{% render 'icon-mark', size: 26 %}</span>
         <p class="eyebrow">{{ section.settings.eyebrow | default: 'home_how_we_work.eyebrow' | t }}</p>
@@ -44,6 +55,7 @@
   "settings": [
     { "type": "video", "id": "video", "label": "Video" },
     { "type": "image_picker", "id": "video_poster", "label": "Voorbeeldafbeelding (poster)", "info": "Leeg gebruikt de preview-afbeelding van de video zelf." },
+    { "type": "video", "id": "retargeting_video", "label": "Video voor retargeting (korte variant)", "info": "Deze video is onzichtbaar voor bezoekers. Upload hier de kortere videovariant: de retargeting-advertenties (Meta/Google) worden hierop gebaseerd, niet op de video hierboven." },
     { "type": "text", "id": "eyebrow", "label": "Kicker" },
     { "type": "text", "id": "heading", "label": "Titel" },
     { "type": "textarea", "id": "text", "label": "Tekst" },
