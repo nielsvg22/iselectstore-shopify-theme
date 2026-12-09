@@ -47,9 +47,8 @@
   {% endif %}
   <h3><a href="{{ product.url }}">{{ storefront_card_title | escape }}</a></h3>
   <div class="meta">
-    {%- if product.metafields.custom.condition -%}{% render 'product-spec-text', value: product.metafields.custom.condition %}{%- endif -%}
-    {%- if product.metafields.custom.battery_percentage %} · {{ product.metafields.custom.battery_percentage }}{{ 'product_card.meta_battery_suffix' | t }}{% endif -%}
-    {%- if product.metafields.custom.warranty_months %} · {{ 'product_card.meta_warranty_prefix' | t }} {{ product.metafields.custom.warranty_months }} {{ 'product_card.warranty_suffix' | t }}{% endif -%}
+    {%- if product.metafields.custom.battery_percentage %}{{ product.metafields.custom.battery_percentage }}{{ 'product_card.meta_battery_suffix' | t }}{% endif -%}
+    {%- if product.metafields.custom.warranty_months %}{% if product.metafields.custom.battery_percentage %} · {% endif %}{{ 'product_card.meta_warranty_prefix' | t }} {{ product.metafields.custom.warranty_months }} {{ 'product_card.warranty_suffix' | t }}{% endif -%}
   </div>
   {% capture mobile_storage %}{% render 'spec-value', product: product, key: 'storage_gb', format: 'storage' %}{% endcapture %}
   {% capture mobile_battery %}{% render 'spec-value', product: product, key: 'battery_percentage', format: 'percent' %}{% endcapture %}
@@ -91,7 +90,7 @@
         {% if option_name == 'kleur' or option_name == 'color' or option_name == 'colour' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}
         {% if card_storage == blank %}{% if option_name == 'opslag' or option_name == 'opslagcapaciteit' or option_name == 'storage' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}{% endif %}
       {% endfor %}
-      {% if product.metafields.custom.condition %}<span>{% render 'product-spec-text', value: product.metafields.custom.condition %}</span>{% endif %}
+      {% if mobile_condition != blank %}<span>{{ mobile_condition }}</span>{% endif %}
     </div>
     <p class="collectionStock{% unless product.available %} collectionStock--sold{% endunless %}"><span aria-hidden="true"></span>{% if product.available %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'product_card.out_of_stock' | t }}{% endif %}</p>
   {% endif %}
