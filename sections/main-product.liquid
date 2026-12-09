@@ -231,33 +231,89 @@
       {% endif %}
       {% capture usp3_notes %}{% render 'spec-value', product: product, key: 'cosmetic_notes' %}{% endcapture %}
       {% assign usp3_notes = usp3_notes | strip %}
-      {% assign description_lines = product.description | replace: '</p>', '</li>' | replace: '<br>', '</li>' | replace: '<br />', '</li>' | replace: '<br/>', '</li>' | split: '</li>' %}
-      {% for description_line in description_lines %}
-        {% assign cosmetic_sentence = description_line | strip_html | strip %}
-        {% assign cosmetic_sentence_key = cosmetic_sentence | downcase %}
-        {% if cosmetic_sentence_key contains 'krasvrij' or cosmetic_sentence_key contains 'krasjes' or cosmetic_sentence_key contains 'krasje' or cosmetic_sentence_key contains 'krassen' or cosmetic_sentence_key contains 'deuk' or cosmetic_sentence_key contains 'gebruikssporen' or cosmetic_sentence_key contains 'gebruikte staat' or cosmetic_sentence_key contains 'cosmetische staat' %}
-          {% assign usp3_notes = cosmetic_sentence %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
-
       {% capture usp4_warranty %}{% render 'spec-value', product: product, key: 'warranty_months', format: 'warranty' %}{% endcapture %}
       {% assign usp4_warranty = usp4_warranty | strip %}
+      {% liquid
+        assign authored_intro = ''
+        assign authored_battery = ''
+        assign authored_cosmetic = ''
+        assign authored_warranty = ''
+        assign authored_included = ''
+        assign description_lines = product.description | replace: '</p>', '</li>' | replace: '</h2>', '</li>' | replace: '</h3>', '</li>' | replace: '<br>', '</li>' | replace: '<br />', '</li>' | replace: '<br/>', '</li>' | split: '</li>'
+        for description_line in description_lines
+          assign line = description_line | strip_html | replace: '&nbsp;', ' ' | strip
+          assign key = line | downcase
+          if line == blank or key contains 'gedetailleerde productbeschrijving' or key contains 'let op — controleer:'
+            continue
+          endif
+          assign label = key | split: ':' | first | strip
+          assign explicit_value = line | split: ':' | first | append: ':'
+          assign value = line | remove_first: explicit_value | strip
+          if label == 'dit exemplaar' and key contains ':'
+            assign authored_intro = value
+          elsif label == 'batterij' and key contains ':'
+            assign authored_battery = value
+          elsif label == 'cosmetische staat' and key contains ':'
+            assign authored_cosmetic = value
+          elsif label == 'garantie en inclusief' and key contains ':'
+            assign authored_warranty = value
+          elsif label == 'garantie' and key contains ':'
+            assign authored_warranty = value
+          elsif label == 'inclusief' and key contains ':'
+            assign authored_included = value
+          elsif key contains 'batterijconditie' or key contains 'batterijcapaciteit'
+            if key contains '%' and authored_battery == blank
+              assign authored_battery = line
+            endif
+          elsif key contains ' maanden garantie' and authored_warranty == blank
+            assign authored_warranty = line | remove_first: 'Incl. ' | remove_first: 'Inclusief ' | remove_first: 'incl. ' | remove_first: 'inclusief '
+          elsif key contains 'kras' or key contains 'deuk' or key contains 'gebruiksspor' or key contains 'gebruikte staat' or key contains 'licht gebruikt'
+            if authored_cosmetic == blank
+              assign authored_cosmetic = line
+            endif
+          elsif authored_intro == blank
+            if key contains 'origineel' or key contains 'originele' or key contains 'pre-owned' or key contains 'refurbished'
+              assign authored_intro = line
+            endif
+          endif
+        endfor
+
+        if authored_warranty != blank and authored_included == blank
+          assign warranty_separators = ', inclusief |, incl. | inclusief | en |, ' | split: '|'
+          assign warranty_key = authored_warranty | downcase
+          for separator in warranty_separators
+            if warranty_key contains separator
+              assign warranty_prefix = warranty_key | split: separator | first
+              assign start_at = warranty_prefix.size | plus: separator.size
+              assign authored_included = authored_warranty | slice: start_at, authored_warranty.size | strip
+              assign authored_warranty = authored_warranty | slice: 0, warranty_prefix.size | strip
+              break
+            endif
+          endfor
+        endif
+        assign usp1_text = authored_intro | default: usp1_text
+        assign usp2_text = authored_battery | default: usp2_text
+        if authored_cosmetic != blank
+          assign usp3_notes = authored_cosmetic
+          assign usp3_cosmetic = ''
+        endif
+        assign usp4_warranty = authored_warranty | default: usp4_warranty
+      %}
       {% assign show_guarantee_link_inline = false %}
       {% if section.settings.show_guarantee_link and guarantee_page != blank %}{% assign show_guarantee_link_inline = true %}{% endif %}
 
-      {% if usp2_battery != blank or usp3_cosmetic != blank or usp3_notes != blank or usp4_warranty != blank %}
+      {% if authored_intro != blank or usp2_text != blank or usp3_cosmetic != blank or usp3_notes != blank or usp4_warranty != blank %}
         <div class="pdpDeviceCard">
           <div class="specsHead">
             <b>{{ 'product_page.device_heading' | t }}</b>
             <span>{{ 'product_page.device_sub' | t }}</span>
           </div>
           <div class="pdpFeatures" style="border-top:0;padding-top:0">
-            <div class="pdpFeature">{% render 'brand-usp', icon: 'original' %}<span>{{ usp1_text }}</span></div>
-            {% if usp2_battery != blank %}
+            <div class="pdpFeature">{% render 'brand-usp', icon: 'original' %}<span>{{ usp1_text | escape_once }}</span></div>
+            {% if usp2_text != blank %}
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'battery' %}
-                <div><span>{{ usp2_text }}</span> <button type="button" class="specHelp js-battery-info-trigger">{{ 'product_page.feature_battery_help' | t }}</button></div>
+                <div><span>{{ usp2_text | escape_once }}</span> <button type="button" class="specHelp js-battery-info-trigger">{{ 'product_page.feature_battery_help' | t }}</button></div>
               </div>
             {% endif %}
             {% if usp3_cosmetic != blank or usp3_notes != blank %}
@@ -274,7 +330,7 @@
             {% if usp4_warranty != blank %}
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'warranty' %}
-                <div><span>{{ 'product_page.spec_warranty' | t }}: {{ usp4_warranty }}</span>{% if show_guarantee_link_inline %} <a class="specHelp" href="{{ guarantee_page.url }}">{{ 'product_page.link_guarantee' | t }}</a>{% endif %}</div>
+                <div><span>{{ 'product_page.spec_warranty' | t }}: {{ usp4_warranty | escape_once }}</span>{% if show_guarantee_link_inline %} <a class="specHelp" href="{{ guarantee_page.url }}">{{ 'product_page.link_guarantee' | t }}</a>{% endif %}</div>
               </div>
             {% endif %}
           </div>
@@ -283,11 +339,12 @@
 
       {% comment %} Nieuw: Simkaart / Inclusief — accessories-metafield hergebruikt als vrij invulbare "Inclusief"-tekst. {% endcomment %}
       {% assign sim_value = product.metafields.custom.sim_type.value | default: product.metafields.custom.sim_type %}
-      {% assign included_value = product.metafields.custom.accessories.value | default: product.metafields.custom.accessories %}
+      {% assign stored_included = product.metafields.custom.accessories.value | default: product.metafields.custom.accessories %}
+      {% assign included_value = authored_included | default: stored_included %}
       {% if sim_value != blank or included_value != blank %}
         <div class="pdpSimIncluded">
           {% if sim_value != blank %}<div><span>{{ 'product_page.field_simcard' | t }}</span><b>{{ sim_value }}</b></div>{% endif %}
-          {% if included_value != blank %}<div><span>{{ 'product_page.field_included' | t }}</span><b>{{ included_value }}</b></div>{% endif %}
+          {% if included_value != blank %}<div><span>{{ 'product_page.field_included' | t }}</span><b>{{ included_value | escape_once }}</b></div>{% endif %}
         </div>
       {% endif %}
 
