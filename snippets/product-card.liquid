@@ -69,6 +69,7 @@
         {% if option_name == 'kleur' or option_name == 'color' or option_name == 'colour' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}
         {% if card_storage == blank %}{% if option_name == 'opslag' or option_name == 'opslagcapaciteit' or option_name == 'storage' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}{% endif %}
       {% endfor %}
+      {% if product.metafields.custom.condition %}<span>{% render 'product-spec-text', value: product.metafields.custom.condition %}</span>{% endif %}
     </div>
     <p class="collectionStock{% unless product.available %} collectionStock--sold{% endunless %}"><span aria-hidden="true"></span>{% if product.available %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'product_card.out_of_stock' | t }}{% endif %}</p>
   {% endif %}
