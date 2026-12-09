@@ -55,6 +55,32 @@
   {% capture mobile_battery %}{% render 'spec-value', product: product, key: 'battery_percentage', format: 'percent' %}{% endcapture %}
   {% capture mobile_condition %}{% render 'spec-value', product: product, key: 'condition' %}{% endcapture %}
   {% assign mobile_storage = mobile_storage | strip %}{% assign mobile_battery = mobile_battery | strip %}{% assign mobile_condition = mobile_condition | strip %}
+  {% comment %}
+    Same cosmetic-highlight resolution as sections/main-product.liquid: the
+    metafield is often blank, so fall back to the "krasvrij" the title
+    already carries. Twan asked for this to show alongside "Conditie" here too.
+  {% endcomment %}
+  {% capture cosmetic_highlight %}{% render 'spec-value', product: product, key: 'cosmetic_highlight' %}{% endcapture %}
+  {% assign cosmetic_highlight = cosmetic_highlight | strip %}
+  {% if cosmetic_highlight == blank %}
+    {% assign cosmetic_title = product.title | handleize | prepend: '-' | append: '-' %}
+    {% unless cosmetic_title contains '-niet-krasvrij-' or cosmetic_title contains '-niet-volledig-krasvrij-' or cosmetic_title contains '-bijna-krasvrij-' or cosmetic_title contains '-vrijwel-krasvrij-' or cosmetic_title contains '-nagenoeg-krasvrij-' %}
+      {% if cosmetic_title contains '-krasvrij-scherm-' %}
+        {% assign cosmetic_highlight = 'Krasvrij scherm' %}
+      {% elsif cosmetic_title contains '-krasvrij-glas-' %}
+        {% assign cosmetic_highlight = 'Krasvrij glas' %}
+      {% elsif cosmetic_title contains '-krasvrij-' %}
+        {% assign cosmetic_highlight = 'Krasvrij' %}
+      {% endif %}
+    {% endunless %}
+  {% endif %}
+  {% if cosmetic_highlight != blank %}
+    {% if mobile_condition != blank %}
+      {% assign mobile_condition = mobile_condition | append: ' · ' | append: cosmetic_highlight %}
+    {% else %}
+      {% assign mobile_condition = cosmetic_highlight %}
+    {% endif %}
+  {% endif %}
   <dl class="cardFacts">
     {% if mobile_storage != blank %}<div><dt>{{ 'product_page.spec_storage' | t }}</dt><dd>{{ mobile_storage }}</dd></div>{% endif %}
     {% if mobile_battery != blank %}<div><dt>{{ 'product_page.spec_battery' | t }}</dt><dd>{{ mobile_battery }}</dd></div>{% endif %}
