@@ -30,6 +30,7 @@
     <div class="freshStockList">
       {% assign shown = 0 %}
       {% for product in products %}
+          {% assign storefront_stock_title = product.title | split: "/" | first | strip | default: product.title %}
         {% unless product.available %}{% continue %}{% endunless %}
         {% if shown >= stock_count %}{% break %}{% endif %}
         <div class="freshStockRow">
@@ -38,10 +39,10 @@
           </a>
           <a class="freshStockLink" href="{{ product.url }}">
             {% if product.featured_image %}
-              <img src="{{ product.featured_image | image_url: width: 140 }}" width="70" height="70" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy">
+              <img src="{{ product.featured_image | image_url: width: 140 }}" width="70" height="70" alt="{{ product.featured_image.alt | default: storefront_stock_title | escape }}" loading="lazy">
             {% endif %}
             <div class="freshStockInfo">
-              <h3>{{ product.title }}</h3>
+              <h3>{{ storefront_stock_title | escape }}</h3>
               <b>{{ product.price | money }}</b>
               <span class="freshStockTag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.3L12.7 20.2a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1 0-2.8L11.7 3.3a2 2 0 0 1 1.4-.6H19a2 2 0 0 1 2 2v6.3a2 2 0 0 1-.4 1.3z"></path><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>

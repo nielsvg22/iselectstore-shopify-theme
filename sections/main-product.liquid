@@ -1,3 +1,4 @@
+{% assign storefront_product_title = product.title | split: "/" | first | strip | default: product.title %}
 {% assign current_variant = product.selected_or_first_available_variant %}
 {% assign guarantee_page = section.settings.guarantee_page %}
 {% assign condition_page = section.settings.condition_page %}
@@ -13,7 +14,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Product",
-  "name": {{ product.title | json }},
+  "name": {{ storefront_product_title | json }},
   "description": {{ product.description | strip_html | json }},
   "image": {{ product.featured_image | image_url: width: 1200 | prepend: "https:" | json }},
   "brand": { "@type": "Brand", "name": "Apple" },
@@ -36,7 +37,7 @@
     <a href="{{ routes.root_url }}">{{ 'product_page.breadcrumb_home' | t }}</a><span>/</span>
     <a href="{{ stock_collection_url }}">{{ 'product_page.breadcrumb_stock' | t }}</a><span>/</span>
     {% if product.type %}<a href="{{ stock_collection_url }}?filter.p.product_type={{ product.type | url_encode }}">{{ product.type }}</a><span>/</span>{% endif %}
-    <span style="color:var(--navy)">{{ product.title }}</span>
+    <span style="color:var(--navy)">{{ storefront_product_title | escape }}</span>
   </div>
 </div></section>
 
@@ -45,7 +46,7 @@
 {% render 'breadcrumb-jsonld',
   name_1: bc_home, url_1: routes.root_url,
   name_2: bc_stock, url_2: stock_collection_url,
-  name_3: product.title, url_3: product.url
+  name_3: storefront_product_title, url_3: product.url
 %}
 
 {% comment %}
@@ -100,7 +101,7 @@
         <div class="galleryTrack" id="galleryTrack">
           {% for media in product.media %}
             <div class="gallerySlide" data-index="{{ forloop.index0 }}">
-              <img class="gallerySlideImg" src="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}" width="900" height="900" alt="{{ product.title | escape }} ({{ forloop.index }})" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" onerror="this.classList.add('imgBroken')">
+              <img class="gallerySlideImg" src="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}" width="900" height="900" alt="{{ storefront_product_title | escape }} ({{ forloop.index }})" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" onerror="this.classList.add('imgBroken')">
             </div>
           {% endfor %}
         </div>
@@ -117,7 +118,7 @@
         <div class="thumbs">
           {% for media in product.media %}
             <div class="thumb{% if forloop.first %} active{% endif %}" data-img="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}">
-              <img src="{{ media | image_url: width: 200 }}" width="200" height="200" alt="{{ product.title | escape }} ({{ forloop.index }})">
+              <img src="{{ media | image_url: width: 200 }}" width="200" height="200" alt="{{ storefront_product_title | escape }} ({{ forloop.index }})">
             </div>
           {% endfor %}
           {% if section.settings.gallery_video %}
@@ -149,7 +150,7 @@
 
     <div class="pdpInfo">
       <b class="brand">{{ shop.name | default: 'Apple' }}{% if product.type %} · {{ product.type }}{% endif %}</b>
-      <h1>{{ product.title }}</h1>
+      <h1>{{ storefront_product_title | escape }}</h1>
       {% assign reviews_word = 'footer.badges.reviews_count_suffix' | t %}
       {% assign dyn_rating_full = shop.metafields.custom.rating_average | append: '/10 · ' | append: shop.metafields.custom.review_count | append: ' ' | append: reviews_word %}
       <div class="pdpRating"><span class="stars">★★★★★</span><span>{% if section.settings.rating != blank %}{{ section.settings.rating }}{% elsif shop.metafields.custom.rating_average != blank %}{{ dyn_rating_full }}{% else %}{{ 'product_page.rating_default' | t }}{% endif %}</span></div>
@@ -193,13 +194,21 @@
         <span>{{ 'header.top.shipping' | t }}</span>
       </div>
 
-      {% comment %}
-        "Dit toestel" / "Dit exacte exemplaar": de 4 USP-pictogramregels.
-        usp_highlight_text (USP1) is per product vrij in te vullen door de
-        eigenaar in Shopify Admin — leeg = generieke standaardtekst.
-      {% endcomment %}
-      {% if product.type != blank %}{% assign feature_product_type = product.type %}{% else %}{% assign feature_product_type = 'product_page.apple_product_default' | t %}{% endif %}
+      {% assign description_lines = product.description | replace: '</h2>', '</li>' | replace: '</h3>', '</li>' | replace: '</p>', '</li>' | replace: '<br>', '</li>' | replace: '<br />', '</li>' | replace: '<br/>', '</li>' | split: '</li>' %}
       {% assign usp1_text = product.metafields.custom.usp_highlight_text.value | default: product.metafields.custom.usp_highlight_text %}
+      {% assign authored_intro = false %}
+      {% for description_line in description_lines %}
+        {% assign opening = description_line | strip_html | strip %}
+        {% assign opening_key = opening | downcase %}
+        {% if opening == blank or opening_key contains 'gedetailleerde productbeschrijving' %}{% continue %}{% endif %}
+        {% if opening_key contains 'origineel' or opening_key contains 'originele' or opening_key contains 'pre-owned' or opening_key contains 'refurbished' %}
+          {% assign usp1_text = opening %}
+          {% assign authored_intro = true %}
+        {% endif %}
+        {% break %}
+      {% endfor %}
+      {% assign feature_product_type = product.type %}
+      {% if feature_product_type == blank %}{% assign feature_product_type = 'product_page.apple_product_default' | t %}{% endif %}
       {% if usp1_text == blank %}{% assign usp1_text = 'product_page.feature_original' | t: type: feature_product_type %}{% endif %}
 
       {% capture usp2_battery %}{% render 'spec-value', product: product, key: 'battery_percentage' %}{% endcapture %}
@@ -230,7 +239,6 @@
       {% endif %}
       {% capture usp3_notes %}{% render 'spec-value', product: product, key: 'cosmetic_notes' %}{% endcapture %}
       {% assign usp3_notes = usp3_notes | strip %}
-      {% assign description_lines = product.description | replace: '</p>', '</li>' | replace: '<br>', '</li>' | replace: '<br />', '</li>' | replace: '<br/>', '</li>' | split: '</li>' %}
       {% for description_line in description_lines %}
         {% assign cosmetic_sentence = description_line | strip_html | strip %}
         {% assign cosmetic_sentence_key = cosmetic_sentence | downcase %}
@@ -245,14 +253,14 @@
       {% assign show_guarantee_link_inline = false %}
       {% if section.settings.show_guarantee_link and guarantee_page != blank %}{% assign show_guarantee_link_inline = true %}{% endif %}
 
-      {% if usp2_battery != blank or usp3_cosmetic != blank or usp3_notes != blank or usp4_warranty != blank %}
+      {% if authored_intro or usp2_battery != blank or usp3_cosmetic != blank or usp3_notes != blank or usp4_warranty != blank %}
         <div class="pdpDeviceCard">
           <div class="specsHead">
             <b>{{ 'product_page.device_heading' | t }}</b>
             <span>{{ 'product_page.device_sub' | t }}</span>
           </div>
           <div class="pdpFeatures" style="border-top:0;padding-top:0">
-            <div class="pdpFeature">{% render 'brand-usp', icon: 'original' %}<span>{{ usp1_text }}</span></div>
+            <div class="pdpFeature">{% render 'brand-usp', icon: 'original' %}<span>{{ usp1_text | escape_once }}</span></div>
             {% if usp2_battery != blank %}
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'battery' %}
@@ -282,11 +290,12 @@
 
       {% comment %} Nieuw: Simkaart / Inclusief — accessories-metafield hergebruikt als vrij invulbare "Inclusief"-tekst. {% endcomment %}
       {% assign sim_value = product.metafields.custom.sim_type.value | default: product.metafields.custom.sim_type %}
+      {% if sim_value == blank and product.type == 'iPhone' %}{% assign sim_value = 'Fysieke SIM + eSIM' %}{% endif %}
       {% assign included_value = product.metafields.custom.accessories.value | default: product.metafields.custom.accessories %}
       {% if sim_value != blank or included_value != blank %}
         <div class="pdpSimIncluded">
-          {% if sim_value != blank %}<div><span>{{ 'product_page.field_simcard' | t }}</span><b>{{ sim_value }}</b></div>{% endif %}
-          {% if included_value != blank %}<div><span>{{ 'product_page.field_included' | t }}</span><b>{{ included_value }}</b></div>{% endif %}
+          {% if sim_value != blank %}<div><span>{{ 'product_page.field_simcard' | t }}</span><b>{{ sim_value | escape }}</b></div>{% endif %}
+          {% if included_value != blank %}<div><span>{{ 'product_page.field_included' | t }}</span><b>{{ included_value | escape }}</b></div>{% endif %}
         </div>
       {% endif %}
 
@@ -438,7 +447,7 @@
   <button type="button" class="lightboxArrow prev" id="lightboxPrev" aria-label="{{ 'reviews_slider.prev_aria' | t }}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
-  <img id="lightboxImg" alt="{{ product.title | escape }}">
+  <img id="lightboxImg" alt="{{ storefront_product_title | escape }}">
   <button type="button" class="lightboxArrow next" id="lightboxNext" aria-label="{{ 'reviews_slider.next_aria' | t }}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
   </button>

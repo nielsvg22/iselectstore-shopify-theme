@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f3049">
-<title>{% if page_title == blank or page_title == shop.name or request.page_type == 'index' %}iSelectStore{% else %}{{ page_title | escape }}{% unless page_title contains 'iSelectStore' %} &ndash; iSelectStore{% endunless %}{% endif %}</title>
+{% assign storefront_page_title = page_title %}
+{% if request.page_type == 'product' %}
+  {% assign storefront_page_title = page_title | split: '/' | first | strip | default: page_title %}
+{% endif %}
+<title>{% if storefront_page_title == blank or storefront_page_title == shop.name or request.page_type == 'index' %}iSelectStore{% else %}{{ storefront_page_title | escape }}{% unless storefront_page_title contains 'iSelectStore' %} &ndash; iSelectStore{% endunless %}{% endif %}</title>
 {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 
@@ -16,11 +20,11 @@
   account's internal store name ("Mijn winkel"), not the iSelectStore brand.
 {% endcomment %}
 {% assign og_site_name = "iSelectStore" %}
-{% if page_title == blank or page_title == shop.name or request.page_type == 'index' %}
+{% if storefront_page_title == blank or storefront_page_title == shop.name or request.page_type == 'index' %}
   {% assign og_title = "iSelectStore" %}
 {% else %}
-  {% assign og_title = page_title %}
-  {% unless page_title contains "iSelectStore" %}{% assign og_title = page_title | append: " – iSelectStore" %}{% endunless %}
+  {% assign og_title = storefront_page_title %}
+  {% unless storefront_page_title contains "iSelectStore" %}{% assign og_title = storefront_page_title | append: " – iSelectStore" %}{% endunless %}
 {% endif %}
 <meta property="og:site_name" content="{{ og_site_name }}">
 <meta property="og:url" content="{{ canonical_url }}">
