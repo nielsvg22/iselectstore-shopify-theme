@@ -396,15 +396,10 @@ footer{position:relative;overflow:hidden;padding:66px 0 30px;background:linear-g
 .pdpFeature{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink)}
 .pdpFeature svg{width:18px;height:18px;color:var(--coral);flex:none;margin-top:1px}
 
-.pdpProductDescription{margin:0 0 22px;line-height:1.55;overflow-wrap:anywhere}
-.pdpProductDescription img,.pdpProductDescription video{max-width:100%;height:auto}
 .pdpDeviceCard{border:1px solid var(--line);border-radius:18px;padding:20px 20px 4px;margin:0 0 22px}
 .pdpDeviceCard .specsHead{border-bottom:0;margin-bottom:0;padding-bottom:0}
 
 .cosmeticDetails{margin-top:4px}
-.cosmeticDetails summary{list-style:none;cursor:pointer}
-.cosmeticDetails summary::-webkit-details-marker{display:none}
-.cosmeticDetails[open] summary{margin-bottom:6px}
 .cosmeticDetails p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted);background:var(--soft);border-radius:10px;padding:10px 12px}
 
 .pdpSimIncluded{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 22px}

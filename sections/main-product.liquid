@@ -228,14 +228,24 @@
           {% endif %}
         {% endunless %}
       {% endif %}
-      {% assign usp3_notes = product.metafields.custom.cosmetic_notes.value | default: product.metafields.custom.cosmetic_notes %}
+      {% capture usp3_notes %}{% render 'spec-value', product: product, key: 'cosmetic_notes' %}{% endcapture %}
+      {% assign usp3_notes = usp3_notes | strip %}
+      {% assign description_lines = product.description | replace: '</p>', '</li>' | replace: '<br>', '</li>' | replace: '<br />', '</li>' | replace: '<br/>', '</li>' | split: '</li>' %}
+      {% for description_line in description_lines %}
+        {% assign cosmetic_sentence = description_line | strip_html | strip %}
+        {% assign cosmetic_sentence_key = cosmetic_sentence | downcase %}
+        {% if cosmetic_sentence_key contains 'krasvrij' or cosmetic_sentence_key contains 'krasjes' or cosmetic_sentence_key contains 'krasje' or cosmetic_sentence_key contains 'krassen' or cosmetic_sentence_key contains 'deuk' or cosmetic_sentence_key contains 'gebruikssporen' or cosmetic_sentence_key contains 'gebruikte staat' or cosmetic_sentence_key contains 'cosmetische staat' %}
+          {% assign usp3_notes = cosmetic_sentence %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
 
       {% capture usp4_warranty %}{% render 'spec-value', product: product, key: 'warranty_months', format: 'warranty' %}{% endcapture %}
       {% assign usp4_warranty = usp4_warranty | strip %}
       {% assign show_guarantee_link_inline = false %}
       {% if section.settings.show_guarantee_link and guarantee_page != blank %}{% assign show_guarantee_link_inline = true %}{% endif %}
 
-      {% if usp2_battery != blank or usp3_cosmetic != blank or usp4_warranty != blank %}
+      {% if usp2_battery != blank or usp3_cosmetic != blank or usp3_notes != blank or usp4_warranty != blank %}
         <div class="pdpDeviceCard">
           <div class="specsHead">
             <b>{{ 'product_page.device_heading' | t }}</b>
@@ -249,16 +259,13 @@
                 <div><span>{{ usp2_text }}</span> <button type="button" class="specHelp js-battery-info-trigger">{{ 'product_page.feature_battery_help' | t }}</button></div>
               </div>
             {% endif %}
-            {% if usp3_cosmetic != blank %}
+            {% if usp3_cosmetic != blank or usp3_notes != blank %}
               <div class="pdpFeature">
                 {% render 'brand-usp', icon: 'photos' %}
                 <div>
                   <span>{{ 'product_page.feature_cosmetic_prefix' | t }} {{ usp3_cosmetic | escape }}</span>
                   {% if usp3_notes != blank %}
-                    <details class="cosmeticDetails">
-                      <summary class="specHelp">{{ 'product_page.feature_cosmetic_cta' | t }}</summary>
-                      <p>{{ usp3_notes }}</p>
-                    </details>
+                    <div class="cosmeticDetails"><p>{{ usp3_notes | escape_once }}</p></div>
                   {% endif %}
                 </div>
               </div>
@@ -271,10 +278,6 @@
             {% endif %}
           </div>
         </div>
-      {% endif %}
-
-      {% if product.description != blank %}
-        <div class="pdpProductDescription">{{ product.description }}</div>
       {% endif %}
 
       {% comment %} Nieuw: Simkaart / Inclusief — accessories-metafield hergebruikt als vrij invulbare "Inclusief"-tekst. {% endcomment %}
