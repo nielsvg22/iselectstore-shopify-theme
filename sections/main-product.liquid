@@ -215,6 +215,18 @@
 
       {% capture usp3_cosmetic %}{% render 'spec-value', product: product, key: 'cosmetic_highlight' %}{% endcapture %}
       {% assign usp3_cosmetic = usp3_cosmetic | strip %}
+      {% if usp3_cosmetic == blank %}
+        {% assign cosmetic_title = product.title | handleize | prepend: '-' | append: '-' %}
+        {% unless cosmetic_title contains '-niet-krasvrij-' or cosmetic_title contains '-niet-volledig-krasvrij-' or cosmetic_title contains '-bijna-krasvrij-' or cosmetic_title contains '-vrijwel-krasvrij-' or cosmetic_title contains '-nagenoeg-krasvrij-' %}
+          {% if cosmetic_title contains '-krasvrij-scherm-' %}
+            {% assign usp3_cosmetic = 'Krasvrij scherm' %}
+          {% elsif cosmetic_title contains '-krasvrij-glas-' %}
+            {% assign usp3_cosmetic = 'Krasvrij glas' %}
+          {% elsif cosmetic_title contains '-krasvrij-' %}
+            {% assign usp3_cosmetic = 'Krasvrij' %}
+          {% endif %}
+        {% endunless %}
+      {% endif %}
       {% assign usp3_notes = product.metafields.custom.cosmetic_notes.value | default: product.metafields.custom.cosmetic_notes %}
 
       {% capture usp4_warranty %}{% render 'spec-value', product: product, key: 'warranty_months', format: 'warranty' %}{% endcapture %}
