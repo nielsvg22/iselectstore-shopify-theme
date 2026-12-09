@@ -80,6 +80,31 @@
 {% endcapture %}
 {% assign general_rows = general_rows | strip %}
 
+{% liquid
+  assign gallery_ids = '|'
+  assign watermark_sources = '|'
+  assign gallery_count = 0
+  for media in product.media
+    if media.media_type == 'image'
+      assign image_filename = media.preview_image.src | split: '/' | last | split: '?' | first
+      assign filename_prefix = image_filename | slice: 0, 3
+      if filename_prefix == 'wm-'
+        assign source_id = image_filename | split: '.' | first | split: '_' | first | remove_first: 'wm-'
+        assign source_number = source_id | plus: 0 | append: ''
+        if source_id == source_number
+          assign source_token = source_id | prepend: '|' | append: '|'
+          if watermark_sources contains source_token
+            continue
+          endif
+          assign watermark_sources = watermark_sources | append: source_id | append: '|'
+        endif
+      endif
+    endif
+    assign gallery_ids = gallery_ids | append: media.id | append: '|'
+    assign gallery_count = gallery_count | plus: 1
+  endfor
+%}
+
 <section style="padding-top:0"><div class="wrap">
   <div class="pdp">
     <div class="gallery">
@@ -99,10 +124,14 @@
           phonesy.store's gallery, instead of a scripted slide animation.
         {% endcomment %}
         <div class="galleryTrack" id="galleryTrack">
+          {% assign gallery_index = 0 %}
           {% for media in product.media %}
-            <div class="gallerySlide" data-index="{{ forloop.index0 }}">
+            {% assign media_token = media.id | prepend: '|' | append: '|' %}
+            {% unless gallery_ids contains media_token %}{% continue %}{% endunless %}
+            <div class="gallerySlide" data-index="{{ gallery_index }}">
               <img class="gallerySlideImg" src="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}" width="900" height="900" alt="{{ storefront_product_title | escape }} ({{ forloop.index }})" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" onerror="this.classList.add('imgBroken')">
             </div>
+            {% assign gallery_index = gallery_index | plus: 1 %}
           {% endfor %}
         </div>
         {% if section.settings.gallery_video %}
@@ -114,9 +143,11 @@
           <span>{{ 'product_page.image_unavailable' | t }}</span>
         </div>
       </div>
-      {% if product.media.size > 1 or section.settings.gallery_video %}
+      {% if gallery_count > 1 or section.settings.gallery_video %}
         <div class="thumbs">
           {% for media in product.media %}
+            {% assign media_token = media.id | prepend: '|' | append: '|' %}
+            {% unless gallery_ids contains media_token %}{% continue %}{% endunless %}
             <div class="thumb{% if forloop.first %} active{% endif %}" data-img="{{ media | image_url: width: 900 }}" data-full="{{ media | image_url: width: 1800 }}">
               <img src="{{ media | image_url: width: 200 }}" width="200" height="200" alt="{{ storefront_product_title | escape }} ({{ forloop.index }})">
             </div>
