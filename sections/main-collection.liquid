@@ -80,7 +80,7 @@
           {% endif %}
           {% capture localized_filter_label %}{% render 'collection-filter-label', filter: filter %}{% endcapture %}{% assign localized_filter_label = localized_filter_label | strip %}
           {% capture one_filter_html %}
-            <details class="filterGroup collectionFilterGroup" open>
+            <details class="filterGroup collectionFilterGroup">
               <summary>{{ localized_filter_label }}<span aria-hidden="true">+</span></summary>
               <div class="collectionFilterOptions">
                 {% for value in filter.values %}
