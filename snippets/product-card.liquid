@@ -47,8 +47,8 @@
   {% endif %}
   <h3><a href="{{ product.url }}">{{ storefront_card_title | escape }}</a></h3>
   <div class="meta">
-    {%- if product.metafields.custom.battery_percentage %}{{ product.metafields.custom.battery_percentage }}{{ 'product_card.meta_battery_suffix' | t }}{% endif -%}
-    {%- if product.metafields.custom.warranty_months %}{% if product.metafields.custom.battery_percentage %} · {% endif %}{{ 'product_card.meta_warranty_prefix' | t }} {{ product.metafields.custom.warranty_months }} {{ 'product_card.warranty_suffix' | t }}{% endif -%}
+    {%- if product.metafields.custom.battery_percentage %}<span>{{ product.metafields.custom.battery_percentage }}{{ 'product_card.meta_battery_suffix' | t }}</span>{% endif -%}
+    {%- if product.metafields.custom.warranty_months %}<span>{{ 'product_card.meta_warranty_prefix' | t }} {{ product.metafields.custom.warranty_months }} {{ 'product_card.warranty_suffix' | t }}</span>{% endif -%}
   </div>
   {% capture mobile_storage %}{% render 'spec-value', product: product, key: 'storage_gb', format: 'storage' %}{% endcapture %}
   {% capture mobile_battery %}{% render 'spec-value', product: product, key: 'battery_percentage', format: 'percent' %}{% endcapture %}
@@ -89,8 +89,6 @@
     {% assign card_storage = product.metafields.custom.storage_gb.value | default: product.metafields.custom.storage_gb %}
     <div class="collectionSpecs">
       {% if card_storage != blank %}<span>{{ card_storage | escape }} GB</span>{% endif %}
-      {% if product.metafields.custom.battery_percentage != blank %}<span>{{ product.metafields.custom.battery_percentage }}{{ 'product_card.meta_battery_suffix' | t }}</span>{% endif %}
-      {% if product.metafields.custom.warranty_months != blank %}<span>{{ 'product_card.meta_warranty_prefix' | t }} {{ product.metafields.custom.warranty_months }} {{ 'product_card.warranty_suffix' | t }}</span>{% endif %}
       {% for option in product.options_with_values %}
         {% assign option_name = option.name | downcase %}
         {% if option_name == 'kleur' or option_name == 'color' or option_name == 'colour' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}
