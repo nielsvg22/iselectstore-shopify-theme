@@ -89,6 +89,8 @@
     {% assign card_storage = product.metafields.custom.storage_gb.value | default: product.metafields.custom.storage_gb %}
     <div class="collectionSpecs">
       {% if card_storage != blank %}<span>{{ card_storage | escape }} GB</span>{% endif %}
+      {% if product.metafields.custom.battery_percentage != blank %}<span>{{ product.metafields.custom.battery_percentage }}{{ 'product_card.meta_battery_suffix' | t }}</span>{% endif %}
+      {% if product.metafields.custom.warranty_months != blank %}<span>{{ 'product_card.meta_warranty_prefix' | t }} {{ product.metafields.custom.warranty_months }} {{ 'product_card.warranty_suffix' | t }}</span>{% endif %}
       {% for option in product.options_with_values %}
         {% assign option_name = option.name | downcase %}
         {% if option_name == 'kleur' or option_name == 'color' or option_name == 'colour' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}
