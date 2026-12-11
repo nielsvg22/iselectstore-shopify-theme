@@ -80,6 +80,10 @@
     {% if mobile_storage != blank %}<div><dt>{{ 'product_page.spec_storage' | t }}</dt><dd>{{ mobile_storage }}</dd></div>{% endif %}
     {% if mobile_battery != blank %}<div><dt>{{ 'product_page.spec_battery' | t }}</dt><dd>{{ mobile_battery }}</dd></div>{% endif %}
     {% if mobile_condition != blank %}<div class="cardFactCondition"><dt>{{ 'product_page.spec_condition' | t }}</dt><dd>{{ mobile_condition }}</dd></div>{% endif %}
+    {% assign sim_type_value = product.metafields.custom.sim_type.value | default: product.metafields.custom.sim_type %}
+    {% if sim_type_value contains 'esim' or sim_type_value contains 'eSIM' or sim_type_value contains 'ESIM' %}
+      <div><dt>{{ 'product_page.field_sim' | t }}</dt><dd>eSIM</dd></div>
+    {% endif %}
   </dl>
   {% if collection_card %}
     {% assign card_storage = product.metafields.custom.storage_gb.value | default: product.metafields.custom.storage_gb %}
