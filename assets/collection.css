@@ -81,10 +81,10 @@
  .collectionSpecs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--navy)}
  .collectionSpecs:empty{display:none}
  .collectionSpecs>span{background:var(--ivory);border:1px solid var(--line);padding:4px 8px;border-radius:7px;overflow-wrap:anywhere}
- .collectionStock{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--navy);font-size:11px}
- .collectionStock>span{width:6px;height:6px;flex:none;border-radius:50%;background:var(--coral)}
+ .collectionStock{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--navy);font-size:11px}
+ .collectionStock>span{width:6px;height:6px;flex:none;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:collectionStockPulse 1.8s ease-in-out infinite}
  .collectionStock--sold{color:var(--muted)}
- .collectionStock--sold>span{background:var(--muted)}
+ .collectionStock--sold>span{background:#9ca3af;box-shadow:none;animation:none}
  .collectionGrid .collectionCard .price{margin:8px 0 10px;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:8px}
  .collectionGrid .collectionCard .price b{font-size:22px}
  .collectionGrid .collectionCard .old{font-size:11px}
