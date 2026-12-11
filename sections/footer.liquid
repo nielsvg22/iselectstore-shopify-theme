@@ -197,12 +197,28 @@
             });
             modelSelect.innerHTML = html;
             if (previousValue) modelSelect.value = previousValue;
+            syncStorageVisibility();
           })
           .catch(function () {
             // Niets doen — de statische lijst staat er al en blijft bruikbaar.
           });
       }
       refreshModelsSilently();
+
+      // Opslag (GB) is geen zinvol keuzecriterium bij Apple Watch — klanten
+      // kiezen een serie + kast-/bandmaat, geen GB-getal. De backend matcht
+      // Apple Watch-aanmeldingen daarom al los van opslag (zie
+      // services/shopify/productIdentity.ts in de backend-repo); hier
+      // verbergen we het vakje ook visueel zodra die productsoort gekozen is.
+      function syncStorageVisibility() {
+        var modelOption = modelSelect.options[modelSelect.selectedIndex];
+        var productType = modelOption ? modelOption.dataset.type : '';
+        var isAppleWatch = productType === 'Apple Watch';
+        storageSelect.hidden = isAppleWatch;
+        if (isAppleWatch) storageSelect.value = '';
+      }
+      modelSelect.addEventListener('change', syncStorageVisibility);
+      syncStorageVisibility();
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
