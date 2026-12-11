@@ -95,6 +95,7 @@
         {% if card_storage == blank %}{% if option_name == 'opslag' or option_name == 'opslagcapaciteit' or option_name == 'storage' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}{% endif %}
       {% endfor %}
       {% if mobile_condition != blank %}<span>{{ mobile_condition }}</span>{% endif %}
+      {% if sim_type_value contains 'esim' or sim_type_value contains 'eSIM' or sim_type_value contains 'ESIM' %}<span>eSIM</span>{% endif %}
     </div>
     <p class="collectionStock{% unless product.available %} collectionStock--sold{% endunless %}"><span aria-hidden="true"></span>{% if product.available %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'product_card.out_of_stock' | t }}{% endif %}</p>
   {% endif %}
