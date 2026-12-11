@@ -81,7 +81,7 @@
     {% if mobile_battery != blank %}<div><dt>{{ 'product_page.spec_battery' | t }}</dt><dd>{{ mobile_battery }}</dd></div>{% endif %}
     {% if mobile_condition != blank %}<div class="cardFactCondition"><dt>{{ 'product_page.spec_condition' | t }}</dt><dd>{{ mobile_condition }}</dd></div>{% endif %}
     {% assign sim_type_value = product.metafields.custom.sim_type.value | default: product.metafields.custom.sim_type %}
-    {% if sim_type_value contains 'esim' or sim_type_value contains 'eSIM' or sim_type_value contains 'ESIM' %}
+    {% if sim_type_value == 'eSIM' %}
       <div><dt>SIM</dt><dd>eSIM</dd></div>
     {% endif %}
   </dl>
@@ -95,7 +95,7 @@
         {% if card_storage == blank %}{% if option_name == 'opslag' or option_name == 'opslagcapaciteit' or option_name == 'storage' %}<span>{{ option.values | join: ' / ' | escape }}</span>{% endif %}{% endif %}
       {% endfor %}
       {% if mobile_condition != blank %}<span>{{ mobile_condition }}</span>{% endif %}
-      {% if sim_type_value contains 'esim' or sim_type_value contains 'eSIM' or sim_type_value contains 'ESIM' %}<span>eSIM</span>{% endif %}
+      {% if sim_type_value == 'eSIM' %}<span>eSIM</span>{% endif %}
     </div>
     <p class="collectionStock{% unless product.available %} collectionStock--sold{% endunless %}"><span aria-hidden="true"></span>{% if product.available %}{{ 'product_card.in_stock' | t }}{% else %}{{ 'product_card.out_of_stock' | t }}{% endif %}</p>
   {% endif %}
