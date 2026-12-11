@@ -46,7 +46,12 @@
 .collectionPagination a,.collectionPagination span{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;color:var(--navy);font-size:14px}
 .collectionPagination [aria-current]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .collectionPagination a:hover{border-color:var(--coral)}
-.collectionTrade,.collectionSpecs,.collectionStock{display:none}
+.collectionTrade,.collectionSpecs{display:none}
+.collectionStock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:2px 0 0}
+.collectionStock span{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:collectionStockPulse 1.8s ease-in-out infinite}
+.collectionStock--sold{color:var(--muted)}
+.collectionStock--sold span{background:#9ca3af;box-shadow:none;animation:none}
+@keyframes collectionStockPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .collectionMobileCount{display:none}
 @media(min-width:901px){
  .collectionHero{background:var(--ivory);padding:18px 0 22px;border-bottom:1px solid var(--line)}
