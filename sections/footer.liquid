@@ -47,7 +47,7 @@
       {% endcomment %}
       {% if pages.klachtenprocedure %}<a href="{{ pages.klachtenprocedure.url }}">{{ 'footer.links.complaints' | t }}</a>{% endif %}
       {% if pages['algemene-voorwaarden'] %}<a href="{{ pages['algemene-voorwaarden'].url }}">{{ 'footer.links.terms' | t }}</a>{% endif %}
-      {% for policy in shop.policies %}<a href="{{ policy.url }}">{{ policy.title }}</a>{% endfor %}
+      {% for policy in shop.policies %}{% unless policy.url contains 'terms-of-service' %}<a href="{{ policy.url }}">{{ policy.title }}</a>{% endunless %}{% endfor %}
     </div>
   </div>
 
