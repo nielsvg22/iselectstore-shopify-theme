@@ -215,7 +215,6 @@
     "breadcrumb_stock": "Shop",
     "ribbon_default": "New arrival!",
     "video_thumb_aria": "Video — how we work",
-    "rating_default": "9.8/10 · 607 reviews",
     "tax_note": "incl. tax (margin scheme) · free shipping",
     "low_stock": "Only 1 left in stock — this exact device is unique",
     "margin_scheme": "Margin scheme",
@@ -813,8 +812,7 @@
     "heading": "See how we work",
     "text": "iSelectStore shows how every device is checked and selected before it reaches you.",
     "play_aria": "Play video — how we work",
-    "sound_on_aria": "Toggle sound",
-    "rating_default": "9.8/10 · 650 WebwinkelKeur reviews"
+    "sound_on_aria": "Toggle sound"
   },
   "fresh_stock": {
     "eyebrow": "Just arrived",

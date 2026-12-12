@@ -16,9 +16,7 @@
         "heading": "",
         "heading_accent": "",
         "subtext": "",
-        "shop_collection": "apple-iphone",
-        "rating": "",
-        "review_count": ""
+        "shop_collection": "apple-iphone"
       }
     },
     "trust": {
@@ -91,8 +89,7 @@
         "eyebrow": "",
         "heading": "",
         "text": "",
-        "show_rating": true,
-        "rating_text": ""
+        "show_rating": true
       }
     },
     "freshstock": {
