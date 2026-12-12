@@ -39,7 +39,7 @@
           <p class="cartShippingNote">{{ 'cart_page.shipping_note' | t }}</p>
             <div class="cartTrustWidget">
               <span class="cartTrustStars" aria-hidden="true">★★★★★</span>
-              <span><strong>{% render 'webwinkelkeur-rating', output: 'score' %}</strong> · WebwinkelKeur</span>
+              <span><strong>{% render 'webwinkelkeur-rating', output: 'score' %}</strong> · {% render 'webwinkelkeur-rating', output: 'count' %} {{ 'hero.review_suffix' | t }}</span>
             </div>
           <a class="link" href="{{ routes.all_products_collection_url }}" style="justify-content:center;margin-top:16px;width:100%">{{ 'cart_page.continue_shopping' | t }}</a>
         </aside>
