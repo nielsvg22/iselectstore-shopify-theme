@@ -30,7 +30,19 @@
 {% paginate collection.products by 24 %}
 {% assign available_products = collection.products | where: 'available', true %}
 {% if collection.handle == 'all' or collection.handle == 'frontpage' %}
-  {% assign available_products = available_products | reject: 'handle', '20w-usb-c-adapter-oplader' %}
+  {% assign show_accessories = false %}
+  {% for filter in collection.filters %}
+    {% if filter.param_name == 'filter.p.product_type' %}
+      {% for value in filter.active_values %}
+        {% if value.value == 'Accessoire' or value.value == 'Screenprotector' %}
+          {% assign show_accessories = true %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+  {% unless show_accessories %}
+    {% assign available_products = available_products | reject: 'type', 'Accessoire' | reject: 'type', 'Screenprotector' %}
+  {% endunless %}
 {% endif %}
 {% assign show_collection_count = true %}
 {% assign unfiltered_stock_collections = 'all,frontpage,apple-desktops' | split: ',' %}
