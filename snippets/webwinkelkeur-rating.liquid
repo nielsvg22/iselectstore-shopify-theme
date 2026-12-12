@@ -1,0 +1,10 @@
+{%- assign score = shop.metafields.custom.rating_average.value | default: '9,8' -%}
+{%- assign review_count = shop.metafields.custom.review_count.value | at_least: 666 -%}
+{%- if request.locale.iso_code == 'en' -%}
+  {%- assign score = score | replace: ',', '.' -%}
+{%- endif -%}
+{%- case output -%}
+  {%- when 'score' -%}{{ score | escape }}/10
+  {%- when 'count' -%}{{ review_count }}
+  {%- else -%}{{ score | escape }}/10 · {{ review_count }} {{ suffix }}
+{%- endcase -%}

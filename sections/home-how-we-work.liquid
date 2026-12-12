@@ -37,12 +37,10 @@
         <h2>{{ section.settings.heading | default: 'home_how_we_work.heading' | t }}</h2>
         <p class="sub">{{ section.settings.text | default: 'home_how_we_work.text' | t }}</p>
         {% if section.settings.show_rating %}
-          {% assign reviews_word = 'footer.badges.reviews_count_suffix' | t %}
-          {% assign synced_review_count = shop.metafields.custom.review_count.value | at_least: 666 %}
-          {% assign dyn_rating_full = shop.metafields.custom.rating_average.value | default: '9,8' | append: '/10 · ' | append: synced_review_count | append: ' WebwinkelKeur-' | append: reviews_word %}
+          {% assign reviews_word = 'hero.review_suffix' | t %}
           <a class="stHowWeWorkRating" href="#webwinkelkeur-reviews" style="text-decoration: none;">
             <span class="stars" aria-hidden="true">★★★★★</span>
-            <span>{% if section.settings.rating_text != blank %}{{ section.settings.rating_text }}{% else %}{{ dyn_rating_full }}{% endif %}</span>
+            <span>{% render 'webwinkelkeur-rating', suffix: reviews_word %}</span>
           </a>
         {% endif %}
       </div>
