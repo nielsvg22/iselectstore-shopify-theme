@@ -56,6 +56,8 @@
       {{ value | append: 'GB' }}
     {%- elsif format == 'percent' -%}
       {{ value | append: '%' }}
+    {%- elsif format == 'grams' -%}
+      {{ value }} g
     {%- elsif format == 'warranty' -%}
       {%- assign warranty_unit = 'product_page.spec_warranty_unit' | t -%}
       {{ value }} {{ warranty_unit }}

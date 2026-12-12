@@ -288,7 +288,15 @@
     "field_material": "Materiaal",
     "field_connectivity": "Connectiviteit",
     "field_keyboard_included": "Toetsenbord inbegrepen",
-    "field_mouse_included": "Muis inbegrepen"
+    "field_mouse_included": "Muis inbegrepen",
+    "field_screen_type": "Schermtype",
+    "field_screen_resolution": "Resolutie",
+    "field_battery_info": "Accuduur (fabrieksopgave)",
+    "field_weight": "Gewicht",
+    "field_dimensions": "Afmetingen",
+    "field_connector": "Aansluiting",
+    "field_water_resistance": "Waterbestendigheid",
+    "field_ram_options": "Beschikbare RAM-configuraties"
   },
   "cart_page": {
     "breadcrumb": "Winkelwagen",

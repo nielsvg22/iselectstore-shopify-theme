@@ -62,7 +62,15 @@
   {% render 'spec-row', product: product, key: 'color', label: 'product_page.field_color' %}
   {% render 'spec-row', product: product, key: 'screen_size', label: 'product_page.field_screen', types: 'iPad|MacBook|iMac' %}
   {% render 'spec-row', product: product, key: 'model_year', label: 'product_page.field_year', types: 'MacBook|iMac|Mac mini' %}
-  {% render 'spec-row', product: product, key: 'chip', label: 'product_page.field_chip', types: 'iPhone|iPad|MacBook|iMac|Mac mini' %}
+  {% render 'spec-row', product: product, key: 'chip', label: 'product_page.field_chip', types: 'iPhone|iPad|MacBook|iMac|Mac mini|Apple Watch' %}
+  {% render 'spec-row', product: product, key: 'screen_type', label: 'product_page.field_screen_type', types: 'iPhone|iPad|MacBook|iMac' %}
+  {% render 'spec-row', product: product, key: 'screen_resolution', label: 'product_page.field_screen_resolution', types: 'iPhone|iPad|MacBook|iMac' %}
+  {% render 'spec-row', product: product, key: 'battery_info', label: 'product_page.field_battery_info', types: 'iPhone|iPad|MacBook|Apple Watch' %}
+  {% render 'spec-row', product: product, key: 'weight_grams', label: 'product_page.field_weight', format: 'grams', types: 'iPhone|iPad|MacBook|iMac|Mac mini|Apple Watch' %}
+  {% render 'spec-row', product: product, key: 'dimensions_mm', label: 'product_page.field_dimensions', types: 'iPhone|iPad|MacBook|iMac|Mac mini' %}
+  {% render 'spec-row', product: product, key: 'connector_type', label: 'product_page.field_connector', types: 'iPhone|iPad|MacBook|iMac|Mac mini' %}
+  {% render 'spec-row', product: product, key: 'water_resistance', label: 'product_page.field_water_resistance', types: 'iPhone|iPad|Apple Watch' %}
+  {% render 'spec-row', product: product, key: 'ram_options', label: 'product_page.field_ram_options', types: 'MacBook|iMac|Mac mini' %}
   {% render 'spec-row', product: product, key: 'cpu_variant', label: 'product_page.field_cpu', types: 'MacBook|Mac mini' %}
   {% render 'spec-row', product: product, key: 'gpu_variant', label: 'product_page.field_gpu', types: 'MacBook|iMac|Mac mini' %}
   {% render 'spec-row', product: product, key: 'ram_gb', label: 'product_page.field_ram', format: 'storage', types: 'MacBook|iMac|Mac mini' %}
