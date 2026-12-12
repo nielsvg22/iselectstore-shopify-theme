@@ -29,6 +29,9 @@
 {% endcomment %}
 {% paginate collection.products by 24 %}
 {% assign available_products = collection.products | where: 'available', true %}
+{% if collection.handle == 'all' or collection.handle == 'frontpage' %}
+  {% assign available_products = available_products | reject: 'handle', '20w-usb-c-adapter-oplader' %}
+{% endif %}
 {% assign show_collection_count = true %}
 {% assign unfiltered_stock_collections = 'all,frontpage,apple-desktops' | split: ',' %}
 {% if unfiltered_stock_collections contains collection.handle and paginate.pages > 1 %}

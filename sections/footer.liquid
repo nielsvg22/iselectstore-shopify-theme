@@ -286,8 +286,9 @@
     {% endif %}
   </div>
 
-  {% assign dyn_rating = shop.metafields.custom.rating_average | append: '/10' %}
-  {% assign dyn_count = shop.metafields.custom.review_count %}
+  {% assign synced_review_count = shop.metafields.custom.review_count.value | at_least: 666 %}
+  {% assign dyn_rating = shop.metafields.custom.rating_average.value | default: '9,8' | append: '/10' %}
+  {% assign dyn_count = synced_review_count %}
   <div class="footerBadges">
     <span>★★★★★ {{ section.settings.rating | default: dyn_rating | default: "9,8/10" }} {{ 'footer.badges.reviews_suffix' | t }}</span>
     <span>{{ section.settings.review_count | default: dyn_count | default: "607+" }} {{ 'footer.badges.reviews_count_suffix' | t }}</span>

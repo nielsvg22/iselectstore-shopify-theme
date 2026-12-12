@@ -15,7 +15,7 @@
 {% assign embed = section.settings.widget_embed | default: default_embed %}
 
 {% if embed != blank %}
-  <section class="webwinkelkeur" data-section-id="{{ section.id }}">
+  <section id="webwinkelkeur-reviews" class="webwinkelkeur" data-section-id="{{ section.id }}">
     <div class="wrap">
       {% assign wkw_heading_default = 'webwinkelkeur.heading_default' | t %}
       {% assign wkw_heading = section.settings.heading | default: wkw_heading_default %}
