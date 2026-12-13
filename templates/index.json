@@ -140,13 +140,21 @@
             "label": "Apple Watch",
             "image": "shopify://shop_images/IMG_3450_2.jpg"
           }
+        },
+        "cat-desktop": {
+          "type": "category",
+          "settings": {
+            "collection": "apple-desktops",
+            "label": "iMac & Mac mini"
+          }
         }
       },
       "block_order": [
         "cat-iphone",
         "cat-ipad",
         "cat-macbook",
-        "cat-watch"
+        "cat-watch",
+        "cat-desktop"
       ],
       "settings": {
         "heading": "",
