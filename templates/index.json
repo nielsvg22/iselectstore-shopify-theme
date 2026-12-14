@@ -145,7 +145,8 @@
           "type": "category",
           "settings": {
             "collection": "apple-desktops",
-            "label": "iMac & Mac mini"
+            "label": "iMac & Mac mini",
+            "image": "shopify://shop_images/IMG_3704_4.jpg"
           }
         }
       },
