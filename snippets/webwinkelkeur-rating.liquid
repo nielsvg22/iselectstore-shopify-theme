@@ -1,7 +1,9 @@
-{%- assign score = shop.metafields.custom.rating_average.value | default: '9,8' -%}
-{%- assign review_count = shop.metafields.custom.review_count.value | at_least: 666 -%}
+{%- assign score = shop.metafields.custom.rating_average.value -%}
+{%- assign review_count = shop.metafields.custom.review_count.value -%}
 {%- if request.locale.iso_code == 'en' -%}
   {%- assign score = score | replace: ',', '.' -%}
+{%- else -%}
+  {%- assign score = score | replace: '.', ',' -%}
 {%- endif -%}
 {%- case output -%}
   {%- when 'score' -%}{{ score | escape }}/10
