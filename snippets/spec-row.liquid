@@ -20,6 +20,71 @@
   {%- endif -%}
 {%- endcapture -%}
 {%- assign row_value = row_value | strip -%}
+{%- comment -%}Only fill empty rows for identified models. No product writes.{%- endcomment -%}
+{%- if row_value == blank and label contains 'product_page.field_' -%}
+  {%- assign model_title = product.title | downcase | append: ' ' -%}
+  {%- if product.type == 'iPhone' and model_title contains 'iphone se 2022 ' -%}
+    {%- case key -%}
+      {%- when 'generation' -%}{%- assign row_value = 'SE (2022)' -%}
+      {%- when 'chip' -%}{%- assign row_value = 'A15 Bionic' -%}
+      {%- when 'screen_type' -%}{%- assign row_value = 'Retina HD · 4.7″' -%}
+      {%- when 'screen_resolution' -%}{%- assign row_value = '1334 × 750' -%}
+      {%- when 'weight_grams' -%}{%- assign row_value = '144 g' -%}
+      {%- when 'connector_type' -%}{%- assign row_value = 'Lightning' -%}
+      {%- when 'dimensions_mm' -%}{%- assign row_value = '138.4 × 67.3 × 7.3 mm' -%}
+      {%- when 'water_resistance' -%}{%- assign row_value = 'IP67' -%}
+    {%- endcase -%}
+  {%- elsif product.type == 'iPad' and model_title contains 'ipad air 11 inch m3 ' -%}
+    {%- case key -%}
+      {%- when 'screen_size' -%}{%- assign row_value = '11 inch' -%}
+      {%- when 'screen_type' -%}{%- assign row_value = 'Liquid Retina (IPS)' -%}
+      {%- when 'screen_resolution' -%}{%- assign row_value = '2360 × 1640' -%}
+      {%- when 'connector_type' -%}{%- assign row_value = 'USB-C' -%}
+      {%- when 'dimensions_mm' -%}{%- assign row_value = '247.6 × 178.5 × 6.1 mm' -%}
+    {%- endcase -%}
+  {%- elsif product.type == 'iPad' and model_title contains 'ipad pro 11 inch m2 ' -%}
+    {%- case key -%}
+      {%- when 'screen_type' -%}{%- assign row_value = 'Liquid Retina · ProMotion' -%}
+      {%- when 'screen_resolution' -%}{%- assign row_value = '2388 × 1668' -%}
+      {%- when 'connector_type' -%}{%- assign row_value = 'Thunderbolt / USB 4 (USB-C)' -%}
+      {%- when 'dimensions_mm' -%}{%- assign row_value = '247.6 × 178.5 × 5.9 mm' -%}
+    {%- endcase -%}
+  {%- elsif product.type == 'Apple Watch' and model_title contains 'apple watch ultra 2 ' -%}
+    {%- case key -%}
+      {%- when 'chip' -%}{%- assign row_value = 'S9 SiP' -%}
+      {%- when 'watch_case_size' -%}{%- assign row_value = '49 mm' -%}
+      {%- when 'watch_material' -%}{%- assign row_value = 'Titanium' -%}
+      {%- when 'watch_connectivity' -%}{%- assign row_value = 'GPS + Cellular' -%}
+      {%- when 'water_resistance' -%}{%- assign row_value = '100 m (ISO 22810)' -%}
+      {%- when 'battery_info' -%}{%- assign row_value = '36 h' -%}
+    {%- endcase -%}
+  {%- elsif product.type == 'Apple Watch' and model_title contains 'apple watch ultra 3 ' -%}
+    {%- case key -%}
+      {%- when 'chip' -%}{%- assign row_value = 'S10 SiP' -%}
+      {%- when 'watch_case_size' -%}{%- assign row_value = '49 mm' -%}
+      {%- when 'watch_material' -%}{%- assign row_value = 'Titanium' -%}
+      {%- when 'watch_connectivity' -%}{%- assign row_value = 'GPS + Cellular' -%}
+      {%- when 'water_resistance' -%}{%- assign row_value = '100 m (ISO 22810)' -%}
+      {%- when 'battery_info' -%}{%- assign row_value = '42 h' -%}
+    {%- endcase -%}
+  {%- elsif product.type == 'Apple Watch' and model_title contains 'apple watch series 11 titanium naturel ' -%}
+    {%- case key -%}
+      {%- when 'chip' -%}{%- assign row_value = 'S10 SiP' -%}
+      {%- when 'watch_material' -%}{%- assign row_value = 'Titanium' -%}
+      {%- when 'watch_connectivity' -%}{%- assign row_value = 'GPS + Cellular' -%}
+      {%- when 'water_resistance' -%}{%- assign row_value = '50 m (ISO 22810)' -%}
+      {%- when 'battery_info' -%}{%- assign row_value = '24 h' -%}
+    {%- endcase -%}
+  {%- elsif product.type == 'MacBook' and model_title contains 'macbook neo ' -%}
+    {%- case key -%}
+      {%- when 'screen_type' -%}{%- assign row_value = 'Liquid Retina (IPS)' -%}
+      {%- when 'screen_resolution' -%}{%- assign row_value = '2408 × 1506' -%}
+      {%- when 'connector_type' -%}{%- assign row_value = '2 × USB-C' -%}
+      {%- when 'weight_grams' -%}{%- assign row_value = '1230 g' -%}
+      {%- when 'model_year' -%}{%- assign row_value = '2026' -%}
+    {%- endcase -%}
+  {%- endif -%}
+{%- endif -%}
 {%- if row_value != blank -%}
   <div class="specRow{% if format == 'wide' %} specRow--wide{% endif %}">
     <small>{{ label | t }}</small>
