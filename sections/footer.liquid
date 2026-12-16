@@ -306,6 +306,17 @@
     </div>
   {% endif %}
 
+  {% if request.locale.iso_code == 'nl' %}
+    <nav aria-label="Afhalen in Apeldoorn" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:13px;margin:22px 0;position:relative;z-index:1">
+      <a href="/pages/premium-pre-owned">Premium Pre-Owned</a>
+      <strong>Afhalen in Apeldoorn</strong>
+      <a href="/pages/iphone-kopen-apeldoorn">iPhone</a>
+      <a href="/pages/ipad-kopen-apeldoorn">iPad</a>
+      <a href="/pages/macbook-kopen-apeldoorn">MacBook</a>
+      <a href="/pages/apple-watch-kopen-apeldoorn">Apple Watch</a>
+      <a href="/pages/imac-mac-mini-kopen-apeldoorn">iMac &amp; Mac mini</a>
+    </nav>
+  {% endif %}
   <div class="finePrint">Copyright © {{ 'now' | date: '%Y' }} {{ shop.name }}</div>
   <img class="footerGiantMark" src="{{ 'brand-mark-coral.svg' | asset_url }}" width="400" height="410" alt="" aria-hidden="true" loading="lazy">
 </div></footer>
