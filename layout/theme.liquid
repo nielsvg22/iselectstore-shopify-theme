@@ -10,8 +10,27 @@
     {% assign storefront_page_title = product.title | split: '/' | first | strip | default: product.title %}
   {% endif %}
 {% endif %}
-<title>{% if storefront_page_title == blank or storefront_page_title == shop.name or request.page_type == 'index' %}iSelectStore{% else %}{{ storefront_page_title | escape }}{% unless storefront_page_title contains 'iSelectStore' %} &ndash; iSelectStore{% endunless %}{% endif %}</title>
-{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+{% assign seo_summary = page_description %}
+{% if request.locale.iso_code == 'nl' %}
+  {% if request.page_type == 'index' %}
+    {% assign storefront_page_title = 'Premium Pre-Owned Apple kopen | iSelectStore' %}
+    {% assign seo_summary = 'Bekijk Premium Pre-Owned iPhones, iPads, Macs en Apple Watches bij iSelectStore. Kies je exemplaar en laat het bezorgen of haal het op afspraak af in Apeldoorn.' %}
+  {% elsif request.page_type == 'page' %}
+    {% case page.handle %}
+      {% when 'contact' %}{% assign seo_summary = 'Neem contact op met iSelectStore voor vragen over je bestelling of maak een afspraak om je Apple-apparaat op te halen in Apeldoorn.' %}
+      {% when 'premium-pre-owned' %}{% assign seo_summary = 'Ontdek hoe je bij iSelectStore Premium Pre-Owned Apple-apparaten vergelijkt op uiterlijk, batterijconditie en prijs. Bekijk de actuele voorraad.' %}
+      {% when 'iphone-kopen-apeldoorn' %}{% assign seo_summary = 'Vergelijk Premium Pre-Owned iPhones op opslag, batterijconditie en prijs. Bekijk de voorraad en maak een afhaalafspraak in Apeldoorn.' %}
+      {% when 'ipad-kopen-apeldoorn' %}{% assign seo_summary = 'Bekijk Premium Pre-Owned iPads bij iSelectStore. Bekijk de voorraad en maak een afhaalafspraak in Apeldoorn.' %}
+      {% when 'macbook-kopen-apeldoorn' %}{% assign seo_summary = 'Ontdek Premium Pre-Owned MacBooks bij iSelectStore. Bekijk de voorraad en maak een afhaalafspraak in Apeldoorn.' %}
+      {% when 'apple-watch-kopen-apeldoorn' %}{% assign seo_summary = 'Kies een Premium Pre-Owned Apple Watch bij iSelectStore. Bekijk de voorraad en maak een afhaalafspraak in Apeldoorn.' %}
+      {% when 'imac-mac-mini-kopen-apeldoorn' %}{% assign seo_summary = 'Vergelijk Premium Pre-Owned iMacs en Mac mini’s bij iSelectStore. Bekijk de voorraad en maak een afhaalafspraak in Apeldoorn.' %}
+    {% endcase %}
+  {% elsif blog.handle == 'kennisbank' and request.page_type == 'blog' %}
+    {% assign seo_summary = 'Lees de koopgidsen van iSelectStore over Premium Pre-Owned Apple-apparaten, batterijconditie, originele onderdelen en het kiezen van een passend model.' %}
+  {% endif %}
+{% endif %}
+<title>{% if storefront_page_title == blank or storefront_page_title == shop.name %}iSelectStore{% else %}{{ storefront_page_title | escape }}{% unless storefront_page_title contains 'iSelectStore' %} &ndash; iSelectStore{% endunless %}{% endif %}</title>
+{% if seo_summary %}<meta name="description" content="{{ seo_summary | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
 
 {% comment %}
@@ -22,7 +41,7 @@
   account's internal store name ("Mijn winkel"), not the iSelectStore brand.
 {% endcomment %}
 {% assign og_site_name = "iSelectStore" %}
-{% if storefront_page_title == blank or storefront_page_title == shop.name or request.page_type == 'index' %}
+{% if storefront_page_title == blank or storefront_page_title == shop.name %}
   {% assign og_title = "iSelectStore" %}
 {% else %}
   {% assign og_title = storefront_page_title %}
@@ -31,7 +50,7 @@
 <meta property="og:site_name" content="{{ og_site_name }}">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
-{% if page_description %}<meta property="og:description" content="{{ page_description | escape }}">{% endif %}
+{% if seo_summary %}<meta property="og:description" content="{{ seo_summary | escape }}">{% endif %}
 <meta property="og:type" content="{% if template contains 'product' %}product{% else %}website{% endif %}">
 {% if page_image %}
   {% assign og_image = page_image | image_url: width: 1200 %}
@@ -45,7 +64,7 @@
   <meta name="twitter:card" content="summary">
 {% endif %}
 <meta name="twitter:title" content="{{ og_title | escape }}">
-{% if page_description %}<meta name="twitter:description" content="{{ page_description | escape }}">{% endif %}
+{% if seo_summary %}<meta name="twitter:description" content="{{ seo_summary | escape }}">{% endif %}
 {{ 'theme.css' | asset_url | stylesheet_tag }}
 {{ 'animations.css' | asset_url | stylesheet_tag }}
 {% render 'brand-head' %}
@@ -97,10 +116,10 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ article.title | json }},
 "mainEntityOfPage":{{ canonical_url | json }},
-"datePublished":{{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
-"dateModified":{{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+"datePublished":{{ article.published_at | date: '%Y-%m-%d' | json }},
+"dateModified":{{ article.updated_at | date: '%Y-%m-%d' | json }},
 {% if article.image %}"image":{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},{% endif %}
-{% if article.author != blank %}"author":{"@type":"{% if article.author contains 'iSelectStore' %}Organization{% else %}Person{% endif %}","name":{{ article.author | json }}},{% endif %}
+{% if article.author != blank %}"author":{"@type":"{% if article.author contains 'SelectStore' %}Organization{% else %}Person{% endif %}","name":{{ article.author | json }}},{% endif %}
 "publisher":{"@id":{{ shop.url | append: '/#organization' | json }}}}
 </script>
 {% endif %}
