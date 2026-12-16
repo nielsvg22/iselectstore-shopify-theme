@@ -1,3 +1,104 @@
+{% liquid
+  case page.handle
+    when 'iphone-kopen-apeldoorn'
+      assign local_stock = collections['apple-iphone']
+      assign device = 'iPhone'
+      assign plural = 'iPhones'
+      assign photo = 'IMG_3551_2.jpg'
+      assign lead = 'Kies je Premium Pre-Owned iPhone op basis van de foto’s, batterijconditie en prijs.'
+    when 'ipad-kopen-apeldoorn'
+      assign local_stock = collections['apple-ipad']
+      assign device = 'iPad'
+      assign plural = 'iPads'
+      assign photo = 'IMG_3358_4.jpg'
+      assign lead = 'Vergelijk Premium Pre-Owned iPads op schermformaat, chip en opslag.'
+    when 'macbook-kopen-apeldoorn'
+      assign local_stock = collections['apple-macbooks']
+      assign device = 'MacBook'
+      assign plural = 'MacBooks'
+      assign photo = 'IMG_3602_3.jpg'
+      assign lead = 'Vind een Premium Pre-Owned MacBook met de juiste chip, opslag en hoeveelheid werkgeheugen.'
+    when 'apple-watch-kopen-apeldoorn'
+      assign local_stock = collections['apple-watch']
+      assign device = 'Apple Watch'
+      assign plural = 'Apple Watches'
+      assign photo = 'IMG_3450_2.jpg'
+      assign lead = 'Vergelijk Premium Pre-Owned Apple Watches op serie, kastmaat en uitvoering.'
+    when 'imac-mac-mini-kopen-apeldoorn'
+      assign local_stock = collections['apple-desktops']
+      assign device = 'iMac of Mac mini'
+      assign plural = 'iMacs en Mac mini’s'
+      assign photo = 'IMG_3704_4.jpg'
+      assign lead = 'Kies een Premium Pre-Owned iMac met ingebouwd scherm of een Mac mini voor je eigen monitor.'
+  endcase
+%}
+{% if device != blank and request.locale.iso_code == 'nl' %}
+{% assign in_stock = local_stock.products | where: 'available', true %}
+<style>
+.apCity .apIntro{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;min-height:570px;padding-block:22px}
+.apCity .apIntro h1{font-size:clamp(38px,4.55vw,66px);letter-spacing:-.045em;line-height:1.06;font-weight:800;text-wrap:balance}
+.apCity .apIntro .lead{max-width:510px}
+.apCity .apPhoto{width:100%;height:440px;object-fit:cover;border-radius:26px}
+.apCity .apPhone{height:525px;object-fit:contain;mix-blend-mode:multiply}
+.apCity .apPickup{background:#f2f5f8;display:grid;grid-template-columns:1.55fr 1fr;border-radius:26px;overflow:hidden}
+.apCity .apInfo{align-self:center;padding:clamp(24px,3vw,46px)}
+.apCity .apPickup img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.apCity .sub{margin-top:14px}
+.apCity .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.apCity .apMore{max-width:800px;margin:42px auto 0;line-height:1.7}
+.apCity .apMore h2{font-size:26px;margin:22px 0 12px}
+.apCity .apMore a{text-decoration:underline}
+.apCity .apMore p{margin:12px 0}
+.apCity #aanbod,.apCity #afhalen{scroll-margin-top:110px}
+@media(min-width:981px){.apCity .products.collectionGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.apCity .apIntro,.apCity .apPickup{grid-template-columns:1fr;gap:0}.apCity .apIntro{text-align:center;padding-block:36px 22px}.apCity .apIntro .lead{margin-inline:auto}.apCity .apIntro .ctas,.apCity .rating{justify-content:center}.apCity .apPhoto{height:clamp(220px,64vw,340px);margin:22px auto 0;max-width:470px}.apCity .apPickup img{height:260px;min-height:0}.apCity .apIntro h1{font-size:clamp(33px,7vw,48px)}}
+@media(max-width:520px){.apCity .ctas .btn{font-size:13px;padding:13px 15px;justify-content:center;flex:auto}.apCity .products.collectionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="apCity">
+<section class="hero" style="padding:0"><div class="wrap apIntro">
+<div><h1>{{ device }} kopen<br><span>in Apeldoorn.</span></h1>
+<p class="lead">{{ lead }} Haal je aankoop op afspraak af in Apeldoorn.</p>
+<div class="ctas"><a class="btn primary" href="#aanbod">Bekijk het aanbod →</a><a class="btn" href="#afhalen">Afspraak maken</a></div>
+<a class="rating" href="https://www.webwinkelkeur.nl/webshop/iSelectStore_1219253"><span class="stars">★★★★★</span><b>{% render 'webwinkelkeur-rating', output: 'score' %}</b><span>{% render 'webwinkelkeur-rating', output: 'count' %} WebwinkelKeur-reviews</span></a>
+</div>
+{% if device == 'iPhone' %}
+<img class="apPhoto apPhone" src="{{ 'hero-iphone-desktop.webp' | asset_url }}" width="1060" height="1484" fetchpriority="high" alt="iPhone">
+{% else %}
+<img class="apPhoto" src="{{ photo | file_img_url: '900x' }}" alt="{{ device }}" width="900" height="900" fetchpriority="high">
+{% endif %}
+</div></section>
+<div class="trust"><div class="wrap trustgrid">
+<div class="trustitem"><div class="bubble">{% render 'brand-usp', icon: 'original' %}</div><div><b>Alleen originele onderdelen</b><small>Is een onderdeel vervangen? Dan zijn er alleen originele onderdelen gebruikt.</small></div></div>
+<div class="trustitem"><div class="bubble">{% render 'brand-usp', icon: 'photos' %}</div><div><b>Gedetailleerde productfoto's</b><small>Bekijk precies wat je koopt, inclusief eventuele gebruikssporen.</small></div></div>
+<div class="trustitem"><div class="bubble">{% render 'brand-usp', icon: 'value' %}</div><div><b>Beste prijs, altijd kwaliteit</b><small>Vergelijk gerust: je krijgt bij ons kwaliteit voor een scherpe prijs.</small></div></div>
+<div class="trustitem"><div class="bubble">{% render 'brand-usp', icon: 'battery' %}</div><div><b>Exacte batterijconditie</b><small>Bekijk per toestel de batterijconditie en het aantal laadcycli.</small></div></div>
+<div class="trustitem"><div class="bubble">{% render 'brand-usp', icon: 'trade-in' %}</div><div><b>Inruil mogelijk</b><small>Ruil je oude toestel eenvoudig in.</small></div></div>
+<div class="trustitem"><div class="bubble">{% render 'brand-usp', icon: 'warranty' %}</div><div><b>6–12 maanden garantie</b><small>Met persoonlijke service, vaak ook buiten kantoortijden.</small></div></div>
+</div></div>
+<section id="aanbod"><div class="wrap">
+<div class="head"><div><p class="eyebrow">Actuele voorraad</p><h2>Beschikbare {{ plural }}</h2></div>
+{% if in_stock.size > 4 %}<a class="link" href="{{ local_stock.url }}">Alles bekijken →</a>{% endif %}</div>
+{% if in_stock.size > 0 %}
+<div class="products shopProductsGrid collectionGrid">
+      {% for item in in_stock limit: 4 %}
+        {% render 'product-card', product: item, index: forloop.index0, collection_card: true %}
+      {% endfor %}
+    </div>
+
+{% else %}<p>Op dit moment zijn er geen {{ plural }} op voorraad. <a href="/pages/contact">Vraag naar de beschikbaarheid</a>.</p>{% endif %}
+</div></section>
+<div class="wrap" style="padding-bottom:50px">
+<div id="afhalen" class="apPickup"><div class="apInfo"><p class="eyebrow">iSelectStore • Apeldoorn</p><h2>Afhalen op afspraak</h2>
+<p class="sub">Oude Apeldoornseweg 45-067, 7333 NR Apeldoorn</p>
+<p class="sub">Stuur ons de link van je favoriete {{ device }} via WhatsApp. Samen plannen we een moment om je aankoop op te halen.</p>
+<div class="ctas"><a class="btn primary" href="https://wa.me/31643295022?text={{ 'Ik wil graag een afhaalafspraak maken voor een ' | append: device | append: ' in Apeldoorn.' | url_encode }}">WhatsApp-afspraak →</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Oude+Apeldoornseweg+45-067%2C+7333+NR+Apeldoorn">Bekijk route ↗</a></div></div>
+{% if device != 'iPhone' and in_stock.first.featured_image != blank %}
+{{ in_stock.first.featured_image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+{% else %}<img src="{{ photo | file_img_url: '900x' }}" loading="lazy" alt="{{ device }} bij iSelectStore" width="900" height="900">{% endif %}
+</div>
+<div class="apMore pageBody">{{ page.content | split: '</p>' | slice: 1, 50 | join: '</p>' | replace: '<h2>Afhalen in Apeldoorn</h2>', '' }}</div>
+</div></div>
+{% else %}
 <section style="padding-top:48px"><div class="wrap">
   <div class="breadcrumb"><a href="{{ routes.root_url }}">{{ 'general.breadcrumb_home' | t }}</a><span>/</span><span style="color:var(--navy)">{{ page.title }}</span></div>
   <h1 style="margin-bottom:24px">{{ page.title }}</h1>
@@ -23,6 +124,7 @@
 {% endif %}
 </div></section>
 
+{% endif %}
 {% assign bc_home = 'general.breadcrumb_home' | t %}
 {% render 'breadcrumb-jsonld',
   name_1: bc_home, url_1: routes.root_url,
