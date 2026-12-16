@@ -297,7 +297,7 @@
     "field_connector": "Aansluiting",
     "field_water_resistance": "Waterbestendigheid",
     "field_ram_options": "Beschikbare RAM-configuraties",
-    "vat_scheme": "Btw-artikel",
+    "vat_scheme": "Prijs incl. 21% btw (btw-artikel)",
     "vat_scheme_info_aria": "Meer uitleg over dit btw-artikel",
     "vat_scheme_info": "Dit toestel valt onder de normale btw-regeling. De btw staat apart vermeld op de factuur en kan door ondernemers worden teruggevorderd."
   },
