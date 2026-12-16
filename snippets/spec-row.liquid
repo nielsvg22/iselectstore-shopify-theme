@@ -59,6 +59,8 @@
       {%- when 'battery_info' -%}{%- assign row_value = '36 h' -%}
     {%- endcase -%}
   {%- elsif product.type == 'Apple Watch' and model_title contains 'apple watch ultra 3 ' -%}
+    {%- capture series_check -%}{% render 'spec-value', product: product, key: 'watch_series' %}{%- endcapture -%}
+    {%- unless series_check contains '2' -%}
     {%- case key -%}
       {%- when 'chip' -%}{%- assign row_value = 'S10 SiP' -%}
       {%- when 'watch_case_size' -%}{%- assign row_value = '49 mm' -%}
@@ -67,6 +69,7 @@
       {%- when 'water_resistance' -%}{%- assign row_value = '100 m (ISO 22810)' -%}
       {%- when 'battery_info' -%}{%- assign row_value = '42 h' -%}
     {%- endcase -%}
+    {%- endunless -%}
   {%- elsif product.type == 'Apple Watch' and model_title contains 'apple watch series 11 titanium naturel ' -%}
     {%- case key -%}
       {%- when 'chip' -%}{%- assign row_value = 'S10 SiP' -%}
