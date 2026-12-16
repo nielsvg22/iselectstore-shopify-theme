@@ -2,6 +2,25 @@
   <div class="breadcrumb"><a href="{{ routes.root_url }}">{{ 'general.breadcrumb_home' | t }}</a><span>/</span><span style="color:var(--navy)">{{ page.title }}</span></div>
   <h1 style="margin-bottom:24px">{{ page.title }}</h1>
   <div class="sub pageBody" style="font-size:16px;line-height:1.7;max-width:760px">{{ page.content }}</div>
+{% case page.handle %}
+  {% when 'iphone-kopen-apeldoorn' %}{% assign local_stock = collections['apple-iphone'] %}
+  {% when 'ipad-kopen-apeldoorn' %}{% assign local_stock = collections['apple-ipad'] %}
+  {% when 'macbook-kopen-apeldoorn' %}{% assign local_stock = collections['apple-macbooks'] %}
+  {% when 'apple-watch-kopen-apeldoorn' %}{% assign local_stock = collections['apple-watch'] %}
+  {% when 'imac-mac-mini-kopen-apeldoorn' %}{% assign local_stock = collections['apple-desktops'] %}
+{% endcase %}
+{% if local_stock != blank %}
+  {% assign in_stock = local_stock.products | where: 'available', true %}
+  {% if in_stock.size > 0 %}
+    <h2 style="margin:32px 0 16px">{{ local_stock.title | escape }}</h2>
+    <div class="products shopProductsGrid collectionGrid">
+      {% for item in in_stock limit: 4 %}
+        {% render 'product-card', product: item, index: forloop.index0, collection_card: true %}
+      {% endfor %}
+    </div>
+    <p style="margin-top:20px"><a class="link" href="{{ local_stock.url }}">{{ local_stock.title | escape }} →</a></p>
+  {% endif %}
+{% endif %}
 </div></section>
 
 {% assign bc_home = 'general.breadcrumb_home' | t %}
