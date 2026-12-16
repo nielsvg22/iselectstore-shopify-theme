@@ -1,3 +1,15 @@
+{% if section.blocks.size == 5 %}
+  <style>
+    @media (min-width: 901px) {
+      #shopify-section-{{ section.id }} .cats {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      #shopify-section-{{ section.id }} .catcopy b {
+        font-size: clamp(15px, 1.55vw, 20px);
+      }
+    }
+  </style>
+{% endif %}
 <section id="categorie"><div class="wrap reveal">
   <div class="head">
     <div>
