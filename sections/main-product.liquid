@@ -205,6 +205,7 @@
       {% for t in device_types %}
         {% if product.type == t %}{% assign is_device = true %}{% endif %}
       {% endfor %}
+      {% assign is_vat_item = current_variant.taxable %}
 
       <div class="pdpPrice">
         <b>{{ current_variant.price | money }}</b>
@@ -214,14 +215,14 @@
         {% if is_device %}
           <span class="margeBadge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            {{ 'product_page.margin_scheme' | t }}
-            <button type="button" class="margeInfoToggle" aria-expanded="false" aria-controls="margeInfoPanel-{{ product.id }}">i<span class="visuallyHidden">{{ 'product_page.margin_scheme_info_aria' | t }}</span></button>
+            {% if is_vat_item %}{{ 'product_page.vat_scheme' | t }}{% else %}{{ 'product_page.margin_scheme' | t }}{% endif %}
+            <button type="button" class="margeInfoToggle" aria-expanded="false" aria-controls="margeInfoPanel-{{ product.id }}">i<span class="visuallyHidden">{% if is_vat_item %}{{ 'product_page.vat_scheme_info_aria' | t }}{% else %}{{ 'product_page.margin_scheme_info_aria' | t }}{% endif %}</span></button>
           </span>
         {% endif %}
       </div>
       {% if is_device %}
         <div class="margeInfoPanel" id="margeInfoPanel-{{ product.id }}" hidden>
-          <p>{{ 'product_page.margin_scheme_info' | t }}</p>
+          <p>{% if is_vat_item %}{{ 'product_page.vat_scheme_info' | t }}{% else %}{{ 'product_page.margin_scheme_info' | t }}{% endif %}</p>
         </div>
       {% endif %}
       {% assign original_retail_price = product.metafields.custom.original_retail_price %}
@@ -602,3 +603,4 @@
   ]
 }
 {% endschema %}
+
