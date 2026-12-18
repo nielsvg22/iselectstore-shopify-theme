@@ -32,9 +32,10 @@
 
         <aside class="cartSummary">
           <h3>{{ 'cart_page.summary_title' | t }}</h3>
+          {% assign shipping_cents = 1025 %}
           <div class="sumRow"><span>{{ 'cart_page.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></div>
-          <div class="sumRow"><span>{{ 'cart_page.shipping' | t }}</span><b>{{ 'cart_page.shipping_free' | t }}</b></div>
-          <div class="sumRow total"><span>{{ 'cart_page.total' | t }}</span><b>{{ cart.total_price | money }}</b></div>
+          <div class="sumRow"><span>{{ 'cart_page.shipping' | t }}</span><b>{{ shipping_cents | money }}</b></div>
+          <div class="sumRow total"><span>{{ 'cart_page.total' | t }}</span><b>{{ cart.total_price | plus: shipping_cents | money }}</b></div>
           <button class="btn primary" type="submit" name="checkout" style="width:100%;margin-top:18px;justify-content:center">{{ 'cart_page.checkout' | t }}</button>
           <p class="cartShippingNote">{{ 'cart_page.shipping_note' | t }}</p>
             <div class="cartTrustWidget">
