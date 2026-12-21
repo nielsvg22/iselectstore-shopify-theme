@@ -89,16 +89,20 @@
           <h3>Verklaringen</h3>
           <div class="declareList">
             <label class="declareItem">
-              <input type="checkbox" name="verklaringEigenaar" required>
-              <span>Hierbij verklaar ik als verkoper dat ik de rechtmatige eigenaar ben van de in deze inkoopverklaring vermelde goederen, geen omzetbelasting heb afgetrokken met betrekking tot deze levering, en minstens 18 jaar oud ben.</span>
+              <input type="checkbox" name="verklaring1" required>
+              <span>Ik ben 18+, rechtmatig eigenaar en bevoegd de goederen te verkopen.</span>
             </label>
             <label class="declareItem">
-              <input type="checkbox" name="verklaringAbonnement" required>
-              <span>Daarnaast verklaar ik als verkoper dat, indien de in de inkoopverklaring vermelde goederen op abonnement zijn afgesloten, ik het openstaande toestelkrediet zal afbetalen.</span>
+              <input type="checkbox" name="verklaring2" required>
+              <span>Ik los openstaand toestelkrediet zelf af. Bij blijvende blokkade door niet-aflossen neem ik het toestel terug en betaal ik de inkoopprijs terug.</span>
             </label>
             <label class="declareItem">
-              <input type="checkbox" name="verklaringThuiskopie" required>
-              <span>Ook verklaar ik dat het toestel wat ik verkoop een Nederlands toestel is waar al wettelijke thuiskopieheffing over betaald is.</span>
+              <input type="checkbox" name="verklaring3" required>
+              <span>Ik verklaar dat het toestel een Nederlands toestel is en dat de wettelijke thuiskopieheffing is betaald.</span>
+            </label>
+            <label class="declareItem">
+              <input type="checkbox" name="verklaring4" required>
+              <span>Ik verklaar als verkoper dat ik geen omzetbelasting heb afgetrokken ter zake van de levering van de in deze inkoopverklaring vermelde goederen.</span>
             </label>
           </div>
         </div>
@@ -218,9 +222,10 @@
       datumVerkoop: fd.get('datumVerkoop'),
       product: fd.get('product'),
       bedrag: fd.get('bedrag'),
-      verklaringEigenaar: !!fd.get('verklaringEigenaar'),
-      verklaringAbonnement: !!fd.get('verklaringAbonnement'),
-      verklaringThuiskopie: !!fd.get('verklaringThuiskopie'),
+      verklaring1: !!fd.get('verklaring1'),
+      verklaring2: !!fd.get('verklaring2'),
+      verklaring3: !!fd.get('verklaring3'),
+      verklaring4: !!fd.get('verklaring4'),
       handtekening: sigDataUrl,
     };
 
@@ -268,3 +273,4 @@
   "presets": [{ "name": "Verkoop aanmelden" }]
 }
 {% endschema %}
+
