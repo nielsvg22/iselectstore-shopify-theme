@@ -1,0 +1,348 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "search": {
+      "placeholder": "Gerät suchen…",
+      "title": "Gerät suchen",
+      "input_placeholder": "Z. B. iPhone 15 Pro",
+      "cta": "Suchen →",
+      "aria": "Suchen",
+      "close_aria": "Schließen"
+    },
+    "breadcrumb_home": "Startseite"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In den Warenkorb",
+      "sold_out": "Ausverkauft"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Warenkorb"
+    }
+  },
+  "header": {
+    "nav": {
+      "home": "Startseite",
+      "stock": "Verfügbare Geräte",
+      "original_iphone": "Originales iPhone?",
+      "our_story": "Unsere Geschichte",
+      "faq": "Häufige Fragen",
+      "trade_in": "iPhone verkaufen oder in Zahlung geben",
+      "contact": "Kontakt",
+      "account": "Mein Konto"
+    },
+    "account_aria": "Konto",
+    "cart_aria": "Warenkorb",
+    "menu_aria": "Menü",
+    "formerly": "ehemals BestBuyPhone",
+    "mobile_cta": "Sortiment ansehen →",
+    "top": {
+      "original_products": "Nur Originalteile",
+      "product_photos": "Detaillierte Produktfotos",
+      "best_price": "Beste Preise, verlässliche Qualität",
+      "battery_condition": "Genauer Batteriezustand",
+      "trade_in": "Inzahlungnahme möglich",
+      "warranty": "6–12 Monate Garantie",
+      "shipping": "Lieferzeit je nach Versandziel"
+    }
+  },
+  "footer": {
+    "formerly": "Ehemals",
+    "headings": {
+      "iphones": "iPhones",
+      "information": "Informationen",
+      "contact": "Kontakt"
+    },
+    "links": {
+      "stock": "Verfügbare Geräte",
+      "original_iphone": "Originales iPhone?",
+      "trade_in": "iPhone verkaufen oder in Zahlung geben",
+      "value_estimate": "Wert schätzen lassen",
+      "sell_declaration": "Verkauf anmelden",
+      "homepage": "Startseite",
+      "our_story": "Unsere Geschichte",
+      "faq": "Häufige Fragen",
+      "complaints": "Beschwerdeverfahren",
+      "terms": "Allgemeine Geschäftsbedingungen"
+    },
+    "newsletter": {
+      "title": "Bleib auf dem Laufenden",
+      "subtext": "Wähle Modell und Speichergröße. Wir benachrichtigen dich, sobald dein Wunschgerät wieder verfügbar ist.",
+      "model_placeholder": "Modell auswählen",
+      "model_loading": "Modelle werden geladen…",
+      "model_error": "Laden fehlgeschlagen. Erneut versuchen",
+      "storage_placeholder": "Speichergröße auswählen",
+      "placeholder": "deine@email.de",
+      "cta": "Anmelden →",
+      "loading": "Einen Moment…",
+      "thanks": "Vielen Dank! Wir melden uns, sobald dieses Modell wieder verfügbar ist."
+    },
+    "badges": {
+      "reviews_suffix": "auf WebwinkelKeur",
+      "reviews_count_suffix": "Bewertungen",
+      "kvk": "KVK",
+      "btw": "USt-IdNr.",
+      "iban": "IBAN"
+    },
+    "brand_text": "Originale Apple-Produkte in Premium Pre-Owned-Qualität mit transparenten Angaben zu Zustand und Akkukapazität."
+  },
+  "featured_products": {
+    "view_shop_cta": "Zum gesamten Sortiment →",
+    "tab_all": "Alle",
+    "eyebrow": "Verfügbar",
+    "heading_default": "Unsere Produkte"
+  },
+  "hero": {
+    "cta_primary": "Alle iPhones →",
+    "cta_secondary": "Kategorien ansehen",
+    "review_suffix": "WebwinkelKeur-Bewertungen",
+    "heading_default": "Original Apple.",
+    "heading_accent_default": "Zum besseren Preis.",
+    "subtext_default": "Entdecke originale Apple-Produkte in Premium Pre-Owned-Qualität zu attraktiven Preisen. Zustand und Akkukapazität siehst du vor dem Kauf."
+  },
+  "reviews_slider": {
+    "prev_aria": "Vorherige Bewertung",
+    "next_aria": "Nächste Bewertung",
+    "dot_aria": "Zur Bewertung {{ index }}",
+    "eyebrow": "Bewertungen",
+    "heading_default": "Was sagen unsere Kunden?"
+  },
+  "product_card": {
+    "sold_ribbon": "VERKAUFT",
+    "in_stock": "Auf Lager",
+    "out_of_stock": "Ausverkauft",
+    "cta": "Gerät ansehen",
+    "battery_suffix": "% Akkukapazität",
+    "warranty_suffix": "Monate Garantie",
+    "meta_battery_suffix": "% Akku",
+    "meta_warranty_prefix": "inkl."
+  },
+  "cart_page": {
+    "breadcrumb": "Warenkorb",
+    "title": "Dein Warenkorb",
+    "empty": "Dein Warenkorb ist noch leer.",
+    "empty_cta": "Sortiment ansehen →",
+    "remove": "Entfernen",
+    "summary_title": "Übersicht",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "shipping_free": "Siehe Kasse",
+    "total": "Gesamt",
+    "checkout": "Zur Kasse →",
+    "continue_shopping": "← Weiter einkaufen",
+    "upsell_title": "Schon daran gedacht?",
+    "upsell_subtitle": "Beliebtes Zubehör, das zu deiner Auswahl passt.",
+    "upsell_sold_out": "Verkauft",
+    "upsell_add_aria": "In den Warenkorb",
+    "upsell_view_all": "Alle Zubehörartikel →",
+    "item_warranty": "Inkl. {{ warranty }} Garantie",
+    "shipping_note": "Die Lieferzeit richtet sich nach dem Versandziel."
+  },
+  "featured_categories": {
+    "eyebrow": "Sortiment",
+    "heading_default": "Kategorien",
+    "cta": "Jetzt entdecken →"
+  },
+  "webwinkelkeur": {
+    "heading_default": "Das sagen unsere Kunden"
+  },
+  "faq": {
+    "eyebrow": "Brauchst du Hilfe?",
+    "heading": "Häufig gestellte Fragen",
+    "help_before": "Deine Frage ist nicht dabei? Nimm gerne",
+    "help_link": "persönlich Kontakt",
+    "help_after": "mit uns auf.",
+    "items": {
+      "1": {
+        "question": "Sind eure iPhones original oder generalüberholt?",
+        "answer": "Wir bieten originale Apple-Geräte in Premium Pre-Owned-Qualität an. Hinweise zu ausgetauschten Originalteilen findest du beim jeweiligen Gerät."
+      },
+      "2": {
+        "question": "Wie ermittelt ihr den Batteriezustand?",
+        "answer": "Wir messen die Akkukapazität mit den originalen Diagnosewerkzeugen von Apple und geben den Wert bei jedem Produkt in Prozent an."
+      },
+      "3": {
+        "question": "Was beinhaltet die Garantie?",
+        "answer": "Je nach Gerät erhältst du 6 bis 12 Monate Garantie."
+      },
+      "4": {
+        "question": "Kann ich mein altes Gerät in Zahlung geben?",
+        "answer": "Ja! Mit unserer Wertschätzung erfährst du, wie viel dein Gerät ungefähr wert ist."
+      }
+    }
+  },
+  "language_selector": {
+    "label": "Sprache",
+    "button": "Ändern"
+  },
+  "story_page": {
+    "hero": {
+      "eyebrow": "Unsere Geschichte",
+      "heading_default": "Wie iSelectStore Geräte auswählt.",
+      "subtext_default": "Wir wählen jedes gebrauchte Apple-Gerät sorgfältig aus. Wir nehmen nur Geräte an, die wir selbst nutzen würden, fotografieren genau dein Exemplar und beschreiben Zustand und Akku ehrlich.",
+      "cta_video": "So wählen wir aus",
+      "cta_down": "Weiterlesen"
+    },
+    "story": {
+      "eyebrow": "Warum es uns gibt",
+      "heading_default": "Sorgfältig ausgewählt statt in Masse aufbereitet.",
+      "intro_default": "Wer ein gebrauchtes iPhone sucht, stößt oft auf austauschbare Angebote, unscharfe Fotos und vage Zustandsangaben. Diese Erfahrung gab den Anstoß für iSelectStore.",
+      "body_default": "Wir nehmen nur Geräte an, die wir selbst nutzen würden. Jedes Gerät prüfen wir persönlich und fotografieren genau das Exemplar, das du erhältst. Den Batteriezustand und die Gebrauchsspuren geben wir für jedes Gerät einzeln an.\n\nSo bleibt unser Angebot überschaubar, das Preis-Leistungs-Verhältnis fair und ein persönlicher Ansprechpartner für dich erreichbar."
+    },
+    "values": {
+      "eyebrow": "Unsere Auswahlkriterien",
+      "heading_default": "Vier gute Gründe für iSelectStore",
+      "sub_default": "Darauf achten wir, bevor ein Gerät in den Shop kommt.",
+      "items": {
+        "1": {
+          "title": "Nur ausgewählte Geräte",
+          "text": "Wir prüfen Zustand, Batterie und Originalteile. Nur Geräte, die unsere Prüfung bestehen, kommen in den Shop."
+        },
+        "2": {
+          "title": "Echte Fotos",
+          "text": "Die Fotos zeigen genau das Gerät, das du kaufst."
+        },
+        "3": {
+          "title": "Transparente Angaben zu Akku und Zustand",
+          "text": "Für jedes Gerät nennen wir die Akkukapazität und den Zustand. So weißt du vor dem Kauf, was dich erwartet."
+        },
+        "4": {
+          "title": "Persönlicher Service",
+          "text": "Deine Fragen beantwortet jemand, der das Gerät selbst geprüft hat."
+        }
+      }
+    },
+    "concept": {
+      "eyebrow": "Unser Markenzeichen",
+      "heading_default": "Ein Mittelpunkt, eine Auswahl",
+      "text_default": "Unser Logo ist um einen zentralen Punkt aufgebaut. Er steht für unsere Arbeitsweise. Wir verschaffen uns einen Überblick und wählen nur die Geräte aus, die unseren Anforderungen entsprechen.",
+      "points": {
+        "1": {
+          "title": "Aus einem großen Angebot",
+          "text": "Wir kaufen gezielt ein und wählen jedes Gerät einzeln aus."
+        },
+        "2": {
+          "title": "Abgerundete Formen",
+          "text": "Weiche, runde Formen laden zum Stöbern ein."
+        },
+        "3": {
+          "title": "Akzente in Koralle",
+          "text": "Koralle hebt das ausgewählte Gerät hervor. Die übrigen Elemente bleiben neutral."
+        }
+      }
+    },
+    "video": {
+      "eyebrow": "Markenvideo",
+      "heading_default": "Demnächst: Die Geschichte hinter iSelectStore",
+      "placeholder_text_default": "In unserem neuen Video zeigen wir dir bald, wie wir unsere Geräte auswählen und warum wir dabei eigene Wege gehen.",
+      "badge": "Demnächst"
+    },
+    "person": {
+      "eyebrow": "Hinter iSelectStore",
+      "heading_default": "Persönlich ausgewählt, persönlich beraten.",
+      "quote_default": "Du sprichst direkt mit der Person, die die Geräte auswählt und prüft."
+    },
+    "timeline": {
+      "eyebrow": "So arbeiten wir",
+      "heading_default": "Vom Angebot bis zu deiner Haustür",
+      "sub_default": "Fünf Schritte vom ersten Check bis zur Übergabe.",
+      "steps": {
+        "1": {
+          "title": "Auswählen",
+          "text": "Wir nehmen nur originale, vollständige Geräte mit leistungsfähigem Akku an."
+        },
+        "2": {
+          "title": "Prüfen",
+          "text": "Jedes Gerät wird mit den originalen Apple-Diagnosewerkzeugen geprüft und getestet."
+        },
+        "3": {
+          "title": "Fotografieren",
+          "text": "Wir fotografieren genau das Gerät, das du kaufst, einschließlich möglicher Gebrauchsspuren."
+        },
+        "4": {
+          "title": "Transparent präsentieren",
+          "text": "Batteriezustand, Gerätezustand und Garantie findest du bei jedem Produkt."
+        },
+        "5": {
+          "title": "Persönlich übergeben",
+          "text": "Versand oder Abholung nach Vereinbarung. Auch danach sind wir persönlich für dich da."
+        }
+      }
+    },
+    "trust": {
+      "eyebrow": "Einblicke",
+      "heading_default": "Worauf du dich verlassen kannst",
+      "sub_default": "Das kannst du von uns erwarten.",
+      "items": {
+        "1": {
+          "title": "Echte Bewertungen",
+          "text": "Unabhängige Bewertungen über WebwinkelKeur."
+        },
+        "2": {
+          "title": "Echte Produktfotos",
+          "text": "Fotos des Geräts, das du tatsächlich kaufst."
+        },
+        "3": {
+          "title": "6–12 Monate Garantie",
+          "text": "Die Garantiezeit steht beim jeweiligen Gerät. Wir kümmern uns persönlich um dein Anliegen."
+        },
+        "4": {
+          "title": "Transparenter Zustand",
+          "text": "Geräte- und Batteriezustand sind vor dem Kauf ersichtlich."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "Weiterstöbern",
+      "heading_default": "Entdecke unsere Auswahl",
+      "text_default": "Jedes Gerät ist ein Einzelstück mit eigenen Fotos und Zustandsangaben.",
+      "button_default": "Zum Sortiment"
+    }
+  },
+  "home_story_cta": {
+    "image_alt": "Zwei iPhones in ihrer Verpackung bei iSelectStore",
+    "eyebrow": "Mehr als ein Onlineshop",
+    "heading": "Warum wir so sorgfältig auswählen",
+    "text": "Ein Blick hinter die Kulissen zeigt, wie wir Apple-Produkte auswählen, prüfen und präsentieren.",
+    "button": "Unsere Geschichte lesen →"
+  },
+  "home_how_we_work": {
+    "eyebrow": "So arbeiten wir",
+    "heading": "Unsere Arbeitsweise im Video",
+    "text": "Erfahre, wie wir jedes Gerät auswählen und prüfen, bevor es bei dir ankommt.",
+    "play_aria": "Video zur Arbeitsweise abspielen",
+    "sound_on_aria": "Ton ein/aus"
+  },
+  "fresh_stock": {
+    "eyebrow": "Neu eingetroffen",
+    "heading": "Frisch auf Lager",
+    "subtext": "Beliebte Modelle zu attraktiven Preisen.",
+    "view_all": "Alle ansehen →",
+    "unique": "Einzelstück",
+    "button": "Gesamtes Sortiment ansehen →",
+    "like_aria": "Zu den Favoriten hinzufügen"
+  },
+  "home_proof": {
+    "work_alt": "Ein iPhone in behandschuhten Händen für die Produktaufnahme",
+    "eyebrow": "Transparenz an erster Stelle",
+    "heading": "Ausschließlich Originalteile von Apple",
+    "text": "Wir fotografieren jedes Gerät einzeln und zeigen den tatsächlichen Batteriezustand per Screenshot. So siehst du genau, was du kaufst.",
+    "device_alt": "Echtes Produktfoto",
+    "battery_alt": "Screenshot des Batteriezustands",
+    "checks": {
+      "1": "Nur Originalteile von Apple",
+      "2": "Eigene Fotos für jedes Gerät",
+      "3": "Batteriezustand vor dem Kauf sichtbar"
+    }
+  }
+}
