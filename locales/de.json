@@ -538,5 +538,60 @@
       "stock_link": "Sortiment",
       "lead_after": "."
     }
+  },
+  "contact": {
+    "eyebrow": "Persönlicher Kontakt",
+    "heading": "Kontaktiere uns",
+    "intro": "Hast du eine Frage zu einem Gerät, deiner Bestellung oder zur Inzahlungnahme? Wir antworten schnell und persönlich.",
+    "success_title": "Nachricht gesendet!",
+    "success_text": "Vielen Dank für deine Nachricht. Wir melden uns innerhalb von 24 Stunden bei dir.",
+    "your_details": "Deine Angaben",
+    "name_placeholder": "Name",
+    "email_placeholder": "E-Mail-Adresse",
+    "subject": "Betreff",
+    "subject_placeholder": "Z. B. Frage zum iPhone 15 Pro",
+    "message": "Nachricht",
+    "message_placeholder": "Wie können wir dir helfen?",
+    "submit": "Nachricht senden →",
+    "direct_contact": "Direkter Kontakt",
+    "whatsapp": "Per WhatsApp schreiben →",
+    "phone": "Telefon",
+    "email": "E-Mail",
+    "address": "Anschrift",
+    "visit_note": "Besuche und Abholungen sind nur nach Terminvereinbarung möglich. Wir antworten in der Regel innerhalb von 24 Stunden."
+  },
+  "inventory_notify": {
+    "title": "Benachrichtige mich, sobald dieses Produkt wieder verfügbar ist",
+    "description": "Gib deine E-Mail-Adresse ein. Du erhältst eine Nachricht, sobald genau dieses Modell mit dieser Speichergröße und Ausstattung wieder auf Lager ist.",
+    "email_placeholder": "E-Mail",
+    "email_aria": "E-Mail-Adresse",
+    "submit": "Benachrichtigen",
+    "loading": "Einen Moment…",
+    "success": "Du wirst informiert, sobald dieses Produkt wieder verfügbar ist.",
+    "errors": {
+      "generic": "Etwas ist schiefgegangen. Bitte versuche es später erneut.",
+      "invalid_email": "Gib eine gültige E-Mail-Adresse ein.",
+      "invalid_product": "Ungültiges Produkt.",
+      "unrecognized_product": "Das Produkt wurde nicht erkannt. Versuche es später erneut.",
+      "already_subscribed": "Du bist für dieses Modell bereits angemeldet.",
+      "rate_limited": "Zu viele Anmeldungen. Versuche es in einigen Minuten erneut."
+    }
+  },
+  "whatsapp_float": {
+    "subtitle": "iSelectStore · meist sofort für dich da",
+    "body": "Hast du eine Frage zu einem Gerät? Schreib uns, wir antworten meist innerhalb weniger Minuten.",
+    "start_cta": "Chat starten →",
+    "open_aria": "WhatsApp öffnen",
+    "close_aria": "Schließen",
+    "default_message": "Hallo iSelectStore, ich habe eine Frage."
+  },
+  "blog": {
+    "eyebrow": "Neuigkeiten und Tipps",
+    "empty_title": "Noch keine Beiträge",
+    "empty_text": "Hier findest du bald Tipps und Neuigkeiten rund um gebrauchte Geräte.",
+    "read_more": "Weiterlesen",
+    "previous_article": "Vorheriger Beitrag",
+    "next_article": "Nächster Beitrag",
+    "back_to_blog": "Zurück zum Blog"
   }
 }
