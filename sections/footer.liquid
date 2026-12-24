@@ -35,6 +35,7 @@
       {% if pages.contact %}<a href="{{ pages.contact.url }}">{{ 'header.nav.contact' | t }}</a>{% endif %}
       {% if pages.faq %}<a href="{{ pages.faq.url }}">{{ 'footer.links.faq' | t }}</a>{% endif %}
       {% if blogs.kennisbank %}<a href="{{ blogs.kennisbank.url }}">Kennisbank</a>{% endif %}
+      {% if blogs.kennisbank %}<a href="{{ blogs.kennisbank.url }}/tagged/MVO">MVO</a>{% endif %}
       {% if pages.herroepen %}<a href="{{ pages.herroepen.url }}">Bestelling herroepen</a>{% endif %}
       {% comment %}
         Klachtenprocedure en (voorlopig) Algemene voorwaarden zijn losse
@@ -344,4 +345,5 @@
   ]
 }
 {% endschema %}
+
 
